@@ -6,6 +6,8 @@ status: open
 
 # Coucou art to replace
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Coucou's code is MIT, but its name, the Mochi character, its icons, sounds and media are not (Coucou's `LICENSE-ASSETS.md`). None of those files is in this repository (`scripts/check-no-coucou-assets.mjs` guards it), and a neutral placeholder stands in where the code needs one. This page lists every spot where the vendored app (`apps/desktop/coucou/`, [[ADR-0011 Vendor Whole Upstream Codebases on Request]]) uses Coucou's artwork, sound or name. Each entry gives the size and format upstream uses, so the owner can supply a replacement.
 
 ## 1. The character (Mochi) → placeholder: the gradient orb
@@ -16,7 +18,7 @@ Upstream draws Mochi in code on a Canvas 2D (no image files). Mochi's look is th
 |---|---|---|---|
 | Island mascot | `src/mochi/engine.ts` (`BotEngine.draw`), used by `src/island/island.ts` | canvas W×W; body radius `R = 0.3·W`; in the island the diameter is `VIEW_LAYOUTS[view].botDiameter`, 56–62 CSS px (`src/core/layout.ts`), drawn at 2× DPR | 11 states (`BOT_STATES`: idle, working, thinking, searching, approval, question, error, finished, ratelimit, sleeping, dizzy); 13 eye shapes; 7 emotes; blink, squash, gulp, slap, roll, dance, mailbox morph; hands; blush |
 | Badge and particles | `engine.ts` (`drawBadge`, `drawParticles`), **kept** | badge ≈ 0.27 R; hearts, stars, sparks, sweat, "z" | not character art, so upstream's are drawn |
-| Mini bots (one per agent pill) | `src/mochi/minibots.ts` → `BotEngine` with `bodyColor` | 14–22 px | **Filled (2026-11-16):** the Next Agent logo mark (`src/assets/brand/mark-mono.png` tinted with the pill's colour, `mark-lines.png` in white on top) replaces the orb; bob, state cues and badges are unchanged. See [[Overlay Fixes]] task 2 |
+| Mini bots (one per agent pill) | `src/mochi/minibots.ts` → `BotEngine` with `bodyColor` | 14–22 px | **Filled (2026-11-16):** the Next Agent logo mark (`src/assets/brand/mark-mono.png` tinted with the pill's colour, `mark-lines.png` in white on top) replaces the orb; bob, state cues and badges are unchanged. Recorded as task 2 in the former overlay plan |
 | Launch greeting | `src/mochi/greeting.ts` (`drawMochi`, `drawMinis`) | 640×150 reference canvas; body height `HB = 58` | drop, bounce, wave (hands), blink, happy and content eyes, four mini bots |
 | Desktop companion window | `src/desktop/main.ts` (route `/coucou/mochi`) | 120×120 window (`PANEL_SIZE`) | same engine; asleep / awake; eyes follow the cursor |
 | Dictation pill | `src/pill/main.ts` | about 28 px | engine states while listening or thinking |

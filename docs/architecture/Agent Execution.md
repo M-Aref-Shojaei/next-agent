@@ -6,6 +6,8 @@ status: draft
 
 # Agent Execution
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 ## AgentExecutor trait
 ```rust
 #[async_trait]

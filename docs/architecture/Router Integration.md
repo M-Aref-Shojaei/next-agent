@@ -6,6 +6,8 @@ status: draft
 
 # Router Integration
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 Next Agent talks to an **OpenAI-compatible** endpoint served by 9Router (or compatible), default `http://127.0.0.1:20128/v1`.
 
 ## M1 scope

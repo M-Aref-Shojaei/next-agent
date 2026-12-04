@@ -5,6 +5,8 @@ tags: [plan, tracking, design, desktop]
 
 # Design work packages
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Use the [Design Workspace Plan](Design%20Workspace%20Plan.md) and [Feature Consolidation Audit](Feature%20Consolidation%20Audit.md) for product decisions and the [Work Package Guide](Work%20Package%20Guide.md) for closing cards. Each card is one checkpoint, typically one focused session. The editor spike and cross-platform checks can span several sessions or operators. Packaging owns the feasibility builds, a desktop UI specialist owns navigation and editing, a storage specialist owns project references and saves, the design and gateway specialist owns tokens and AI, and an independent reviewer owns pilot evidence. Parent dependencies in the tracker apply to all cards.
 
 ## DW-01 · Evaluate the editor in the packaged app

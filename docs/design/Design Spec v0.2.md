@@ -1,5 +1,7 @@
 # Coding Agent — Design System v0.2
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 **Status:** Implementation-ready specification  
 **Product:** Adaptive-hybrid AI coding workspace  
 **Primary platform:** macOS desktop; responsive for Windows, Linux, and web  

@@ -50,6 +50,7 @@ flowchart LR
     ext_vault[("Markdown vault folder (Logseq graph)")]
   end
   next_agent_core --> next_agent_permission_engine
+  next_agent_core --> next_agent_diagnostics
   next_agent_core --> next_agent_process_manager
   next_agent_core --> next_agent_graph
   next_agent_channels --> next_agent_core
@@ -105,14 +106,14 @@ flowchart LR
 
 | Project | Kind | Path | Depends on | Used by | Mirrors |
 |---|---|---|---|---|---|
-| core | Rust crate | `crates/core` | permission-engine, process-manager, graph | channels, desktop backend (Tauri) | contracts, vault |
+| core | Rust crate | `crates/core` | permission-engine, diagnostics, process-manager, graph | channels, desktop backend (Tauri) | contracts, vault |
 | permission-engine | Rust crate | `crates/permission-engine` | — | core, channels, desktop backend (Tauri) | policy |
 | process-manager | Rust crate | `crates/process-manager` | — | core, desktop backend (Tauri) | — |
 | graph | Rust crate | `crates/graph` | — | core, desktop backend (Tauri) | vault |
 | design | Rust crate | `crates/design` | — | desktop backend (Tauri) | — |
 | macos-panel | Rust crate | `crates/macos-panel` | — | — | — |
 | channels | Rust crate | `crates/channels` | core, permission-engine | desktop backend (Tauri) | — |
-| diagnostics | Rust crate | `crates/diagnostics` | — | desktop backend (Tauri) | — |
+| diagnostics | Rust crate | `crates/diagnostics` | — | core, desktop backend (Tauri) | — |
 | desktop backend (Tauri) | Rust crate | `apps/desktop/src-tauri` | core, permission-engine, process-manager, graph, coucou backend (Tauri), channels, design, diagnostics | desktop UI | — |
 | coucou backend (Tauri) | Rust crate | `apps/desktop/coucou/src-tauri` | — | desktop backend (Tauri) | — |
 | coucou-hook backend (Tauri) | Rust crate | `apps/desktop/coucou/hook` | — | — | — |

@@ -6,6 +6,8 @@ status: proposed
 
 # Product Work Plan
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Next Agent is one local-first desktop app for opening a project, organizing the work, designing a change, and reviewing the implementation. Common workflows should work in one installation and one project context. AI actions use the configured provider. Manual design and task planning work offline.
 
 ## Shipped and in review
@@ -20,7 +22,7 @@ Next Agent is one local-first desktop app for opening a project, organizing the 
 
 ## Work in this order
 
-Use the [execution table](Task%20Tracker.md#execution-table) to claim individual work packages. The [Work Package Guide](Work%20Package%20Guide.md) identifies what can start in parallel and where to coordinate shared files.
+Use the [execution table](Previous%20Task%20Tracker.md#execution-table) to claim individual work packages. The [Work Package Guide](Work%20Package%20Guide.md) identifies what can start in parallel and where to coordinate shared files.
 
 1. **Make the installed app reliable.** Finish task 5 with an authorized 9Router key and a short live reply. Review PROV-01 and then finish CL-04 so provider setup has one entry point. Track the macOS packaging repair independently as REL-01.
 2. **Establish the project workspace and simplify the UI.** Implement PS-01 and CL-03 for instructions and vault setup. Review CL-01 and run UX-01 across project opening, task planning, Design, chat, and review. Implement UX-02 from observed issues. Run RF-01 in parallel and use its evidence to sequence small RF-02 refactors.
@@ -46,6 +48,6 @@ Use the [execution table](Task%20Tracker.md#execution-table) to claim individual
 - Make the dedicated Tasks tab the home for planned work, reachable from the project sidebar. Start with quick add, a list, an acceptance checklist, and To Do, In Progress, Review, and Done. Project-vault Markdown owns planned work. SQLite can index those records and retain execution metadata.
 - Link planned tasks to the existing execution records. One task can have several runs or retries. The execution timeline owns running, failed, and cancelled statuses. Project work enters Done after the relevant review or explicit completion.
 - Keep Notes checkboxes useful on their own. Let the user explicitly link a note TODO or a design board item to a planned task, with one shared task status. Agent work starts only through the existing permission and approval flow.
-- Treat exchange with other task formats as explicit import or export. Preview updates before applying them, preserve stable IDs, and keep the existing `docs/plan/Task Tracker.md` readable. Notes, Tasks, and a future Kanban view should refer to the same vault records.
+- Treat exchange with other task formats as explicit import or export. Preview updates before applying them, preserve stable IDs, and keep the existing `docs/plan/Previous Task Tracker.md` readable. Notes, Tasks, and a future Kanban view should refer to the same vault records.
 
-The [Task Tracker](Task%20Tracker.md) contains statuses, dependencies, acceptance evidence, and owner approval. Use the tracker to record changes to this order.
+The [Task Tracker](Previous%20Task%20Tracker.md) contains statuses, dependencies, acceptance evidence, and owner approval. Use the tracker to record changes to this order.

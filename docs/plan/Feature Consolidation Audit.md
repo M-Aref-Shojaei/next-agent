@@ -6,6 +6,8 @@ status: proposed
 
 # Feature Consolidation Audit
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Next Agent should open a project, discover its files and design system, and let a developer move from a sketch to checked code inside a single desktop installation. Optional services belong behind the workflows that use them. The built-in gateway is the provider entry point. A configured model is needed for AI generation.
 
 | Overlap in the current app | Decision | What must survive the change |

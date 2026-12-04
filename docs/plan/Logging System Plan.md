@@ -6,6 +6,8 @@ status: proposed
 
 # Logging System Plan
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 **Goal:** one local diagnostics log for the whole app. It records **how the app behaves**: what started, what failed, how long things took, and which component and setting were involved. It never records **what people work on**: no prompts, AI answers, note or file contents, chat messages, task titles, keys or tokens. The decision and its reasons are in [[ADR-0013 Local Diagnostics Log Without User Content]].
 
 > Owner's words (2026-11-15): "any thing would happened in the app should be logged but not from the context of work people on it, about the functionality of app".

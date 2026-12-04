@@ -6,6 +6,8 @@ status: draft
 
 # Design Studio
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 The **Design** page in the sidebar. Our own UX. The mechanics come from three Apache-2.0 projects, listed in [[Design Studio Sources]], `NOTICE.md` and `upstream.lock.json`:
 - Open Design @ `59e4f2a`
 - Onlook @ `423e2e9`

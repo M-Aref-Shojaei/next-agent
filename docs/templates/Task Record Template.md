@@ -5,6 +5,8 @@ tags: [template]
 
 # Task Record Template
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 Format written by the [[Vault Documentation Service]] for each completed task.
 
 Stored as `pages/Next Agent___<workspace>___Tasks___<date>-<slug>.md`. The frontmatter is read by Logseq as page properties. The body is Logseq blocks.

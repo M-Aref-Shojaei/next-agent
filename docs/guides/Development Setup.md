@@ -6,6 +6,8 @@ status: draft
 
 # Development Setup
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 ## Prerequisites
 | Tool | Version | Notes |
 |---|---|---|

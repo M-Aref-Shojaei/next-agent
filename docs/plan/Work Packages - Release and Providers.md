@@ -6,7 +6,9 @@ status: proposed
 
 # Work Packages - Release and Providers
 
-The [Task Tracker](Task%20Tracker.md) owns parent status and approval. Task 2 remains approved with adapter evidence pending. Tasks 4 and PROV-01 are ready for approval, task 5 awaits an authorized credential, task 6 is pending, and REL-01 and CL-04 are planned. Each package is small (up to half a day) unless marked medium (up to one day). The named role leads the work and records evidence. The repository owner approves review and release decisions. Hosted job queues, credential setup, and owner review are outside the estimates.
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
+The [Task Tracker](Previous%20Task%20Tracker.md) owns parent status and approval. Task 2 remains approved with adapter evidence pending. Tasks 4 and PROV-01 are ready for approval, task 5 awaits an authorized credential, task 6 is pending, and REL-01 and CL-04 are planned. Each package is small (up to half a day) unless marked medium (up to one day). The named role leads the work and records evidence. The repository owner approves review and release decisions. Hosted job queues, credential setup, and owner review are outside the estimates.
 
 ## 2 — LLM task summaries
 

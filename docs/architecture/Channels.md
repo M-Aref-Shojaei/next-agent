@@ -6,6 +6,8 @@ status: implemented (Telegram)
 
 # Channels
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 Chat channels are another way to start tasks. A message to the bot becomes a task in the normal pipeline (`spawn_task` → broker → permission engine), and the task's final answer goes back to the chat. Design ported from [[OpenClaw]] at commit `1ac07b3` (MIT); our rules are stricter.
 
 Code: `crates/channels` (no Tauri, fully testable) and `apps/desktop/src-tauri/src/channels.rs` (the app wiring and commands). UI: Settings → Channels (`/settings/channels`).

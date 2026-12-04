@@ -6,6 +6,8 @@ status: researched
 
 # 9Router — what we port
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - Repo: https://github.com/decolua/9router · **MIT** © 2024-2026 decolua and contributors · studied v0.5.119, commit `1855aa4` (2026-11-12).
 - Node/Next.js app. The provider-agnostic engine is `open-sse/`. That's the part we port to Rust. We don't bundle 9Router itself ([[ADR-0009 Built-in Upstreams by Extraction, AGPL-3.0]]).
 - Line counts are estimates (±10%). Anything marked *verify* was not read in full.
