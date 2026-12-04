@@ -6,6 +6,8 @@ status: draft
 
 # Architecture Overview
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 ## Process model
 ```
 ┌──────────────────────── Tauri 2 app (single binary) ────────────────────────┐

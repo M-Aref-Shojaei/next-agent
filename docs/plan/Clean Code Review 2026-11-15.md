@@ -1,5 +1,7 @@
 # Clean Code Review 2026-11-15
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Seven read-only reviewers, one per area: router, learning and store, core engine, channels and design, the graph/panel/process crates, the desktop backend, and the web frontend. They listed 95 small tasks. 69 of those are safe for a cheap model and are being fixed one commit per task on separate branches. The web-frontend tasks are folded into the per-page design-system restyle.
 
 This note lists what is **not** a cheap task: bugs that need judgement, and decisions for the owner.

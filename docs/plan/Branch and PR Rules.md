@@ -1,5 +1,7 @@
 # Branch and PR Rules
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Read this document before creating or updating a pull request.
 
 ## Normal development branches

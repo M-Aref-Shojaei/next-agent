@@ -5,7 +5,9 @@ tags: [plan, tracking, refactoring]
 
 # Parallel Refactor Plan
 
-Four agents can start on one shared baseline. Each assignment produces a bounded review artifact or a small PR. Use the [execution table](Task%20Tracker.md#execution-table) to claim work and record evidence. Choose the commit for the run before measuring or comparing results.
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
+Four agents can start on one shared baseline. Each assignment produces a bounded review artifact or a small PR. Use the [execution table](Previous%20Task%20Tracker.md#execution-table) to claim work and record evidence. Choose the commit for the run before measuring or comparing results.
 
 | Scope and suggested model | First assignment | Finish line |
 |---|---|---|

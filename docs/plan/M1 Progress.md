@@ -6,6 +6,8 @@ status: live
 
 # M1 Progress
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Task ledger for [[M1 Vertical Slice]]. Update this note (and the step boxes there) when a task is done, with its tests and any deviation.
 
 ## Status
@@ -56,7 +58,7 @@ Task ledger for [[M1 Vertical Slice]]. Update this note (and the step boxes ther
 - Tests: 236 Rust, 211 node; clippy, `make check` and svelte-check are clean. Desktop end-to-end tests cover auto → worktree → review → vault record → merge, discard, and the non-git fallback to Manual with a denied approval. `tauri dev` launches. The window was not screenshotted (no screen-recording permission); the frontend was smoke-tested in a browser against the mock API.
 - **Left for M1 DoD:** CodeMirror merge view, an LLM summarizer for task records, a Playwright/WebDriver smoke test, a real-router run, a security review, and CI on a remote across all three OSes.
 
-### 2026-11-14 — Wave 1 of the built-in upstreams merged ([[Built-in Upstreams Plan]])
+### 2026-11-14 — Wave 1 of the built-in upstreams merged (the former upstream rollout)
 - **LLM gateway** (from [[9Router]], [[OmniRoute]], [[OpenRouter]] docs):
   - Providers: OpenAI-compatible, Anthropic, Gemini; keys in the keychain; translation between their formats.
   - Combos: fallback, round-robin, smart, weighted, cost-optimized, last-good, context-optimized.
@@ -97,7 +99,7 @@ Task ledger for [[M1 Vertical Slice]]. Update this note (and the step boxes ther
   - Warn when two tasks share one work tree.
 
 
-### 2026-11-15 — Coucou vendored whole; Wave 2 merged ([[Built-in Upstreams Plan]])
+### 2026-11-15 — Coucou vendored whole; Wave 2 merged (the former upstream rollout)
 - **Overlay is Coucou's Tauri app, copied whole** ([[ADR-0011 Vendor Whole Upstream Codebases on Request]]), in `apps/desktop/coucou/` at commit `0d7fe58`:
   - Connected through `coucou.rs`, which maps task events to hook events. Approvals go back through `approval_respond`, as Allow or Deny only.
   - A gradient orb replaces Mochi.
@@ -146,7 +148,7 @@ Task ledger for [[M1 Vertical Slice]]. Update this note (and the step boxes ther
   - Design-system gaps the agents hit: Table, StatTile, a compact Banner, a disabled confirm on Dialog, a nullable bind on Select/TextField, and IconButton xs.
   - `coucou/src/settings/settings.css` still gives the remaining Coucou window its base styles.
 
-### 2026-11-16 — Logging system; overlay fixes; review bugs ([[Logging System Plan]], [[Overlay Fixes]])
+### 2026-11-16 — Logging system; overlay fixes; review bugs ([[Logging System Plan]], the former overlay plan)
 - **Diagnostics log** ([[ADR-0013 Local Diagnostics Log Without User Content]], [[Logging]]):
   - `crates/diagnostics` writes `logs/next-agent-YYYY-MM-DD.jsonl`, keeps 14 days or 100 MB, and never sends anything.
   - Only allowlisted fields are written, and every string is redacted.

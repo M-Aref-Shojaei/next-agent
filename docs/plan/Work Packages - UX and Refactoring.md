@@ -5,6 +5,8 @@ tags: [plan, tracking, desktop]
 
 # UX and refactoring work packages
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 The product reviewer owns screenshots and findings. Desktop specialists own UI slices. A Rust specialist owns any confirmed core refactor. Each card targets one reviewable checkpoint. The application-wide audit and each implementation slice may take one to two focused sessions. If the evidence points to several unrelated changes, register a card for each before editing.
 
 ## CL-01 · Review the navigation cleanup
