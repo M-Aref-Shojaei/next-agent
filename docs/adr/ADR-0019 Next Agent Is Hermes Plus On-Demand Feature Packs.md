@@ -49,4 +49,4 @@ Running prototypes use Open Design's approach: the agent writes real HTML and it
 - Whether a plugin can download and install an app on demand, and on which platforms.
 - Whether a plugin can take part in project creation.
 
-HB-01-A answers these from the Hermes source before anything is built.
+HB-01-A answers these from the Hermes source before anything is built. **Answered on 2026-12-08 in [[ADR-0020 Extending Hermes for Next Agent (HB-01-A)]]:** yes to all three. A plugin shows a local app in the desktop app's sandboxed frame, can download, verify and start an app, and can call project creation. Hermes gives no ready-made call for supervising an outside app and no signal when a project is created, so the plugin writes those parts.
