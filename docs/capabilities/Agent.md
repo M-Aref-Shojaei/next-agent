@@ -20,4 +20,4 @@ The desktop executes tasks and handles approvals. The task record identifies the
 
 ## Models
 
-The agent uses Hermes Agent's model handling: local models, and providers connected by API key or sign-in. It replaces the earlier 9Router port. The exact feature list is recorded by work package MDL-01-A before the replacement is built.
+The agent is Hermes Agent, with its own model handling: a managed local engine, and providers connected by API key or sign-in. [ADR-0018](../adr/ADR-0018%20Hermes%20Model%20Handling%20%28MDL-01-A%29.md) records what it provides. No provider signs in with browser cookies.

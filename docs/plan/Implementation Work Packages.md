@@ -10,12 +10,11 @@ This handoff defines the work to implement the [approved product scope](../Produ
 
 ## Start and coordination
 
-1. **V1-01-A** is approved ([ADR-0015](../adr/ADR-0015%20Implementation%20Baseline%20%28V1-01-A%29.md)). The [scope decisions of 2026-12-08](../adr/ADR-0017%20Scope%20Decisions%202026-12-08.md) added the cleanup, model, project-definition, and design packages below, and moved phone access to the future.
-2. Three read-only or self-contained packages can start now: **MDL-01-A**, **DSN-00-A**, and **CLN-01-A**. **V1-01-B** is also ready. Pass cards to the Hermes agent one at a time. The coordinating session reviews each result against its card and approves or rejects it.
-3. Once **V1-01-B** is independently verified, specialists can start Notes, Design, Sources, and Workflows in separate worktrees. Keep one owner for shared project contracts and navigation. Agent execution and phone task submission also require the task and permission contracts identified on their cards.
-4. Open one focused review per card. Record specialist, branch, expected result, tests, and blockers in the [execution queue](Task%20Tracker.md#execution-queue). Resolve scope changes before parallel work moves onto shared files.
-
-For implementation, identify the existing implementation or licensed upstream source first. Record its pin, license, attribution, and local changes in the normal repo records. Give the owner the alternatives when available implementations do not fit. Keep the product to the five first-party capabilities. Historic external app or adapter plans provide context only.
+1. Hermes Agent is the base, and each capability is an existing app connected to it as an on-demand feature pack ([ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)).
+2. **HB-01-A**, **HB-01-B**, and **HB-01-C** can start now. Pass cards to the Hermes agent one at a time. The coordinating session reviews each result against its card and approves or rejects it.
+3. Connect through Hermes's plugin, skill, and tool-connection mechanisms. Change Hermes's own code only when no extension point exists, and say so in the report.
+4. Record each connected app's repository, pinned revision, license, and local changes.
+5. Functionality first. No card changes Hermes's interface until HB-09.
 
 ## Hermes specialist roster
 
@@ -27,6 +26,84 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 | Evidence and review | `research-synthesist`, `code-reviewer` for independent or defensive review, `qa` |
 | Design and communication | `product-designer`, `communications`, `support` |
 | Subject specialties | `accounting`, `seo`, `geo`, `teacher`, `instructor` |
+
+## Hermes-based packages
+
+### HB-01-A — Record how Hermes can be extended
+
+- **Specialists** — Software architect. Use a code reviewer for the recommendation. **Depends on** — None. Read-only.
+- **Deliverable** — A decision record from the Hermes Agent source that answers: how a plugin adds a screen to the desktop app and to the dashboard, and whether that screen can show another local app; how a plugin, skill, or tool connection is installed, and whether one can download and install an external app on demand; how a plugin can take part in creating or opening a project; what a plugin may not do; and how Hermes itself is installed by its bootstrap installer.
+- **Done when** — Every claim quotes the revision and file. The record says plainly what is not possible without changing Hermes. It recommends how the Next Agent plugin should be built and lists the owner's decisions. This package changes documentation only.
+
+### HB-01-B — Test the OpenPencil connection that exists
+
+- **Specialists** — Product designer and QA specialist. **Depends on** — None.
+- **Deliverable** — With the OpenPencil connection already configured in Hermes, ask the agent to create a small design, change it, and read it back. Record which tools worked, which failed, and how long each step took. Use a new scratch file only.
+- **Done when** — The report lists each step with its result, and attaches the resulting file or a screenshot. It says whether OpenPencil has to be running, and what the owner sees. Nothing outside the scratch file changes.
+
+### HB-01-C — Compare Hermes approvals with the safeguards
+
+- **Specialists** — Security reviewer and software architect. **Depends on** — None. Read-only.
+- **Deliverable** — A comparison of Hermes's approval, permission, and audit behaviour with the boundaries in [Architecture and safeguards](../architecture/Architecture.md) and with the repository's own permission engine. Cover project isolation, scoped permissions for delegated work, the record of approvals, and what reaches logs.
+- **Done when** — Each boundary is marked met, partly met, or not met by Hermes, with the source file quoted. Gaps have a proposed fix by configuration, plugin, or reuse of repository code. This package changes documentation only.
+
+### HB-02-A — Define a project and propose packs
+
+- **Specialists** — Software engineer and product designer. **Depends on** — HB-01-A.
+- **Deliverable** — The Next Agent plugin, with a project-definition flow: what the project is, where its files are, and what the owner wants to do. From the answers, the agent proposes which packs the project needs. The list is saved with the project.
+- **Done when** — With no project, Next Agent shows project definition. The saved pack list reloads after a restart. Two projects keep separate lists. The flow works by keyboard.
+
+### HB-02-B — Install a pack on demand
+
+- **Specialists** — Software engineer, DevOps specialist, and independent code reviewer. **Depends on** — HB-02-A.
+- **Deliverable** — A pack catalog and installer inside the plugin. A pack names its apps, their pinned versions, checksums, licenses, and how each connects to Hermes. Installing asks the owner once, then downloads, verifies, installs, and connects without further steps.
+- **Done when** — A missing pack shows an Install button during project definition. Pressing it ends with the pack usable. A failed download or a checksum mismatch stops with a clear message and leaves nothing half-installed. Removing a pack works. Nothing installs without the owner's click.
+
+### HB-03-A — Open OpenPencil inside Next Agent
+
+- **Specialists** — Software engineer and product designer. **Depends on** — HB-02-B.
+- **Deliverable** — The Design pack installs OpenPencil and its tool connection, and its editor opens inside Next Agent, scoped to the project.
+- **Done when** — A design is created, saved, reopened, and exported as `.fig` without leaving Next Agent. The agent changes the open design on request. The report says what a `.fig` export could not carry.
+
+### HB-03-B — Design system and design specialist
+
+- **Specialists** — Product designer and software engineer. **Depends on** — HB-03-A.
+- **Deliverable** — A way to create a design system from a brief or a project's styles and load it as OpenPencil variables. A design specialist for Hermes that reviews hierarchy, spacing, contrast, consistency, and accessibility, and proposes changes.
+- **Done when** — A project produces variables the editor uses. A review lists findings with the affected element, and each proposed change can be accepted or rejected.
+
+### HB-03-C — Run HTML prototypes
+
+- **Specialists** — Software engineer and QA specialist. **Depends on** — HB-03-A.
+- **Deliverable** — Connect Open Design, or its prototype mechanism, so the agent turns a design into real HTML and runs it in a sandboxed preview inside Next Agent.
+- **Done when** — A three-screen prototype with a branch runs by keyboard. A missing destination is reported and can be repaired. The preview cannot reach the network or the project's files unless allowed.
+
+### HB-04-A — Choose and connect the Notes app
+
+- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
+- **Deliverable** — Compare candidate notes apps against the [Notes capability](../capabilities/Notes.md), with license and how each would connect to Hermes. After the owner chooses, connect it as a pack.
+- **Done when** — The owner has chosen. Linked notes, search, and a graph work per project, and the Notes acceptance test passes.
+
+### HB-05-A — Choose and connect the Sources app
+
+- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
+- **Deliverable** — The same for the [Sources capability](../capabilities/Sources.md).
+- **Done when** — The owner has chosen, and the Sources acceptance test passes.
+
+### HB-06-A — Choose and connect the Workflows app
+
+- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
+- **Deliverable** — The same for the [Workflows capability](../capabilities/Workflows.md).
+- **Done when** — The owner has chosen, and the Workflows acceptance test passes.
+
+### HB-07-A — One installer
+
+- **Specialists** — DevOps specialist and independent code reviewer. **Depends on** — HB-03-C.
+- **Deliverable** — One install for macOS, Windows, and Linux that sets up Hermes and the Next Agent plugin, starting from Hermes's own bootstrap installer.
+- **Done when** — On a clean machine of each platform, one install ends with Next Agent open at project definition. The report covers signing and what the owner must provide.
+
+## Superseded cards
+
+The cards from here to "Verification and handoff" planned the same product on the repository's own app. [ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md) supersedes them. They are kept for their acceptance criteria. **MDL-01-A is done**; none of the others is scheduled.
 
 ## Cleanup and model handling
 

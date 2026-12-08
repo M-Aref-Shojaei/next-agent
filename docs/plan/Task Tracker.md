@@ -8,6 +8,47 @@ status: live
 
 Track delivery of the [approved product scope](../Product.md). Each row describes target behavior. Record implementation evidence and a reviewer’s decision before changing a product task to verified.
 
+Next Agent is built on Hermes Agent with on-demand feature packs ([ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)). The rows below follow that decision.
+
+| ID | Task | Depends on | Status | Acceptance evidence | Approved |
+|---|---|---|---|---|---|
+| DOC-03 | Record the decisions of 2026-12-08 in the docs and tasks | — | In review | Product, capability, architecture, roadmap, tracker, and work-package docs match ADR-0017 and ADR-0019. Checks pass. PR #21. | ☐ |
+| HB-01 | Confirm how Hermes is extended and what already works | — | Ready | A record from the Hermes source covers plugin screens, on-demand installs, and project creation. A live test shows the agent changing an OpenPencil design. Hermes's approvals are compared with the safeguards. | ☐ |
+| HB-02 | Build the Next Agent plugin: project definition and on-demand packs | HB-01 | Planned | With no project, Next Agent opens project definition. It proposes packs, installs one on the owner's click, and reopens the project with the same packs. | ☐ |
+| HB-03 | Deliver the Design pack | HB-02 | Planned | OpenPencil opens inside Next Agent and saves `.fig`. A design system feeds its variables. The design specialist reviews a design. A prototype runs as HTML and a broken link is reported. | ☐ |
+| HB-04 | Deliver the Notes pack | HB-02 | Planned | The owner has chosen the app. Linked notes, search, and a graph work per project through Hermes. | ☐ |
+| HB-05 | Deliver the Sources pack | HB-02 | Planned | The owner has chosen the app. A cited answer traces to project material and an unsupported claim is flagged. | ☐ |
+| HB-06 | Deliver the Workflows pack | HB-02 | Planned | The owner has chosen the app. A branched workflow saves, validates, and runs with visible status. | ☐ |
+| HB-07 | One installer | HB-03 | Planned | A clean macOS, Windows, and Linux machine gets Hermes and the Next Agent plugin from one install. | ☐ |
+| HB-08 | Verify the complete first workflow | HB-03, HB-04, HB-05, HB-06 | Planned | The workflow in the [white paper](../Product.md) is run in the actual UI and the results and gaps are recorded. | ☐ |
+| HB-09 | Change the interface | HB-08 | Planned | The UI and UX changes are planned from the working product, by plugin or theme where possible. | ☐ |
+
+Cards are in the [implementation work packages](Implementation%20Work%20Packages.md). The [previous tracker](Previous%20Task%20Tracker.md) holds earlier task IDs.
+
+## Execution queue
+
+Cards are passed to the Hermes agent one at a time. The coordinating session reviews each result against the card and records approve or reject here.
+
+| Package | Depends on | Suggested lead | Status | Assignee and evidence |
+|---|---|---|---|---|
+| [MDL-01-A](Implementation%20Work%20Packages.md#mdl-01-a--record-what-hermes-provides-for-models) | — | Software architect | Done | Hermes agent, 2026-12-08. [ADR-0018](../adr/ADR-0018%20Hermes%20Model%20Handling%20%28MDL-01-A%29.md), from Hermes revision `a6d60eda`. First pass rejected for a wrong sign-in description, a wrong gateway size, and one wrong path. Second pass approved after checking citations against the source. Its owner decisions are closed by ADR-0019: Hermes's own model handling is used as it is. |
+| [HB-01-A](Implementation%20Work%20Packages.md#hb-01-a--record-how-hermes-can-be-extended) | — | Software architect | Ready | — |
+| [HB-01-B](Implementation%20Work%20Packages.md#hb-01-b--test-the-openpencil-connection-that-exists) | — | Product designer | Ready | — |
+| [HB-01-C](Implementation%20Work%20Packages.md#hb-01-c--compare-hermes-approvals-with-the-safeguards) | — | Security reviewer | Ready | — |
+| [HB-02-A](Implementation%20Work%20Packages.md#hb-02-a--define-a-project-and-propose-packs) | HB-01-A | Software engineer | Planned | — |
+| [HB-02-B](Implementation%20Work%20Packages.md#hb-02-b--install-a-pack-on-demand) | HB-02-A | Software engineer | Planned | — |
+| [HB-03-A](Implementation%20Work%20Packages.md#hb-03-a--open-openpencil-inside-next-agent) | HB-02-B | Software engineer | Planned | — |
+| [HB-03-B](Implementation%20Work%20Packages.md#hb-03-b--design-system-and-design-specialist) | HB-03-A | Product designer | Planned | — |
+| [HB-03-C](Implementation%20Work%20Packages.md#hb-03-c--run-html-prototypes) | HB-03-A | Software engineer | Planned | — |
+| [HB-04-A](Implementation%20Work%20Packages.md#hb-04-a--choose-and-connect-the-notes-app) | HB-02-B | Research specialist | Planned | — |
+| [HB-05-A](Implementation%20Work%20Packages.md#hb-05-a--choose-and-connect-the-sources-app) | HB-02-B | Research specialist | Planned | — |
+| [HB-06-A](Implementation%20Work%20Packages.md#hb-06-a--choose-and-connect-the-workflows-app) | HB-02-B | Research specialist | Planned | — |
+| [HB-07-A](Implementation%20Work%20Packages.md#hb-07-a--one-installer) | HB-03-C | DevOps specialist | Planned | — |
+
+## Superseded by ADR-0019
+
+These rows planned the same product on the repository's own Rust and Tauri app. They are kept for their acceptance criteria, which the packs above reuse. None is scheduled.
+
 | ID | Task | Depends on | Status | Acceptance evidence | Approved |
 |---|---|---|---|---|---|
 | DOC-01 | Publish the approved documentation rewrite | — | Landed locally as `ce4a54d`; goes to GitHub with DOC-03 | Owner approved groups A–E. Independent review and documentation link checks passed. `pnpm verify` passed 514 tests with 7 skipped. `make check`, desktop type check, and frontend build passed. | Scope approved |
@@ -27,12 +68,6 @@ Track delivery of the [approved product scope](../Product.md). Each row describe
 | WF-01 | Deliver visual workflow editing and validation | V1-01 | Planned | Save and reopen a branched workflow and show validation problems at the affected steps. | ☐ |
 | WF-02 | Verify workflow execution | WF-01, AGT-01 | Planned | A controlled run records results and pauses for approvals. Cancellation and failure states are observable. | ☐ |
 | V1-02 | Verify the complete first workflow | AGT-01, NOTE-01, DSN-01, DSN-02, SRC-01, WF-02, PRJ-01 | Planned | Verify the end-to-end sequence in the white paper with the actual UI. Record checks and known gaps for release review. | ☐ |
-
-Start with the [implementation work packages](Implementation%20Work%20Packages.md) to assign work to Hermes specialists. See the [roadmap](Roadmap.md) for sequencing and the [previous tracker](Previous%20Task%20Tracker.md) for earlier task IDs, verification evidence, and dispositions.
-
-## Execution queue
-
-Claim a ready card by recording the assignee and changing its status to In progress. Use the card’s acceptance criteria to close it. Cards are passed to the Hermes agent one at a time. The coordinating session reviews each result against the card and records approve or reject here.
 
 | Package | Depends on | Suggested lead | Status | Assignee and evidence |
 |---|---|---|---|---|

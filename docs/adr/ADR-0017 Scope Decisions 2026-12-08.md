@@ -9,6 +9,8 @@ status: accepted
 - **Status:** accepted (owner decisions, taken one at a time in a review session) · **Date:** 2026-12-08
 - Builds on [[ADR-0015 Implementation Baseline (V1-01-A)]]. Changes [[ADR-0014 Design Spec v0.2 Without Storybook, Radix or Tailwind]] and [[ADR-0016 Phone Connection and Notification Pilot (MOB-01-A)]]. Tasks: [Task Tracker](../plan/Task%20Tracker.md).
 
+> **Changed the same day by [[ADR-0019 Next Agent Is Hermes Plus On-Demand Feature Packs]].** Hermes Agent became the base. Decisions 1 and 2 are no longer needed, decision 3 keeps its apps but runs prototypes the Open Design way, and decision 6 moves into the Next Agent plugin. Decisions 4, 5 and 7 stand.
+
 ## Context
 The approved product is five capabilities in one project: Agent, Notes, Design, Sources and Workflows ([Product white paper](../Product.md)). The repository still held code and plans from before that scope. The owner went through the open questions and decided each one.
 

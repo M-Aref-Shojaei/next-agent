@@ -1,12 +1,12 @@
 ---
 title: ADR-0015 Implementation Baseline (V1-01-A)
 tags: [adr, baseline]
-status: accepted
+status: superseded
 ---
 
 # ADR-0015 Implementation baseline (work package V1-01-A)
 
-- **Status:** accepted (owner approved) · **Date:** 2026-12-04 · **Baseline revision:** `ce4a54d`
+- **Status:** superseded by [[ADR-0019 Next Agent Is Hermes Plus On-Demand Feature Packs]] on 2026-12-08. Hermes Agent is now the base. The inventory below stays as a description of the repository's own app. Previously: accepted (owner approved) · **Date:** 2026-12-04 · **Baseline revision:** `ce4a54d`
 
 ## Context
 V1-01-A asks for a decision record that inventories the existing project storage, task

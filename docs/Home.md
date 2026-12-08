@@ -17,6 +17,7 @@ tags: [index]
 - [Architecture and safeguards](architecture/Architecture.md) covers project boundaries and task execution.
 - [Roadmap and acceptance](plan/Roadmap.md) covers the delivery sequence and what counts as verified.
 - [Task tracker](plan/Task%20Tracker.md) records delivery status and evidence.
+- [Next Agent is Hermes plus on-demand feature packs](adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md) is the current architecture decision.
 - [Scope decisions of 2026-12-08](adr/ADR-0017%20Scope%20Decisions%202026-12-08.md) records what was removed, replaced, and deferred.
 
 [Repository reference](reference/Repository%20Reference.md) contains existing implementation notes, historical decisions, and attribution.

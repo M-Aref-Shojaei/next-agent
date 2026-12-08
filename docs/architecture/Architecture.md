@@ -5,6 +5,8 @@ tags: [architecture, safeguards]
 
 # Architecture and safeguards
 
+Hermes Agent is the base, and each capability is an existing app connected to it as an on-demand feature pack ([ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)). The boundaries below are requirements. How Hermes meets each one is checked by work package HB-01-C before a pack relies on it.
+
 | Boundary | Product requirement |
 |---|---|
 | Project | Notes, designs, sources, workflows, and task records belong to one project. Each client request selects an authorized project. A project's definition records which capabilities it uses. |

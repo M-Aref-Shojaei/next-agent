@@ -5,7 +5,9 @@ tags: [product, scope]
 
 # Next Agent product white paper
 
-Opening the app with no project goes straight to defining one. A project's definition decides which capabilities its sidebar shows, and you can add or remove them per project.
+Next Agent is built on Hermes Agent. Installing Next Agent installs Hermes and the Next Agent plugin, and nothing else has to be downloaded by hand ([decision record](adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)).
+
+Opening Next Agent with no project goes straight to defining one. From the definition, the agent works out which capabilities the project needs. For each one that is not installed yet, it asks you to press Install, and the capability's apps download and load inside Next Agent. You can add or remove capabilities per project.
 
 Next Agent brings work and the material needed for that work into one project. A person can give the lead agent a goal, get help from the relevant specialists, and review the result alongside the notes, designs, sources, and workflows that informed it.
 
