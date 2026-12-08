@@ -62,7 +62,7 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 ### HB-03-A — Open OpenPencil inside Next Agent
 
 - **Specialists** — Software engineer and product designer. **Depends on** — HB-02-B.
-- **Deliverable** — The Design pack installs OpenPencil and its tool connection, and its editor opens inside Next Agent, scoped to the project.
+- **Deliverable** — The Design pack installs OpenPencil and its tool connection, and its editor opens inside Next Agent, scoped to the project. The owner must not have to open the separate OpenPencil desktop app (ADR-0019 decision 5). OpenPencil's README lists three routes to try, in this order: its web build (it "runs in the browser as a PWA") served locally by the pack and shown in Hermes's sandboxed frame; its Vue SDK for embedding the editor in another app; and its command-line tool, which works on files without the app. Check two things before choosing: whether the web build works inside the sandboxed frame, which gives the page no storage of its own ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 1), and whether the agent's tool connection can reach the editor when it runs that way rather than as the desktop app.
 - **Done when** — A design is created, saved, reopened, and exported as `.fig` without leaving Next Agent. The agent changes the open design on request. The report says what a `.fig` export could not carry.
 
 ### HB-03-B — Design system and design specialist

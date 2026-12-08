@@ -20,7 +20,7 @@ status: accepted
 2. **Each capability is an existing app connected to Hermes.** We clone or install the app and connect the features we need through Hermes's plugin, skill and tool-connection mechanisms. We change Hermes's own code only when no extension point exists, and then as little as possible.
 3. **Next Agent is one install.** Installing Next Agent installs Hermes and the Next Agent plugin. Nothing else has to be downloaded by hand.
 4. **Feature packs install on demand.** During project definition the agent works out which capabilities the project needs. For each one that is not installed, it asks the owner to press Install. The pack then downloads, installs and loads without further steps.
-5. **One environment.** An installed pack's screens open inside Next Agent. The owner does not switch to a separate app window to use it.
+5. **One environment.** An installed pack's screens open inside Next Agent. The owner does not switch to a separate app window to use it. The pack starts and stops its app itself, so the owner never has to open that app first. The owner confirmed this on 2026-12-08 ("we should somehow build it into the Hermes agent app"), after the HB-01-B test showed that today's OpenPencil connection only works while the separate OpenPencil desktop app is open with a document.
 6. **Functionality first, interface last.** Every capability is connected and tested through Hermes before any change to Hermes's UI and UX. The interface work is planned only when the capabilities work.
 
 ## Feature packs (first list)
