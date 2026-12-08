@@ -16,11 +16,13 @@ Next Agent is built on Hermes Agent with on-demand feature packs ([ADR-0019](../
 | HB-01 | Confirm how Hermes is extended and what already works | — | Ready | A record from the Hermes source covers plugin screens, on-demand installs, and project creation. A live test shows the agent changing an OpenPencil design. Hermes's approvals are compared with the safeguards. | ☐ |
 | HB-02 | Build the Next Agent plugin: project definition and on-demand packs | HB-01 | Planned | With no project, Next Agent opens project definition. It proposes packs, installs one on the owner's click, and reopens the project with the same packs. | ☐ |
 | HB-03 | Deliver the Design pack | HB-02 | Planned | OpenPencil opens inside Next Agent and saves `.fig`. A design system feeds its variables. The design specialist reviews a design. A prototype runs as HTML and a broken link is reported. | ☐ |
-| HB-04 | Deliver the Notes pack | HB-02 | Planned | The owner has chosen the app. Linked notes, search, and a graph work per project through Hermes. | ☐ |
-| HB-05 | Deliver the Sources pack | HB-02 | Planned | The owner has chosen the app. A cited answer traces to project material and an unsupported claim is flagged. | ☐ |
-| HB-06 | Deliver the Workflows pack | HB-02 | Planned | The owner has chosen the app. A branched workflow saves, validates, and runs with visible status. | ☐ |
+| HB-04 | Deliver the Notes pack (something like Obsidian) | HB-02 | Planned | The app is confirmed. Linked notes, search, and a graph work per project through Hermes. | ☐ |
+| HB-05 | Deliver the Sources pack (something like NotebookLM) | HB-02 | Planned | The app is confirmed. A cited answer traces to project material and an unsupported claim is flagged. | ☐ |
+| HB-06 | Deliver the Workflows pack (something like n8n) | HB-02 | Planned | The app is confirmed. A branched workflow saves, validates, and runs with visible status. | ☐ |
 | HB-07 | One installer | HB-03 | Planned | A clean macOS, Windows, and Linux machine gets Hermes and the Next Agent plugin from one install. | ☐ |
-| HB-08 | Verify the complete first workflow | HB-03, HB-04, HB-05, HB-06 | Planned | The workflow in the [white paper](../Product.md) is run in the actual UI and the results and gaps are recorded. | ☐ |
+| HB-10 | Deliver the Voice pack: speech to text and text to speech, English and Persian | HB-01 | Planned | Dictation and spoken replies work in English and in Persian with small local models. Accuracy and speed are measured on the owner's machine. | ☐ |
+| HB-11 | Deliver the Assistant pack (something like OpenAI's Dots or Meta's Muse) | HB-01 | Planned | The assistant keeps working in the background, organises tasks, hands work to specialists, reports back, and asks before anything consequential. | ☐ |
+| HB-08 | Verify the complete first workflow | HB-03, HB-04, HB-05, HB-06, HB-10, HB-11 | Planned | The workflow in the [white paper](../Product.md) is run in the actual UI and the results and gaps are recorded. | ☐ |
 | HB-09 | Change the interface | HB-08 | Planned | The UI and UX changes are planned from the working product, by plugin or theme where possible. | ☐ |
 
 Cards are in the [implementation work packages](Implementation%20Work%20Packages.md). The [previous tracker](Previous%20Task%20Tracker.md) holds earlier task IDs.
@@ -43,6 +45,8 @@ Cards are passed to the Hermes agent one at a time. The coordinating session rev
 | [HB-04-A](Implementation%20Work%20Packages.md#hb-04-a--choose-and-connect-the-notes-app) | HB-02-B | Research specialist | Planned | — |
 | [HB-05-A](Implementation%20Work%20Packages.md#hb-05-a--choose-and-connect-the-sources-app) | HB-02-B | Research specialist | Planned | — |
 | [HB-06-A](Implementation%20Work%20Packages.md#hb-06-a--choose-and-connect-the-workflows-app) | HB-02-B | Research specialist | Planned | — |
+| [HB-10-A](Implementation%20Work%20Packages.md#hb-10-a--choose-and-test-english-and-persian-voice-models) | HB-01-A | Research specialist | Planned | — |
+| [HB-11-A](Implementation%20Work%20Packages.md#hb-11-a--define-the-always-on-assistant) | HB-01-A, HB-01-C | Project planner | Planned | — |
 | [HB-07-A](Implementation%20Work%20Packages.md#hb-07-a--one-installer) | HB-03-C | DevOps specialist | Planned | — |
 
 ## Superseded by ADR-0019

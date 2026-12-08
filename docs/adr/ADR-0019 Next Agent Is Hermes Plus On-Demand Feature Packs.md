@@ -27,9 +27,13 @@ status: accepted
 | Pack | Apps | Status |
 |---|---|---|
 | Design | OpenPencil (editor, `.fig`), Open Design (running HTML prototypes), a design specialist skill | OpenPencil is already connected on the owner's machine |
-| Notes | To be chosen | Owner decision |
-| Sources | To be chosen | Owner decision |
-| Workflows | To be chosen | Owner decision |
+| Notes | Something like Obsidian. First candidate: Obsidian itself on a folder of Markdown notes | Hermes already has an Obsidian skill |
+| Sources | Something like NotebookLM. First candidate: Open Notebook. NotebookLM itself is a cloud service and cannot be installed | Hermes already has a grounded-citations skill |
+| Workflows | Something like n8n. First candidate: n8n itself, or Activepieces if n8n's licence does not allow it | Hermes has scheduled jobs and a task board but no visual editor |
+| Voice | Speech to text and text to speech for English and Persian, using small local models from Hugging Face | Hermes has both built in (Whisper; Piper, Edge TTS and others). Persian needs testing |
+| Assistant | An always-on personal assistant like OpenAI's Dots or Meta's Muse: it keeps working in the background, organises tasks, hands work to specialists, and checks in before anything consequential | Hermes already runs an always-on gateway with scheduled jobs, memory and a task board |
+
+The owner named the Notes, Sources, Workflows, Voice and Assistant needs on 2026-12-08 as "some sort of" each product. The candidates are starting points. Each pack's first card confirms the licence, and whether the app may be downloaded on demand, before it is connected.
 
 Running prototypes use Open Design's approach: the agent writes real HTML and it runs in a sandboxed preview. This replaces the click-through player in ADR-0017 decision 3.
 

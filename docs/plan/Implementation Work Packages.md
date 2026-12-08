@@ -80,20 +80,32 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 ### HB-04-A — Choose and connect the Notes app
 
 - **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
-- **Deliverable** — Compare candidate notes apps against the [Notes capability](../capabilities/Notes.md), with license and how each would connect to Hermes. After the owner chooses, connect it as a pack.
-- **Done when** — The owner has chosen. Linked notes, search, and a graph work per project, and the Notes acceptance test passes.
+- **Deliverable** — The owner wants something like Obsidian. Start from Obsidian itself on a folder of Markdown notes and Hermes's existing Obsidian skill. Confirm the licence and whether the app may be downloaded on demand. Compare one or two open-source alternatives in case it may not. Check it against the [Notes capability](../capabilities/Notes.md), then connect it as a pack.
+- **Done when** — The app is confirmed with its licence quoted. Linked notes, search, and a graph work per project, and the Notes acceptance test passes.
 
 ### HB-05-A — Choose and connect the Sources app
 
 - **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
-- **Deliverable** — The same for the [Sources capability](../capabilities/Sources.md).
-- **Done when** — The owner has chosen, and the Sources acceptance test passes.
+- **Deliverable** — The owner wants something like NotebookLM, which is a cloud service and cannot be installed. Start from Open Notebook and Hermes's grounded-citations skill. Confirm the licence, compare one or two alternatives, check it against the [Sources capability](../capabilities/Sources.md), then connect it as a pack.
+- **Done when** — The app is confirmed with its licence quoted, and the Sources acceptance test passes.
 
 ### HB-06-A — Choose and connect the Workflows app
 
 - **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
-- **Deliverable** — The same for the [Workflows capability](../capabilities/Workflows.md).
-- **Done when** — The owner has chosen, and the Workflows acceptance test passes.
+- **Deliverable** — The owner wants something like n8n. Read n8n's licence and say whether a pack may download and run it for the owner. If it may not, use Activepieces or another open-source editor. Check it against the [Workflows capability](../capabilities/Workflows.md), and connect it so Hermes can start a workflow and a workflow can call Hermes.
+- **Done when** — The app is confirmed with its licence quoted, and the Workflows acceptance test passes.
+
+### HB-10-A — Choose and test English and Persian voice models
+
+- **Specialists** — Research specialist and QA specialist. **Depends on** — HB-01-A.
+- **Deliverable** — Record what Hermes already provides for speech to text and text to speech, from its source. Shortlist small models from Hugging Face that handle both Persian and English, with size, licence, and whether they run offline. Test the shortlist on the owner's machine with the same short English and Persian samples.
+- **Done when** — A table gives accuracy, speed, and memory per model for each language, with the licence quoted from the model card. It recommends one speech-to-text and one text-to-speech setup, says how each plugs into Hermes, and names any model whose licence forbids the owner's use. Nothing is installed permanently without the owner's choice.
+
+### HB-11-A — Define the always-on assistant
+
+- **Specialists** — Project planner and security reviewer. **Depends on** — HB-01-A, HB-01-C.
+- **Deliverable** — The owner wants something like OpenAI's Dots or Meta's Muse: a personal assistant that keeps working in the background, organises tasks, hands work to specialists, reports back, and asks before anything consequential. List what those products do from their public descriptions. Map each behaviour onto what Hermes already has (the always-on gateway, scheduled jobs, memory, the task board, browser and computer use, messaging) and mark each as present, configurable, or missing. Say what runs on the owner's computer and what that means when it is off.
+- **Done when** — The record proposes a first version built from existing Hermes parts, lists the missing parts with size estimates, and states the approval rules: what the assistant may do alone and what always needs the owner. This package changes documentation only.
 
 ### HB-07-A — One installer
 
