@@ -77,11 +77,11 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 - **Deliverable** — Connect Open Design, or its prototype mechanism, so the agent turns a design into real HTML and runs it in a sandboxed preview inside Next Agent.
 - **Done when** — A three-screen prototype with a branch runs by keyboard. A missing destination is reported and can be repaired. The preview cannot reach the network or the project's files unless allowed.
 
-### HB-04-A — Choose and connect the Notes app
+### HB-04-A — Connect Logseq as the Notes app
 
 - **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
-- **Deliverable** — The owner wants something like Obsidian. Start from Obsidian itself on a folder of Markdown notes and Hermes's existing Obsidian skill. Confirm the licence and whether the app may be downloaded on demand. Compare one or two open-source alternatives in case it may not. Check it against the [Notes capability](../capabilities/Notes.md), then connect it as a pack.
-- **Done when** — The app is confirmed with its licence quoted. Linked notes, search, and a graph work per project, and the Notes acceptance test passes.
+- **Deliverable** — The owner chose Logseq over Obsidian on 2026-12-08, because it is open source and easier to integrate and build in. Logseq is licensed AGPL-3.0, and its latest release on that date was 2.0.4. Quote the licence and say what it requires of us: whether a pack may download and run Logseq unchanged, and what we must publish if we change it. Hermes has an Obsidian skill but no Logseq skill. Look for an existing Logseq connection first (Logseq's own HTTP API and plugin system, or a published MCP server), and write one only if none fits. Check it against the [Notes capability](../capabilities/Notes.md), then connect it as a pack.
+- **Done when** — The licence is quoted with its obligations. Hermes can read, write, and search notes in a project's Logseq graph. Linked notes, search, and a graph work per project, and the Notes acceptance test passes.
 
 ### HB-05-A — Choose and connect the Sources app
 
@@ -98,14 +98,15 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 ### HB-10-A — Choose and test English and Persian voice models
 
 - **Specialists** — Research specialist and QA specialist. **Depends on** — HB-01-A.
-- **Deliverable** — Record what Hermes already provides for speech to text and text to speech, from its source. Shortlist small models from Hugging Face that handle both Persian and English, with size, licence, and whether they run offline. Test the shortlist on the owner's machine with the same short English and Persian samples.
+- **Deliverable** — Test Hermes's built-in voice first. Checked in its source on 2026-12-08: speech to text is local Whisper (model `base`, language pinned to `en`); speech defaults to Edge TTS, which is free but online, with Piper, KittenTTS and NeuTTS as local options; the speech engine is separate from the chat model's engine; no speech model was downloaded on the owner's Mac yet, since they download on first use. Test English and Persian with the same short samples: set the language to auto-detect or Persian, try the `base` and `small` Whisper sizes, and try a Persian voice in Edge TTS and in one local option. Measure memory and speed with the chat model loaded, and confirm the chat model stays loaded. Only if Persian falls short, shortlist small Hugging Face models with size, licence, and whether they run offline, and test those the same way.
 - **Done when** — A table gives accuracy, speed, and memory per model for each language, with the licence quoted from the model card. It recommends one speech-to-text and one text-to-speech setup, says how each plugs into Hermes, and names any model whose licence forbids the owner's use. Nothing is installed permanently without the owner's choice.
 
 ### HB-11-A — Define the always-on assistant
 
 - **Specialists** — Project planner and security reviewer. **Depends on** — HB-01-A, HB-01-C.
-- **Deliverable** — The owner wants something like OpenAI's Dots or Meta's Muse: a personal assistant that keeps working in the background, organises tasks, hands work to specialists, reports back, and asks before anything consequential. List what those products do from their public descriptions. Map each behaviour onto what Hermes already has (the always-on gateway, scheduled jobs, memory, the task board, browser and computer use, messaging) and mark each as present, configurable, or missing. Say what runs on the owner's computer and what that means when it is off.
-- **Done when** — The record proposes a first version built from existing Hermes parts, lists the missing parts with size estimates, and states the approval rules: what the assistant may do alone and what always needs the owner. This package changes documentation only.
+- **Deliverable** — The owner wants something like OpenAI's Dots or Meta's Muse: a personal assistant that keeps working in the background, organises tasks, hands work to specialists, reports back, and asks before anything consequential. List what those products do from their public descriptions. Map each behaviour onto what Hermes already has (the always-on gateway, scheduled jobs, memory, the task board, browser and computer use, messaging) and mark each as present, configurable, or missing.
+- **Where it runs** — The owner offered the home lab server for the always-on part and its model, on the condition that it can send requests to Hermes on the Mac. Design that link. Hermes has an API server for this (`gateway/platforms/api_server.py`): it speaks the OpenAI chat format, defaults to port 8642, listens only on the Mac itself (`127.0.0.1`) by default, and refuses to start without a strong `API_SERVER_KEY`. Say how the home lab reaches it over the private network only, never the public internet; where the key is kept on each machine; which requests the home lab may send and which need the owner's approval on the Mac; and what happens when the Mac is asleep or off. Record the home lab's hardware and which model it can run.
+- **Done when** — The record proposes a first version built from existing Hermes parts, lists the missing parts with size estimates, and states the approval rules: what the assistant may do alone and what always needs the owner. It includes the home lab to Mac link design with its security review. This package changes documentation only.
 
 ### HB-07-A — One installer
 
