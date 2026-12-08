@@ -6,6 +6,8 @@ status: researched
 
 # Open Design — what we port
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - **Repo:** https://github.com/nexu-io/open-design
 - **Licence:** **Apache-2.0**. It is compatible with our AGPL-3.0: Apache-2.0 code can be included, but we must keep its `NOTICE`/attribution and mark any files we change.
 - **Bundled parts with other licences:** these keep their own licences.

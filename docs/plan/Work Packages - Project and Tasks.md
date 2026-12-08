@@ -5,7 +5,9 @@ tags: [plan, tracking, desktop, vault, tasks]
 
 # Project and tasks work packages
 
-Use the parent outcomes and approvals in the [Task Tracker](Task%20Tracker.md). Each card is one reviewable checkpoint, sized for one focused session. The implementation role is in the card. Use separate owners for independent backend and UI work, with one integrator for the shared project store, Tauri command registration, and navigation. Record actual commands and results in the execution table.
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
+Use the parent outcomes and approvals in the [Task Tracker](Previous%20Task%20Tracker.md). Each card is one reviewable checkpoint, sized for one focused session. The implementation role is in the card. Use separate owners for independent backend and UI work, with one integrator for the shared project store, Tauri command registration, and navigation. Record actual commands and results in the execution table.
 
 ## PS-01 · Project instructions
 

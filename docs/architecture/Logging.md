@@ -6,6 +6,8 @@ status: implemented (Waves 1–3; audited 2026-11-16)
 
 # Logging
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 One local diagnostics log for the whole app. It records **how the app behaves** (what started, what failed, how long it took, which component and setting were involved) and never **what people work on** (prompts, answers, note or file contents, messages, task titles, keys, tokens). Nothing ever leaves the machine. Decision: [[ADR-0013 Local Diagnostics Log Without User Content]]. Plan: [[Logging System Plan]].
 
 Code: `crates/diagnostics` (the only writer) and `apps/desktop/src-tauri/src/diagnostics.rs` (startup and the `diag_*` commands). Check: `scripts/check-log-fields.mjs` (in `make check`).

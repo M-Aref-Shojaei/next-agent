@@ -6,6 +6,8 @@ status: draft
 
 # Notes Engine
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 `crates/graph` (`next-agent-graph`) reads and writes **Logseq Markdown file graphs** and keeps a SQLite index of them. It is steps 1–2 of the Logseq MVP in [[Logseq]]. The format follows Logseq **0.10.9 @ c67b8b5** (the last file-graph release), pinned in `upstream.lock.json`. Licence: AGPL-3.0, see [[ADR-0009 Built-in Upstreams by Extraction, AGPL-3.0]]. Why it is its own crate with its own index: [[ADR-0010 Notes Engine Crate With Its Own Index]].
 
 ## Modules

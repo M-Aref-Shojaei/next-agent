@@ -6,6 +6,8 @@ status: living
 
 # Risks and Open Questions
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 ## Risks
 | ID | Risk | Impact | Mitigation |
 |----|------|--------|------------|

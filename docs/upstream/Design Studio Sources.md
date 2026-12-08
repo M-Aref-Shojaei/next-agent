@@ -6,6 +6,8 @@ status: ported
 
 # Design Studio Sources
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 The owner used Open Design and found **serious flaws in its UI, UX and functionality**. So we design the studio's UX ourselves and port only proven *mechanics* from each tool.
 
 | Tool | Licence | Stack | Mechanic we take | Mechanic we leave |

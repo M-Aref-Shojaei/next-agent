@@ -6,6 +6,8 @@ status: draft
 
 # Vault Documentation Service
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 Markdown files are the source of truth. The app writes; it never requires its own DB to read the vault.
 
 ## Layout written into the user's vault

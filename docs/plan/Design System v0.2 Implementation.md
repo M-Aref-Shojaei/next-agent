@@ -1,12 +1,14 @@
 ---
 title: Design System v0.2 Implementation
  tags: [plan, design, ui]
-status: active
+status: retired
 ---
 
 # Design System v0.2 Implementation
 
-Source specification: [[Coding Agent Design System v0.2]]. Existing app stack remains **Tauri 2 + SvelteKit**. Suggested React/Tailwind/Storybook stack is not installed and will not be introduced without a separate decision.
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
+Source specification: [[Design Spec v0.2]]. Existing app stack remains **Tauri 2 + SvelteKit**. Suggested React/Tailwind/Storybook stack is not installed and will not be introduced without a separate decision.
 
 ## Phase 0 — Audit findings
 

@@ -6,6 +6,8 @@ status: in progress
 
 # Logseq — what we build in
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 > **Status:** steps 1–2 (parser/writer, index) are built in `crates/graph`; steps 3–7 (outliner, backlinks and journals, queries, graph view, Mermaid) are the Notes UI in `apps/desktop/src/lib/notes` and `routes/notes`, pinned to tag 0.10.9 @ c67b8b5. See [[Notes Engine]].
 
 - Repo: https://github.com/logseq/logseq

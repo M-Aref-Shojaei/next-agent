@@ -6,6 +6,8 @@ status: vendored
 
 # Coucou: vendored whole
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - **Repo:** https://github.com/Louis-CFM/coucou
 - **Licence:** MIT for the code, © 2026 Louis Raillé. The phone link and `android/` are © Rhytam Biswas, also MIT.
 - **Not covered by the licence:** the name, Mochi, icons, sounds and media (`LICENSE-ASSETS.md`). None are copied. See [[Coucou art to replace]].

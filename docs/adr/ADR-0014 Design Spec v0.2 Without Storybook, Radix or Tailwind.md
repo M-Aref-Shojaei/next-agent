@@ -1,12 +1,12 @@
 ---
 title: ADR-0014 Design Spec v0.2 Without Storybook, Radix or Tailwind
 tags: [adr, ui, design]
-status: accepted
+status: superseded in part
 ---
 
 # ADR-0014 Design Spec v0.2 Without Storybook, Radix or Tailwind
 
-- **Status:** accepted · **Date:** 2026-11-18 · **Deciders:** the owner (asked for "the best option"), the coordinating session
+- **Status:** superseded in part by [[ADR-0017 Scope Decisions 2026-12-08]]: the v0.2 rollout is retired and the look is parked. The tooling choices below (no Storybook, Radix or Tailwind) still hold. · **Date:** 2026-11-18 · **Deciders:** the owner (asked for "the best option"), the coordinating session
 - Builds on [[ADR-0002 SvelteKit Frontend]] and [[ADR-0012 One Design System]]. Spec: [[Design Spec v0.2]]. Plan: [[Design Spec v0.2 Plan]].
 
 ## Context

@@ -6,6 +6,8 @@ status: draft
 
 # Module Boundaries
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 How the project stays updatable: each replaceable dependency sits behind a seam we own.
 See [[ADR-0008 Modular Boundaries For Upstream Sync]]. This note is the working map —
 when you add a dependency that someone else ships, add a row here.

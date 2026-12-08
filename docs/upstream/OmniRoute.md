@@ -6,6 +6,8 @@ status: researched
 
 # OmniRoute — what we add to the gateway
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - **Repo:** https://github.com/diegosouzapw/OmniRoute
 - **Licence:** **MIT** © 2026 diegosouzapw.
 - **Studied:** v3.8.53 (2026-11-06). Branch `release/v3.8.54`.

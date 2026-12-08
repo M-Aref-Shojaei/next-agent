@@ -6,6 +6,8 @@ status: draft
 
 # M1 — Vertical Slice
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Steps are ordered by dependency. Each step lists **deliverables**, **acceptance criteria**, and **tests**. Check items off as they land.
 
 ## Step 0 — Scaffold (M0 carry-over)
@@ -76,7 +78,7 @@ Steps are ordered by dependency. Each step lists **deliverables**, **acceptance 
 - [x] Timeline: messages, tool calls with collapsible output, inline approval cards (Allow / Deny / Always for this workspace).
 - [x] Side-by-side diff reviewer (CodeMirror 6 merge view) with Merge / Discard / Keep.
 - [x] Settings: router, vault path, permission rules editor, audit log viewer (read-only).
-- **Accept:** full exit scenario from [[Roadmap]] runs end-to-end via UI.
+- **Accept:** full exit scenario from the earlier milestone roadmap runs end-to-end via UI.
 - **Tests:** Vitest component tests; Playwright/WebDriver smoke on Linux CI.
 
 ## Definition of done (M1)

@@ -5,6 +5,8 @@ tags: [reference]
 
 # Glossary
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - **Workspace** — a local project directory (usually a git repo) the agent works on; its canonical path is the sandbox root.
 - **Vault** — a folder of Markdown notes (Obsidian/Logseq-compatible); source of truth for knowledge.
 - **Task** — one user request processed end-to-end; owns events, worktree, vault record.

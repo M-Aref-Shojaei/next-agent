@@ -6,6 +6,8 @@ status: draft
 
 # Data Model
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 SQLite (WAL) at `<app_data>/next-agent.db`. See [[ADR-0003 SQLite Metadata, Markdown Source of Truth]]. Schema version 1 is implemented in `crates/core/src/store.rs`; the tables below marked *(M1 step 3)* are not created yet.
 
 ```sql

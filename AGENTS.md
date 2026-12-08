@@ -2,6 +2,14 @@
 
 These rules apply to every task in this repository.
 
+## Reuse upstream implementations across the project
+
+- Start every new capability from a suitable existing implementation. Check the repository first, then upstream projects. Fork, vendor, or port the licensed implementation and refine it for Next Agent.
+- Apply this rule to the entire product, including Hermes, notes and knowledge, design and prototyping, source-grounded answers, workflow automation, specialist agents, and supporting infrastructure.
+- Keep upstream implementations recognizable. Add the integration, compatibility, security, accessibility, and usability changes Next Agent needs.
+- Record the upstream repository, pinned revision, license, attribution, and scope of local changes. Keep required notices with the distributed code and assets.
+- If no suitable upstream implementation is available, document what was evaluated and ask the project owner how to proceed before starting a replacement from scratch.
+
 ## Required task flow
 
 1. **Plan**

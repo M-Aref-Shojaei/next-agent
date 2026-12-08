@@ -6,6 +6,8 @@ status: live
 
 # UI Test Results
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Results of the Playwright UI test pipeline. Each run produces a row in the table below. Review the changes, then **approve** or **reject** here. Approved changes are merged; rejected ones are reverted or fixed before the next run.
 
 ## Change table (awaiting your review)
