@@ -11,7 +11,7 @@ This handoff defines the work to implement the [approved product scope](../Produ
 ## Start and coordination
 
 1. Hermes Agent is the base, and each capability is an existing app connected to it as an on-demand feature pack ([ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)).
-2. **HB-01-A**, **HB-01-B**, and **HB-01-C** can start now. Pass cards to the Hermes agent one at a time. The coordinating session reviews each result against its card and approves or rejects it.
+2. Follow the order in the [task tracker's execution queue](Task%20Tracker.md#execution-queue). Pass cards to the Hermes agent one at a time. The coordinating session reviews each result against its card and approves or rejects it.
 3. Connect through Hermes's plugin, skill, and tool-connection mechanisms. Change Hermes's own code only when no extension point exists, and say so in the report.
 4. Record each connected app's repository, pinned revision, license, and local changes.
 5. Functionality first. No card changes Hermes's interface until HB-09.
@@ -47,21 +47,53 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 - **Deliverable** — A comparison of Hermes's approval, permission, and audit behaviour with the boundaries in [Architecture and safeguards](../architecture/Architecture.md) and with the repository's own permission engine. Cover project isolation, scoped permissions for delegated work, the record of approvals, and what reaches logs.
 - **Done when** — Each boundary is marked met, partly met, or not met by Hermes, with the source file quoted. Gaps have a proposed fix by configuration, plugin, or reuse of repository code. This package changes documentation only.
 
-### HB-02-A — Define a project and propose packs
+The cards from here are the full build, in order. Each pack follows the same four steps: confirm the app and its licence and prove it runs inside Next Agent; connect it as a pack; verify it; then it joins the whole-product test.
 
-- **Specialists** — Software engineer and product designer. **Depends on** — HB-01-A.
-- **Deliverable** — The Next Agent plugin, with a project-definition flow: what the project is, where its files are, and what the owner wants to do. From the answers, the agent proposes which packs the project needs. The list is saved with the project.
-- **Done when** — With no project, Next Agent shows project definition. The saved pack list reloads after a restart. Two projects keep separate lists. The flow works by keyboard.
+### HB-01-D — Close the safeguard gaps
 
-### HB-02-B — Install a pack on demand
+- **Specialists** — Security reviewer and software engineer. **Depends on** — HB-01-C.
+- **Deliverable** — Take each boundary HB-01-C marks "partly met" or "not met". Fix it by Hermes configuration first, then by the Next Agent plugin, then by reusing repository code. Bring anything that would need a change to Hermes itself to the owner.
+- **Done when** — Each gap is fixed with a test that shows it, or is listed as accepted by the owner with the reason. No gap is left unrecorded.
 
-- **Specialists** — Software engineer, DevOps specialist, and independent code reviewer. **Depends on** — HB-02-A.
-- **Deliverable** — A pack catalog and installer inside the plugin. A pack names its apps, their pinned versions, checksums, licenses, and how each connects to Hermes. Installing asks the owner once, then downloads, verifies, installs, and connects without further steps.
-- **Done when** — A missing pack shows an Install button during project definition. Pressing it ends with the pack usable. A failed download or a checksum mismatch stops with a clear message and leaves nothing half-installed. Removing a pack works. Nothing installs without the owner's click.
+### HB-02-A — Create the Next Agent plugin
 
-### HB-03-A — Open OpenPencil inside Next Agent
+- **Specialists** — Software engineer and independent code reviewer. **Depends on** — HB-01-A.
+- **Deliverable** — A plugin in this repository with the two halves Hermes expects: an agent half and a desktop half ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 7). It is installed with Hermes's own command, from our repository, pinned to one commit, as ADR-0020 section 5 recommends. It adds one "Next Agent" screen and one `/nextagent` command and nothing else. It stays inside Hermes's public plugin surface and changes no Hermes file. Upstream notices are recorded.
+- **Done when** — On the owner's Mac, a pinned install passes Hermes's security scan with no finding that needs confirmation. The screen opens and the command answers. Removing the plugin leaves nothing behind. The plugin's tests run in CI.
+
+### HB-02-B — Define the pack format and the pack list
+
+- **Specialists** — Software architect and software engineer. **Depends on** — HB-02-A.
+- **Deliverable** — A pack file states: the pack's name; each app with its official source, pinned version, checksum, licence, and notices; how the app is started and stopped; the local address its screen is shown from; which tools and skills connect it to Hermes; and where it keeps each project's data. A pack list names Design, Notes, Sources, Workflows, Voice, and Assistant with their status. A check refuses an incomplete pack file.
+- **Done when** — A pack file without a pin, a checksum, or a licence is refused with a clear message. The pack list shows on the Next Agent screen. The format is documented with one worked example.
+
+### HB-02-C — Install, start, and stop a pack's app
+
+- **Specialists** — Software engineer, DevOps specialist, and independent security reviewer. **Depends on** — HB-02-B.
+- **Deliverable** — Hermes has no ready-made call for running an outside app ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 2), so the plugin provides it, modelled on how Hermes manages its own local model engine. It downloads from the official source, verifies the checksum, stages and then publishes the files, starts the app as a child process that listens only on the owner's computer, checks it is healthy, and stops it when Hermes quits or the pack is removed. The owner is asked once per install.
+- **Done when** — With a small sample app: Install ends with the app running. A failed download or a checksum mismatch stops with a clear message and leaves nothing half-installed. No process is left running after Hermes quits. Nothing listens beyond the computer itself. It works on macOS, and the report says what differs on Windows and Linux. The security review has no open finding.
+
+### HB-02-D — Show a pack's app in a Hermes panel
+
+- **Specialists** — Software engineer and product designer. **Depends on** — HB-02-C.
+- **Deliverable** — A panel in the Hermes desktop app that shows a running pack app through Hermes's sandboxed frame ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 1). That frame gives the page no storage of its own and no access to the rest of Hermes. Test with the sample app what works inside it: saving state, clipboard, opening and saving files, keyboard focus, and resizing. For each thing that does not work, record the approved way around it or name the change that would be needed.
+- **Done when** — The sample app opens in a panel, survives switching away and back, and closes when its pack stops. A table lists what works and what does not inside the frame. No Hermes file is changed, or the one change needed is named and brought to the owner before anything else is built on it.
+
+### HB-02-E — Define a project and propose packs
 
 - **Specialists** — Software engineer and product designer. **Depends on** — HB-02-B.
+- **Deliverable** — The Next Agent plugin, with a project-definition flow: what the project is, where its files are, and what the owner wants to do. From the answers, the agent proposes which packs the project needs. The list is saved with the project. Hermes already has projects with create and list calls, but no signal when one is created ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 3), so the plugin checks at session start.
+- **Done when** — With no project, Next Agent shows project definition. The saved pack list reloads after a restart. Two projects keep separate lists. The flow works by keyboard.
+
+### HB-02-F — Install packs from project definition and list them per project
+
+- **Specialists** — Software engineer, product designer, and QA specialist. **Depends on** — HB-02-C, HB-02-D, HB-02-E.
+- **Deliverable** — During project definition, each proposed pack that is not installed shows an Install button. The packs a project uses are listed in the left sidebar and open in the panel. The owner can add or remove a pack for a project. Reopening a project brings back the same packs.
+- **Done when** — A missing pack shows Install; pressing it ends with the pack open in a panel. Two projects keep different pack lists. Adding and removing a pack works. Nothing installs without the owner's click. The flow works by keyboard.
+
+### HB-03-A — Build OpenPencil into Next Agent
+
+- **Specialists** — Software engineer and product designer. **Depends on** — HB-02-F.
 - **Deliverable** — The Design pack installs OpenPencil and its tool connection, and its editor opens inside Next Agent, scoped to the project. The owner must not have to open the separate OpenPencil desktop app (ADR-0019 decision 5). OpenPencil's README lists three routes to try, in this order: its web build (it "runs in the browser as a PWA") served locally by the pack and shown in Hermes's sandboxed frame; its Vue SDK for embedding the editor in another app; and its command-line tool, which works on files without the app. Check two things before choosing: whether the web build works inside the sandboxed frame, which gives the page no storage of its own ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 1), and whether the agent's tool connection can reach the editor when it runs that way rather than as the desktop app.
 - **Done when** — A design is created, saved, reopened, and exported as `.fig` without leaving Next Agent. The agent changes the open design on request. The report says what a `.fig` export could not carry.
 
@@ -77,42 +109,138 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 - **Deliverable** — Connect Open Design, or its prototype mechanism, so the agent turns a design into real HTML and runs it in a sandboxed preview inside Next Agent.
 - **Done when** — A three-screen prototype with a branch runs by keyboard. A missing destination is reported and can be repaired. The preview cannot reach the network or the project's files unless allowed.
 
-### HB-04-A — Connect Logseq as the Notes app
+### HB-03-D — Verify the Design pack
 
-- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
-- **Deliverable** — The owner chose Logseq over Obsidian on 2026-12-08, because it is open source and easier to integrate and build in. Logseq is licensed AGPL-3.0, and its latest release on that date was 2.0.4. Quote the licence and say what it requires of us: whether a pack may download and run Logseq unchanged, and what we must publish if we change it. Hermes has an Obsidian skill but no Logseq skill. Look for an existing Logseq connection first (Logseq's own HTTP API and plugin system, or a published MCP server), and write one only if none fits. Check it against the [Notes capability](../capabilities/Notes.md), then connect it as a pack.
-- **Done when** — The licence is quoted with its obligations. Hermes can read, write, and search notes in a project's Logseq graph. Linked notes, search, and a graph work per project, and the Notes acceptance test passes.
+- **Specialists** — QA specialist and independent code reviewer. **Depends on** — HB-03-B, HB-03-C.
+- **Deliverable** — Run the acceptance test in the [Design capability](../capabilities/Design.md) from a clean install of the pack, in a new project.
+- **Done when** — Each acceptance step is recorded as passed or failed with evidence. Failures are returned to the card that owns them. The pack's licence and notices are in place.
 
-### HB-05-A — Choose and connect the Sources app
+### HB-04-A — Confirm Logseq and choose how it runs inside Next Agent
 
-- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
-- **Deliverable** — The owner wants something like NotebookLM, which is a cloud service and cannot be installed. Start from Open Notebook and Hermes's grounded-citations skill. Confirm the licence, compare one or two alternatives, check it against the [Sources capability](../capabilities/Sources.md), then connect it as a pack.
-- **Done when** — The app is confirmed with its licence quoted, and the Sources acceptance test passes.
+- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-D.
+- **Deliverable** — The owner chose Logseq over Obsidian on 2026-12-08, because it is open source and easier to integrate and build in. Logseq is licensed AGPL-3.0, and its latest release on that date was 2.0.4. Quote the licence and say what it requires of us: whether a pack may download and run Logseq unchanged, and what we must publish if we change it. Hermes has an Obsidian skill but no Logseq skill. Look for an existing Logseq connection first (Logseq's own HTTP API and plugin system, or a published MCP server), and write one only if none fits. Check it against the [Notes capability](../capabilities/Notes.md). Choose how it runs inside Next Agent: Logseq's web build in a panel, its desktop app, or working on the note files directly. Prove the choice on a scratch graph: Logseq shows in a panel and Hermes reads and writes one note.
+- **Done when** — The licence is quoted with its obligations. The chosen way of running Logseq is shown working on a scratch graph: it appears in a panel, and Hermes reads and writes one note. What does not work is listed.
 
-### HB-06-A — Choose and connect the Workflows app
+### HB-04-B — Connect Logseq as the Notes pack
 
-- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-B.
-- **Deliverable** — The owner wants something like n8n. Read n8n's licence and say whether a pack may download and run it for the owner. If it may not, use Activepieces or another open-source editor. Check it against the [Workflows capability](../capabilities/Workflows.md), and connect it so Hermes can start a workflow and a workflow can call Hermes.
-- **Done when** — The app is confirmed with its licence quoted, and the Workflows acceptance test passes.
+- **Specialists** — Software engineer and QA specialist. **Depends on** — HB-04-A, HB-02-F.
+- **Deliverable** — A Notes pack file for Logseq. Each project gets its own graph. Hermes gets tools to read, write, search, and link notes in the current project's graph only.
+- **Done when** — Installing the pack from project definition opens Logseq in a panel on that project's graph. The agent creates a note, links it, and finds it by search. A second project cannot see the first project's notes.
+
+### HB-04-C — Verify the Notes pack
+
+- **Specialists** — QA specialist and independent code reviewer. **Depends on** — HB-04-B.
+- **Deliverable** — Run the acceptance test in the [Notes capability](../capabilities/Notes.md) from a clean install of the pack, in a new project.
+- **Done when** — Each acceptance step is recorded as passed or failed with evidence. Failures are returned to the card that owns them. The pack's licence and notices are in place.
+
+### HB-05-A — Choose the Sources app and how it runs inside Next Agent
+
+- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-D.
+- **Deliverable** — The owner wants something like NotebookLM, which is a cloud service and cannot be installed. Start from Open Notebook and Hermes's grounded-citations skill. Confirm the licence, compare one or two alternatives, and check the choice against the [Sources capability](../capabilities/Sources.md). Prove it on scratch material: the app shows in a panel and answers one question with a citation, using a model Hermes already runs.
+- **Done when** — The app is chosen with its licence quoted. The proof works on scratch material, with what does not work listed. The report says which model it used and what left the computer, if anything.
+
+### HB-05-B — Connect the Sources pack
+
+- **Specialists** — Software engineer and QA specialist. **Depends on** — HB-05-A, HB-02-F.
+- **Deliverable** — A Sources pack file for the chosen app. Each project has its own material. The app uses the models Hermes provides, so no second model setup is needed. Hermes gets tools to add material, ask a question, and return an answer with citations.
+- **Done when** — Installing the pack opens the app in a panel on that project's material. A cited answer traces to the passage it came from. A claim with no support is flagged. A second project cannot see the first project's material.
+
+### HB-05-C — Verify the Sources pack
+
+- **Specialists** — QA specialist and independent code reviewer. **Depends on** — HB-05-B.
+- **Deliverable** — Run the acceptance test in the [Sources capability](../capabilities/Sources.md) from a clean install of the pack, in a new project.
+- **Done when** — Each acceptance step is recorded as passed or failed with evidence. Failures are returned to the card that owns them. The pack's licence and notices are in place.
+
+### HB-06-A — Choose the Workflows app and how it runs inside Next Agent
+
+- **Specialists** — Research specialist and software engineer. **Depends on** — HB-02-D.
+- **Deliverable** — The owner wants something like n8n. Read n8n's licence and say whether a pack may download and run it for the owner. If it may not, use Activepieces or another open-source editor. Check the choice against the [Workflows capability](../capabilities/Workflows.md). Prove it: the editor shows in a panel and a two-step workflow runs.
+- **Done when** — The app is chosen with its licence quoted and the reason. The proof works, with what does not work listed.
+
+### HB-06-B — Connect the Workflows pack
+
+- **Specialists** — Software engineer, workflow designer, and independent security reviewer. **Depends on** — HB-06-A, HB-02-F.
+- **Deliverable** — A Workflows pack file for the chosen app. Each project has its own workflows. Hermes gets tools to list, start, and check a workflow. A workflow step can send a request to Hermes, and that request passes through Hermes's approvals like any other.
+- **Done when** — Installing the pack opens the editor in a panel. The agent starts a branched workflow and reports its result. A workflow step that asks Hermes to do something consequential waits for the owner's approval. The security review has no open finding.
+
+### HB-06-C — Verify the Workflows pack
+
+- **Specialists** — QA specialist and independent code reviewer. **Depends on** — HB-06-B.
+- **Deliverable** — Run the acceptance test in the [Workflows capability](../capabilities/Workflows.md) from a clean install of the pack, in a new project.
+- **Done when** — Each acceptance step is recorded as passed or failed with evidence. Failures are returned to the card that owns them. The pack's licence and notices are in place.
 
 ### HB-10-A — Choose and test English and Persian voice models
 
 - **Specialists** — Research specialist and QA specialist. **Depends on** — HB-01-A.
 - **Deliverable** — Test Hermes's built-in voice first. Checked in its source on 2026-12-08: speech to text is local Whisper (model `base`, language pinned to `en`); speech defaults to Edge TTS, which is free but online, with Piper, KittenTTS and NeuTTS as local options; the speech engine is separate from the chat model's engine; no speech model was downloaded on the owner's Mac yet, since they download on first use. Test English and Persian with the same short samples: set the language to auto-detect or Persian, try the `base` and `small` Whisper sizes, and try a Persian voice in Edge TTS and in one local option. Measure memory and speed with the chat model loaded, and confirm the chat model stays loaded. Test Hex as well: the owner already uses it for English dictation and rates it highly. Hex is MIT-licensed local dictation for macOS, Windows and Linux (`anomalyco/hex`; version 3.7.0 with the Parakeet Unified English model is on the owner's Mac). It has a command-line tool, an authenticated local API, and a model picker that includes Whisper large-v3-turbo for other languages. Check which Hex model handles Persian and how well, and whether Hermes can call Hex through its declared command provider (`stt.providers.<name>: type: command`) or Hex's local API. Hex covers speech to text only, so speech output still needs its own choice. Only if Persian still falls short, shortlist small Hugging Face models with size, licence, and whether they run offline, and test those the same way.
-- **Done when** — A table gives accuracy, speed, and memory per model for each language, with the licence quoted from the model card. It recommends one speech-to-text and one text-to-speech setup, says how each plugs into Hermes, and names any model whose licence forbids the owner's use. Nothing is installed permanently without the owner's choice.
+- **Done when** — A table gives accuracy, speed, and memory per model for each language, with the licence quoted from the model card. It recommends one speech-to-text and one text-to-speech setup, says how each plugs into Hermes, and names any model whose licence forbids the owner's use. Nothing is installed permanently without the owner's choice. It also writes the acceptance test for the Voice pack.
+
+### HB-10-B — Set up the Voice pack
+
+- **Specialists** — Software engineer and QA specialist. **Depends on** — HB-10-A, HB-02-C.
+- **Deliverable** — A Voice pack file for the setup HB-10-A recommends. Installing it downloads the chosen speech models and sets Hermes's voice settings for English and Persian. The owner can switch language, or it is detected.
+- **Done when** — After Install, the owner dictates and hears a reply in English and in Persian. The chat model stays loaded while voice runs. Nothing is sent off the computer unless the owner chose an online voice, and the pack says so.
+
+### HB-10-C — Verify the Voice pack
+
+- **Specialists** — QA specialist and independent code reviewer. **Depends on** — HB-10-B.
+- **Deliverable** — Run the Voice acceptance test written in HB-10-A from a clean install of the pack.
+- **Done when** — Each acceptance step is recorded as passed or failed with evidence, for both languages. Each model's licence is in place.
 
 ### HB-11-A — Define the always-on assistant
 
 - **Specialists** — Project planner and security reviewer. **Depends on** — HB-01-A, HB-01-C.
 - **Deliverable** — The owner wants something like OpenAI's Dots or Meta's Muse: a personal assistant that keeps working in the background, organises tasks, hands work to specialists, reports back, and asks before anything consequential. List what those products do from their public descriptions. Map each behaviour onto what Hermes already has (the always-on gateway, scheduled jobs, memory, the task board, browser and computer use, messaging) and mark each as present, configurable, or missing.
 - **Where it runs** — The owner offered the home lab server for the always-on part and its model, on the condition that it can send requests to Hermes on the Mac. Design that link. Hermes has an API server for this (`gateway/platforms/api_server.py`): it speaks the OpenAI chat format, defaults to port 8642, listens only on the Mac itself (`127.0.0.1`) by default, and refuses to start without a strong `API_SERVER_KEY`. Say how the home lab reaches it over the private network only, never the public internet; where the key is kept on each machine; which requests the home lab may send and which need the owner's approval on the Mac; and what happens when the Mac is asleep or off. Record the home lab's hardware and which model it can run.
-- **Done when** — The record proposes a first version built from existing Hermes parts, lists the missing parts with size estimates, and states the approval rules: what the assistant may do alone and what always needs the owner. It includes the home lab to Mac link design with its security review. This package changes documentation only.
+- **Done when** — The record proposes a first version built from existing Hermes parts, lists the missing parts with size estimates, and states the approval rules: what the assistant may do alone and what always needs the owner. It includes the home lab to Mac link design with its security review. This package changes documentation only. It also writes the acceptance test for the Assistant pack.
 
-### HB-07-A — One installer
+### HB-11-B — Connect the home lab server to Hermes on the Mac
 
-- **Specialists** — DevOps specialist and independent code reviewer. **Depends on** — HB-03-C.
-- **Deliverable** — One install for macOS, Windows, and Linux that sets up Hermes and the Next Agent plugin, starting from Hermes's own bootstrap installer.
-- **Done when** — On a clean machine of each platform, one install ends with Next Agent open at project definition. The report covers signing and what the owner must provide.
+- **Specialists** — DevOps specialist and independent security reviewer. **Depends on** — HB-11-A, HB-01-D.
+- **Deliverable** — Set up the link designed in HB-11-A, using Hermes's own API server. It is reachable from the home lab over the private network only. The key is stored properly on each machine. The requests the home lab may send are limited as HB-11-A states.
+- **Done when** — A request from the home lab reaches Hermes on the Mac and its answer returns. A request without the key, or from outside the private network, is refused. A consequential request waits for the owner's approval on the Mac. When the Mac is asleep or off, the home lab reports that plainly and retries as designed. The security review has no open finding.
+
+### HB-11-C — Build the always-on behaviours
+
+- **Specialists** — Software engineer and project planner. **Depends on** — HB-11-B.
+- **Deliverable** — An Assistant pack built from the Hermes parts HB-11-A names: scheduled jobs, memory, the task board, and handing work to specialists. It keeps a list of what it is doing, reports when something finishes, and checks in before anything consequential. Only the missing parts HB-11-A lists are written new.
+- **Done when** — The assistant carries one task across a restart, hands part of it to a specialist, and reports the result. It asks before a consequential step and does nothing consequential without the owner. The owner can see and stop everything it is doing.
+
+### HB-11-D — Verify the Assistant pack
+
+- **Specialists** — QA specialist and independent security reviewer. **Depends on** — HB-11-C.
+- **Deliverable** — Run the Assistant acceptance test written in HB-11-A, with the assistant on the home lab and Hermes on the Mac.
+- **Done when** — Each acceptance step is recorded as passed or failed with evidence. The approval rules hold in every step.
+
+### HB-07-A — One installer for macOS
+
+- **Specialists** — DevOps specialist and independent code reviewer. **Depends on** — HB-02-F.
+- **Deliverable** — One install for macOS. It runs Hermes's own installer and then installs the Next Agent plugin from our repository, pinned to one commit ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 5). No pack is installed at this point; packs install on demand.
+- **Done when** — On a clean Mac, one install ends with Next Agent open at project definition. The report covers signing and what the owner must provide.
+
+### HB-07-B — One installer for Windows and Linux
+
+- **Specialists** — DevOps specialist and QA specialist. **Depends on** — HB-07-A.
+- **Deliverable** — The same install for Windows and Linux. Each pack is checked on each platform, using the platform notes from HB-02-C.
+- **Done when** — On a clean machine of each platform, one install ends with Next Agent open at project definition. A table says which packs work on which platform, and what is missing where one does not.
+
+### HB-07-C — Updates
+
+- **Specialists** — DevOps specialist and software engineer. **Depends on** — HB-07-A.
+- **Deliverable** — Say how each part updates: Hermes by its own updater, the plugin by moving its pinned commit, and each pack by a new pinned version and checksum. Check the plugin against a newer Hermes before the pin moves.
+- **Done when** — An update of each part is shown working, and a failed update leaves the previous version running. The steps to release an update are written down.
+
+### HB-08-A — Run the complete first workflow
+
+- **Specialists** — QA specialist, product designer, and independent reviewer. **Depends on** — HB-03-D, HB-04-C, HB-05-C, HB-06-C, HB-10-C, HB-11-D, HB-01-D, HB-07-A.
+- **Deliverable** — From a clean install, run the first workflow in the [white paper](../Product.md) in the actual interface, using every pack the workflow needs.
+- **Done when** — Each step is recorded as passed or failed with evidence. Gaps are listed with the card that owns each one. Nothing is marked verified without the owner's approval.
+
+### HB-09-A — Plan the interface change
+
+- **Specialists** — Product designer and software architect. **Depends on** — HB-08-A.
+- **Deliverable** — Plan the interface from the working product. Every screen uses one design system, and each pack app's settings are reached from Next Agent's own Settings. Prefer a plugin or theme; name anything that would need a fork of Hermes ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md) section 6).
+- **Done when** — The plan lists each change, how it is made, and its cost. Anything needing a fork is brought to the owner before work starts.
 
 ## Superseded cards
 
