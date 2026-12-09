@@ -1,12 +1,12 @@
 ---
 title: ADR-0022 Next Agent Is a Hermes Fork With an Add-on Marketplace
 tags: [adr, architecture, hermes, scope, marketplace]
-status: proposed
+status: accepted
 ---
 
 # ADR-0022 Next Agent is a Hermes fork with an add-on marketplace
 
-- **Status:** proposed (owner decision, wording awaiting the owner's approval) · **Date:** 2026-12-09
+- **Status:** accepted (owner approved the wording on 2026-12-09) · **Date:** 2026-12-09
 - **Supersedes:** decisions 1, 2 and 3 of [[ADR-0019 Next Agent Is Hermes Plus On-Demand Feature Packs]]. ADR-0019 decisions 4, 5 and 6 still hold. **Background:** [[ADR-0020 Extending Hermes for Next Agent (HB-01-A)]], which describes the plugin route this decision replaces.
 
 ## Context
@@ -40,6 +40,8 @@ status: proposed
 - **Safeguards still apply.** Approvals, permissions, project isolation and logs follow [Architecture and safeguards](../architecture/Architecture.md). HB-01-C compares Hermes with them.
 
 ## Open questions for the owner
+Still open after approval. They are needed before NA-04-A, not before the audit.
+
 1. Where the fork lives: a new repository, or this one with the old app removed.
 2. How often the fork takes Hermes updates.
 3. Whether the marketplace lists only our own add-ons, or others can publish too.

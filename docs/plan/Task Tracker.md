@@ -13,7 +13,7 @@ Next Agent is a fork of Hermes Agent with an add-on marketplace ([ADR-0022](../a
 | ID | Task | Depends on | Status | Acceptance evidence | Approved |
 |---|---|---|---|---|---|
 | DOC-03 | Record the decisions of 2026-12-08 in the docs and tasks | — | In review | Product, capability, architecture, roadmap, tracker, and work-package docs match ADR-0017 and ADR-0019. Checks pass. PR #21. | ☐ |
-| NA-01 | Define the new Next Agent: a Hermes fork with an add-on marketplace | — | In review | ADR-0022 is accepted by the owner, with its open questions answered. | ☐ |
+| NA-01 | Define the new Next Agent: a Hermes fork with an add-on marketplace | — | Done | ADR-0022 is accepted by the owner, with its open questions answered. | ☐ |
 | NA-02 | Audit the old app and delete what does not fit | NA-01 | Planned | Every part of the old app has a verdict with evidence; the owner approves; rejected parts are deleted and the rest still builds. | ☐ |
 | NA-03 | Create the fork and its marketplace | NA-01 | Planned | Next Agent runs from the fork, takes a Hermes update by written steps, and installs a sample add-on with one press and no sign-in. | ☐ |
 | HB-01 | Confirm how Hermes is extended and what already works | — | In progress | A record from the Hermes source covers plugin screens, on-demand installs, and project creation. A live test shows the agent changing an OpenPencil design. Hermes's approvals are compared with the safeguards. | ☐ |
@@ -38,7 +38,7 @@ Since 2026-12-09 the order is: approve the new definition, audit the old app, cr
 
 | Package | Stage | What it delivers | Depends on | Suggested lead | Status | Assignee and evidence |
 |---|---|---|---|---|---|---|
-| [NA-01-A](Implementation%20Work%20Packages.md#na-01-a--approve-the-new-definition) | Next Agent fork | The owner's approved definition of the new Next Agent | — | Owner | In review | — |
+| [NA-01-A](Implementation%20Work%20Packages.md#na-01-a--approve-the-new-definition) | Next Agent fork | The owner's approved definition of the new Next Agent | — | Owner | Done | Owner approved ADR-0022 on 2026-12-09. Its three open questions are still open and are needed before NA-04-A. |
 | [NA-02-A](Implementation%20Work%20Packages.md#na-02-a--audit-the-old-next-agent-app-against-the-new-definition) | Next Agent fork | A keep or delete verdict, with evidence, for every part of the old app | NA-01-A | Software architect | Planned | — |
 | [NA-03-A](Implementation%20Work%20Packages.md#na-03-a--delete-what-the-audit-rejects) | Next Agent fork | The old app's rejected parts removed | NA-02-A | Software engineer | Planned | — |
 | [NA-04-A](Implementation%20Work%20Packages.md#na-04-a--create-the-next-agent-fork-of-hermes) | Next Agent fork | Next Agent running from its own fork of Hermes | NA-01-A | DevOps specialist | Planned | — |
