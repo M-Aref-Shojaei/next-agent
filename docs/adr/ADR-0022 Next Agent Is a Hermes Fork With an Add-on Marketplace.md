@@ -39,9 +39,7 @@ status: accepted
 - **The old app may lose most of its code.** The audit decides. Nothing is deleted before the owner approves the audit.
 - **Safeguards still apply.** Approvals, permissions, project isolation and logs follow [Architecture and safeguards](../architecture/Architecture.md). HB-01-C compares Hermes with them.
 
-## Open questions for the owner
-Still open after approval. They are needed before NA-04-A, not before the audit.
-
-1. Where the fork lives: a new repository, or this one with the old app removed.
-2. How often the fork takes Hermes updates.
-3. Whether the marketplace lists only our own add-ons, or others can publish too.
+## Owner's answers (2026-12-09)
+1. **Where the fork lives:** in this repository. The old app is reviewed first (NA-02-A); the parts the owner rejects are deleted (NA-03-A), and the fork goes in after that.
+2. **Taking Hermes updates:** a watcher checks Hermes's releases and reports whether each one is stable and fits our goal. The fork takes an update only after that check and the owner's approval, perhaps weekly, perhaps monthly, depending on how Hermes's maintainers work. For reference: Hermes published a stable release every three to seven days from October to December 2026, with test builds in between, and released v1.0.0 on 2026-12-08.
+3. **Who publishes add-ons:** others can too. The owner does not want a monopoly. Because an add-on's code runs inside Next Agent's core, a third-party add-on needs a review, a signature and limited permissions before it can be installed. NA-05-A designs this.

@@ -51,15 +51,21 @@ These cards come first. The add-on cards are written after the audit (NA-02-A), 
 
 ### NA-04-A — Create the Next Agent fork of Hermes
 
-- **Specialists** — DevOps specialist and software architect. **Depends on** — NA-01-A.
-- **Deliverable** — Create the fork where the owner decides (NA-01-A). It builds and runs from source on the owner's Mac under the Next Agent name. Hermes's own tests run in CI. Write down how the fork takes Hermes updates, and keep Next Agent's own changes in clearly separated folders so updates stay cheap.
+- **Specialists** — DevOps specialist and software architect. **Depends on** — NA-03-A.
+- **Deliverable** — Create the fork in this repository, after the old app's rejected parts are deleted (NA-03-A). Start from Hermes's latest stable release, not a test build. It builds and runs from source on the owner's Mac under the Next Agent name. Hermes's own tests run in CI. Write down how the fork takes Hermes updates, and keep Next Agent's own changes in clearly separated folders so updates stay cheap.
 - **Done when** — Next Agent starts from the fork and passes Hermes's test suite. One Hermes update is taken by following the written steps, and the time it took is recorded. The licence and attribution for Hermes are in place.
 
 ### NA-05-A — Build the add-on marketplace into the fork
 
 - **Specialists** — Software architect, software engineer, and independent security reviewer. **Depends on** — NA-04-A.
 - **Deliverable** — A marketplace screen inside Next Agent, and the add-on system behind it. An add-on is a folder of code with a manifest: name, version, licence, upstream source and pin, the tools, screens, settings and data it adds. Install adds it to the running product and wires it into Hermes's core; Remove takes it out cleanly. No add-on asks for a sign-in, a key or setup answers. Use Hermes's own extension points where they fit ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md)).
-- **Done when** — A sample add-on installs with one press, adds a tool the agent can use and a screen in the same window, survives a restart, and removes cleanly. A damaged or unsigned add-on is refused with a clear message. The security review has no open finding.
+- **Done when** — A sample add-on installs with one press, adds a tool the agent can use and a screen in the same window, survives a restart, and removes cleanly. A damaged or unsigned add-on is refused with a clear message. Others can publish add-ons too, so the card also defines how a third-party add-on is reviewed, signed, and limited to the permissions it declares, and the owner approves that design. The security review has no open finding.
+
+### NA-06-A — Watch Hermes releases and take updates
+
+- **Specialists** — DevOps specialist and independent code reviewer. **Depends on** — NA-04-A.
+- **Deliverable** — A watcher that checks Hermes's new stable releases on a schedule. For each one it reports what changed, whether it is stable (no follow-up fix release within a few days, no open regression reports it can find), whether it touches the parts Next Agent changed, and whether Next Agent's tests pass on it. The owner decides whether to take it.
+- **Done when** — The watcher reports on one real Hermes release with those four answers. Taking an approved update follows the written steps from NA-04-A and leaves Next Agent working. Nothing is updated without the owner's approval.
 
 ## Hermes-based packages (on hold)
 
