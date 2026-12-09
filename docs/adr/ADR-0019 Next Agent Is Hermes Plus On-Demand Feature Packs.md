@@ -7,6 +7,7 @@ status: accepted
 # ADR-0019 Next Agent is Hermes plus on-demand feature packs
 
 - **Status:** accepted (owner decision) · **Date:** 2026-12-08
+- **Changed by:** [[ADR-0022 Next Agent Is a Hermes Fork With an Add-on Marketplace]] (2026-12-09), which replaces decisions 1, 2 and 3. Next Agent is now a fork of Hermes with an add-on marketplace, not unchanged Hermes plus a plugin.
 - **Supersedes:** [[ADR-0015 Implementation Baseline (V1-01-A)]]. **Changes:** decisions 1, 2, 3 and 6 of [[ADR-0017 Scope Decisions 2026-12-08]]. **Evidence:** [[ADR-0018 Hermes Model Handling (MDL-01-A)]].
 
 ## Context

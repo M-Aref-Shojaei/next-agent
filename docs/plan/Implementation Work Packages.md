@@ -11,7 +11,7 @@ This handoff defines the work to implement the [approved product scope](../Produ
 ## Start and coordination
 
 1. Hermes Agent is the base, and each capability is an existing app connected to it as an on-demand feature pack ([ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)).
-2. Follow the order in the [task tracker's execution queue](Task%20Tracker.md#execution-queue). Pass cards to the Hermes agent one at a time. The coordinating session reviews each result against its card and approves or rejects it.
+2. Next Agent is now a fork of Hermes with an add-on marketplace ([ADR-0022](../adr/ADR-0022%20Next%20Agent%20Is%20a%20Hermes%20Fork%20With%20an%20Add-on%20Marketplace.md)). Start with the NA cards. Pass cards to the Hermes agent one at a time. The coordinating session reviews each result against its card and approves or rejects it.
 3. Connect through Hermes's plugin, skill, and tool-connection mechanisms. Change Hermes's own code only when no extension point exists, and say so in the report.
 4. Record each connected app's repository, pinned revision, license, and local changes.
 5. Functionality first. No card changes Hermes's interface until HB-09.
@@ -27,7 +27,43 @@ If the curated Hermes specialist catalog is installed, use the matching aliases 
 | Design and communication | `product-designer`, `communications`, `support` |
 | Subject specialties | `accounting`, `seo`, `geo`, `teacher`, `instructor` |
 
-## Hermes-based packages
+## Next Agent fork (ADR-0022)
+
+These cards come first. The add-on cards are written after the audit (NA-02-A), one add-on at a time, starting from each app's licensed code.
+
+### NA-01-A — Approve the new definition
+
+- **Specialists** — Owner and project planner. **Depends on** — —.
+- **Deliverable** — The owner reads [ADR-0022](../adr/ADR-0022%20Next%20Agent%20Is%20a%20Hermes%20Fork%20With%20an%20Add-on%20Marketplace.md) and approves or corrects it, and answers its three open questions: where the fork lives, how often it takes Hermes updates, and who may publish add-ons.
+- **Done when** — ADR-0022 is marked accepted, with the owner's answers recorded in it.
+
+### NA-02-A — Audit the old Next Agent app against the new definition
+
+- **Specialists** — Software architect and independent code reviewer. **Depends on** — NA-01-A.
+- **Deliverable** — List every feature of the earlier Next Agent app in this repository: the desktop app under `apps/desktop`, the Rust crates under `crates/`, the packages under `packages/`, and the services under `services/`. For each one record: what it does; whether it works today, by running its tests and naming the command and result; whether Hermes already provides the same thing (cite the Hermes file); and whether it fits [ADR-0022](../adr/ADR-0022%20Next%20Agent%20Is%20a%20Hermes%20Fork%20With%20an%20Add-on%20Marketplace.md). Give each a verdict: keep, keep as a source of parts for an add-on, or delete. Read-only; this card deletes nothing.
+- **Done when** — One table covers every crate, package, service and app screen, with evidence for each verdict. The total size marked for deletion is stated. Nothing is deleted. The owner can approve or change each verdict line by line.
+
+### NA-03-A — Delete what the audit rejects
+
+- **Specialists** — Software engineer and independent code reviewer. **Depends on** — NA-02-A.
+- **Deliverable** — Remove the code, tests, scripts and docs whose verdict the owner approved as delete. Keep upstream notices for anything kept.
+- **Done when** — The repository builds and its remaining tests pass. Nothing the owner marked keep was removed. The removed size matches the audit.
+
+### NA-04-A — Create the Next Agent fork of Hermes
+
+- **Specialists** — DevOps specialist and software architect. **Depends on** — NA-01-A.
+- **Deliverable** — Create the fork where the owner decides (NA-01-A). It builds and runs from source on the owner's Mac under the Next Agent name. Hermes's own tests run in CI. Write down how the fork takes Hermes updates, and keep Next Agent's own changes in clearly separated folders so updates stay cheap.
+- **Done when** — Next Agent starts from the fork and passes Hermes's test suite. One Hermes update is taken by following the written steps, and the time it took is recorded. The licence and attribution for Hermes are in place.
+
+### NA-05-A — Build the add-on marketplace into the fork
+
+- **Specialists** — Software architect, software engineer, and independent security reviewer. **Depends on** — NA-04-A.
+- **Deliverable** — A marketplace screen inside Next Agent, and the add-on system behind it. An add-on is a folder of code with a manifest: name, version, licence, upstream source and pin, the tools, screens, settings and data it adds. Install adds it to the running product and wires it into Hermes's core; Remove takes it out cleanly. No add-on asks for a sign-in, a key or setup answers. Use Hermes's own extension points where they fit ([ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md)).
+- **Done when** — A sample add-on installs with one press, adds a tool the agent can use and a screen in the same window, survives a restart, and removes cleanly. A damaged or unsigned add-on is refused with a clear message. The security review has no open finding.
+
+## Hermes-based packages (on hold)
+
+ADR-0022 replaced the plugin route these cards follow. HB-01-C, HB-01-D, HB-10-A and HB-11-A still apply. The rest are kept for their acceptance criteria and will be rewritten as add-on cards after the audit.
 
 ### HB-01-A — Record how Hermes can be extended
 

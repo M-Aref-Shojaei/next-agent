@@ -5,7 +5,7 @@ tags: [architecture, safeguards]
 
 # Architecture and safeguards
 
-Hermes Agent is the base, and each capability is an existing app connected to it as an on-demand feature pack ([ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)). The boundaries below are requirements. How Hermes meets each one is checked by work package HB-01-C before a pack relies on it.
+Next Agent is a fork of Hermes Agent, and each capability is an add-on built into it from upstream code ([ADR-0022](../adr/ADR-0022%20Next%20Agent%20Is%20a%20Hermes%20Fork%20With%20an%20Add-on%20Marketplace.md)). The boundaries below are requirements. How Hermes meets each one is checked by work package HB-01-C before an add-on relies on it.
 
 | Boundary | Product requirement |
 |---|---|

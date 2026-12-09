@@ -5,7 +5,7 @@ tags: [product, scope]
 
 # Next Agent product white paper
 
-Next Agent is built on Hermes Agent. Installing Next Agent installs Hermes and the Next Agent plugin, and nothing else has to be downloaded by hand ([decision record](adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md)).
+Next Agent is a fork of Hermes Agent with a marketplace of add-ons. A developer installs Next Agent and nothing else; each add-on installs with one press, inside Next Agent, with no sign-in and no setup ([decision record](adr/ADR-0022%20Next%20Agent%20Is%20a%20Hermes%20Fork%20With%20an%20Add-on%20Marketplace.md)).
 
 Opening Next Agent with no project goes straight to defining one. From the definition, the agent works out which capabilities the project needs. For each one that is not installed yet, it asks you to press Install, and the capability's apps download and load inside Next Agent. You can add or remove capabilities per project.
 
