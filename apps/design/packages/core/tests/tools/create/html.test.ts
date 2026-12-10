@@ -106,7 +106,9 @@ describe('import_html with untrusted markup', () => {
       requests += 1
       response.writeHead(200, { 'content-type': 'text/css' }).end(GREEN)
     })
-    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+    await new Promise<void>((resolve) => {
+      server.listen(0, '127.0.0.1', resolve)
+    })
     const { port } = server.address() as AddressInfo
     dir = mkdtempSync(join(tmpdir(), 'import-html-'))
     const file = join(dir, 'green.css')
