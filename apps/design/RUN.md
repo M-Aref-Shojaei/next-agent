@@ -1,0 +1,71 @@
+# Running the design app (OpenPencil v0.18.0)
+
+Copy of OpenPencil v0.18.0 (MIT, commit `f70c35a`). See `upstream.lock.json` and `NOTICE.md` at the repo root.
+All commands run from `apps/design`. The app has its own toolchain (Bun), separate from the repo's pnpm.
+
+## One-time setup
+
+```sh
+# Bun 1.4.4 (the version in package.json "packageManager")
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.4"
+export PATH="$HOME/.bun/bin:$PATH"
+
+cd apps/design
+bun install            # postinstall downloads the CanvasKit and Taffy wasm from GitHub; if it fails on a network reset, run it again
+bun run build:packages # builds packages/*/dist (about 1 minute)
+```
+
+Rust is needed only for the desktop app. `rust-toolchain.toml` pins 1.98.1 plus the wasm32 target; rustup installs both on first use.
+
+## Run in the browser
+
+```sh
+bun run dev
+```
+
+Open http://localhost:1420/ (Vite dev server).
+
+## Run the desktop app (Tauri v2, macOS)
+
+The desktop crate links two Swift packages through `swift-rs` 1.0.9. With Swift 6.4 the default `swiftbuild` backend puts the library where swift-rs does not look (`could not find native static library SFSymbols`). Put this `swift` wrapper first on `PATH` for the build:
+
+```sh
+mkdir -p /tmp/swift-shim && cat > /tmp/swift-shim/swift <<'EOF'
+#!/bin/bash
+if [ "$1" = "build" ]; then shift; exec /usr/bin/swift build --build-system native "$@"; fi
+exec /usr/bin/swift "$@"
+EOF
+chmod +x /tmp/swift-shim/swift
+export PATH="/tmp/swift-shim:$HOME/.bun/bin:$HOME/.cargo/bin:$PATH"
+
+bun run tauri dev                          # dev window, hot reload (starts the Vite server itself)
+bun run tauri build --debug --no-bundle    # compile only; binary: target/debug/OpenPencil
+```
+
+Command Line Tools are enough; full Xcode is not required. The first Rust build takes about 5 minutes and `target/` grows to about 5 GB.
+
+Single instance: the app uses the identifier `net.dannote.open-pencil`. If the upstream OpenPencil app is already open, a second copy hands over to it and exits at once. To run our build next to it, add `--config '{"identifier":"dev.nextagent.design"}'` to the `tauri` command.
+
+## AI chat with a local OpenAI-compatible endpoint
+
+Use the app's own settings, no code change:
+
+1. Open Settings, then the AI / Models section, and add a model profile.
+2. Provider: `OpenAI-compatible` (id `openai-compatible`).
+3. Base URL: the server's `/v1` root, for example `http://127.0.0.1:59412/v1`.
+4. Model: enter the exact model id as a custom model. Ask the server: `curl http://127.0.0.1:59412/v1/models`.
+5. API key: if the server was started without a key, enter any placeholder. If it needs a key (the llama.cpp server on `127.0.0.1:18434` started with `--api-key-file` answers 401 without one), type the key into the profile field yourself. Never commit it.
+
+Local llama.cpp servers seen on this machine (checked with `lsof`): `127.0.0.1:59412` (no key, model alias `Qwen3.8-27B-SuperAdapter.Q4_K_S-Hermes`) and `127.0.0.1:18434` (key required). Ports change between runs; list them with `lsof -iTCP -sTCP:LISTEN -n -P | grep llama`.
+
+## Tests
+
+```sh
+bun run test:unit:quick   # unit tests only (no Playwright / e2e)
+```
+
+The 13 Git LFS fixtures (`tests/fixtures/*.fig`, `tests/fixtures/fonts/*.ttf`, 148 MB) are not committed here. Without them the tests that open those files fail or skip. To get them, clone `open-pencil/open-pencil` at `v0.18.0`, run `git lfs pull`, and copy the files into the same paths.
+
+## Local changes to the copy
+
+None to OpenPencil source. Outside `apps/design`, the repo-root checks skip this folder: `scripts/check-rust-structure.mjs`, `scripts/check-boundaries.mjs` (log folder rule), `scripts/check-log-fields.mjs` and `scripts/test.mjs` (the node test runner would otherwise pick up its Bun tests).

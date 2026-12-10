@@ -37,7 +37,7 @@ function walk(dir, ext, out = []) {
 }
 
 const lists = readFieldLists(readFileSync(FIELDS, "utf8"));
-const rust = RUST_ROOTS.flatMap((root) => walk(root, /\.rs$/)).filter((f) => !f.startsWith(SKIP_PREFIX));
+const rust = RUST_ROOTS.flatMap((root) => walk(root, /\.rs$/)).filter((f) => !f.startsWith(SKIP_PREFIX) && !f.startsWith("apps/design/")); // apps/design: OpenPencil copy
 const ts = TS_ROOTS.flatMap((root) => walk(root, /\.(ts|svelte)$/)).filter((f) => !SKIP_FILES.has(f));
 
 const results = new Map();

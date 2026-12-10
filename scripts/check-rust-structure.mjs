@@ -44,10 +44,10 @@ function checkModules(file, source) {
 
 // Coucou's vendored code (ADR-0011) keeps upstream's syntax (raw strings,
 // `#[path]` modules) that this heuristic misreads; the compiler checks it.
-const VENDORED = "apps/desktop/coucou/";
+const VENDORED = ["apps/desktop/coucou/", "apps/design/"]; // apps/design: OpenPencil copy (DSG-01), built by its own toolchain
 const files = ["crates", "apps", "services"]
   .flatMap((root) => walk(root))
-  .filter((file) => !file.replaceAll("\\", "/").startsWith(VENDORED));
+  .filter((file) => !VENDORED.some((prefix) => file.replaceAll("\\", "/").startsWith(prefix)));
 for (const file of files) {
   const source = readFileSync(file, "utf8");
   for (const problem of scan(source)) failures.push(`${file}: ${problem}`);

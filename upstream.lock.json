@@ -158,6 +158,15 @@
       "checked": "2026-11-14",
       "risk": "low",
       "role": "Mermaid blocks in notes (lazy chunk, securityLevel strict)"
+    },
+    "open-pencil": {
+      "pin": "v0.18.0 @ f70c35a (whole repository copied; the 13 Git LFS test fixtures under tests/fixtures, 148 MB of .fig and .ttf files, are left out)",
+      "copied": "everything except .git and the LFS fixtures -> apps/design (LICENSE, LICENSES/, REUSE.toml kept). Re-sync: diff upstream from this pin against apps/design",
+      "licence": "MIT",
+      "adapter": "apps/design",
+      "checked": "2026-12-10",
+      "risk": "medium",
+      "role": "Design app base (copied, changed locally)"
     }
   }
 }

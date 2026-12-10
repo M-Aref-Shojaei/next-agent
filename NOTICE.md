@@ -27,6 +27,7 @@ It re-implements or ports selected features from the open-source projects below 
 | Logseq | https://github.com/logseq/logseq | AGPL-3.0 | Logseq contributors | Markdown graph format (blocks, properties, refs, journals), triple-lowbar file names, outliner behaviour, backlinks, queries, graph view. Studied tag 0.10.9 @ c67b8b5 (`crates/graph`, `packages/vault`) |
 | d3-force | https://github.com/d3/d3-force | ISC | © 2010-2026 Mike Bostock (with d3-dispatch, d3-quadtree, d3-timer, same licence) | Force layout of the Notes graph view (npm 3.0.1, exact). Canvas drawing is our own. Unmodified; licence text ships in the package. |
 | Mermaid | https://github.com/mermaid-js/mermaid | MIT | © 2014-2022 Knut Sveidqvist | Rendering ```` ```mermaid ```` blocks in notes (npm 11.17.2, exact). Lazy-loaded chunk, `securityLevel: "strict"`, bundled with the app so the CSP needs no remote script. Unmodified. |
+| OpenPencil | https://github.com/open-pencil/open-pencil | MIT (some files carry their own licence under `apps/design/LICENSES/`, see `apps/design/REUSE.toml`) | © 2026 Danila Poyarkov and OpenPencil contributors | The whole Figma-like design editor (Bun, Vue 3, Tauri v2), copied at v0.18.0 @ `f70c35a` into `apps/design` ([[ADR-0011 Vendor Whole Upstream Codebases on Request]]). Kept as upstream; local changes are listed in `upstream.lock.json` and `apps/design/RUN.md`. The 13 Git LFS test fixtures are not included. |
 
 ## Apache-2.0 projects
 

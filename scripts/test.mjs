@@ -20,6 +20,7 @@ function walk(dir) {
   for (const entry of readdirSync(dir)) {
     if (entry === "node_modules" || entry === "target" || entry.startsWith(".")) continue;
     const full = join(dir, entry);
+    if (full === join("apps", "design")) continue; // OpenPencil copy: bun test runner, see apps/design/RUN.md
     if (statSync(full).isDirectory()) walk(full);
     else if (!full.startsWith(join("apps", "desktop", "tests", "ui")) && patterns.some((p) => p.test(entry))) {
       const folder = dirname(full);
