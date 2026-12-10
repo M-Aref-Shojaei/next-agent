@@ -172,13 +172,18 @@ function stopChild(child, signal = "SIGTERM") {
 /** Runs `command` until it exits or a signal arrives; returns its exit code. */
 async function runForeground(command, args, options) {
   const child = spawn(command, args, { stdio: "inherit", ...options });
-  const forward = (signal) => stopChild(child, signal);
+  let interrupted = false;
+  const forward = (signal) => {
+    interrupted = true;
+    stopChild(child, signal);
+  };
   process.on("SIGINT", forward);
   process.on("SIGTERM", forward);
   const code = await exited(child);
   process.off("SIGINT", forward);
   process.off("SIGTERM", forward);
-  return code;
+  // Stopping on request is a clean stop, whatever code the tool exits with.
+  return interrupted ? 0 : code;
 }
 
 async function desktop() {
