@@ -2,14 +2,15 @@
 // Needs the vendor/open-design submodule (first run installs and builds it).
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createConnection } from 'node:net'
 import { networkInterfaces, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { after, before, describe, it } from 'node:test'
+import { setTimeout as wait } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 
-import { start } from '../src/server.ts'
+import { inheritedEnv, start } from '../src/server.ts'
 import type { RunningServer } from '../src/server.ts'
 
 function alive(pid: number): boolean {
@@ -186,5 +187,160 @@ describe("serve: the desktop app's hand-off", { timeout: 300_000 }, () => {
       if (child.exitCode === null) child.kill('SIGKILL')
       rmSync(root, { recursive: true, force: true })
     }
+  })
+})
+
+// A stand-in Open Design checkout whose install or daemon never finishes, to stop `serve` while
+// it starts: what it started must be gone when it exits, and it must exit at once.
+describe('serve: a stop during startup leaves nothing running', { timeout: 60_000 }, () => {
+  const SERVER = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'server.ts')
+  const STOP_WITHIN_MS = 5_000
+
+  // The install: corepack on PATH that starts a child of its own and never ends.
+  const SLOW_INSTALL = `#!/bin/sh
+sleep 120 &
+echo $! > "$FAKE_PIDS/install-child"
+echo $$ > "$FAKE_PIDS/install"
+wait
+`
+  // The daemon: starts a child of its own and never listens.
+  const SLOW_DAEMON = `import { spawn } from 'node:child_process'
+import { writeFileSync } from 'node:fs'
+const child = spawn('sleep', ['120'], { stdio: 'ignore' })
+writeFileSync(process.env.FAKE_PIDS + '/daemon-child', String(child.pid))
+writeFileSync(process.env.FAKE_PIDS + '/daemon', String(process.pid))
+setInterval(() => {}, 1000)
+`
+
+  function fakeCheckout(withBuild: boolean) {
+    const root = mkdtempSync(join(tmpdir(), 'od-fake-'))
+    const checkout = join(root, 'open-design')
+    const bin = join(root, 'bin')
+    const pids = join(root, 'pids')
+    for (const dir of [checkout, bin, pids]) mkdirSync(dir, { recursive: true })
+    writeFileSync(join(checkout, 'package.json'), '{}')
+    writeFileSync(join(bin, 'corepack'), SLOW_INSTALL, { mode: 0o755 })
+    if (withBuild) {
+      mkdirSync(join(checkout, 'node_modules'))
+      mkdirSync(join(checkout, 'apps/daemon/dist'), { recursive: true })
+      writeFileSync(join(checkout, 'apps/daemon/dist/cli.js'), '')
+      mkdirSync(join(checkout, 'apps/daemon/bin'), { recursive: true })
+      writeFileSync(join(checkout, 'apps/daemon/bin/od.mjs'), SLOW_DAEMON)
+    }
+    return { root, checkout, bin, pids }
+  }
+
+  function serve(fake: ReturnType<typeof fakeCheckout>, args: string[] = []) {
+    return spawn(
+      process.execPath,
+      [SERVER, 'serve', '--data-dir', join(fake.root, 'data', 'open-design'), ...args],
+      {
+        env: {
+          ...process.env,
+          OPEN_DESIGN_ROOT: fake.checkout,
+          FAKE_PIDS: fake.pids,
+          PATH: `${fake.bin}:${process.env.PATH ?? ''}`
+        },
+        stdio: ['pipe', 'pipe', 'ignore'],
+        detached: args.includes('--keep-group')
+      }
+    )
+  }
+
+  async function pidsOf(dir: string, names: string[]): Promise<number[]> {
+    const deadline = Date.now() + 20_000
+    while (!names.every((name) => existsSync(join(dir, name)))) {
+      if (Date.now() > deadline) throw new Error(`no ${names.join(', ')} pid files`)
+      await wait(50)
+    }
+    await wait(100)
+    return names.map((name) => Number(readFileSync(join(dir, name), 'utf8').trim()))
+  }
+
+  async function gone(pid: number): Promise<boolean> {
+    // An orphan is reaped by init a moment after it dies.
+    const deadline = Date.now() + 2_000
+    while (alive(pid) && Date.now() < deadline) await wait(50)
+    return !alive(pid)
+  }
+
+  function exitOf(child: ReturnType<typeof spawn>): Promise<number | null> {
+    return new Promise((resolve) => {
+      if (child.exitCode !== null) resolve(child.exitCode)
+      else child.once('exit', (code) => resolve(code))
+    })
+  }
+
+  async function stopsCleanly(
+    withBuild: boolean,
+    names: string[],
+    stopIt: (child: ReturnType<typeof spawn>) => void
+  ) {
+    const fake = fakeCheckout(withBuild)
+    const child = serve(fake)
+    try {
+      const pids = await pidsOf(fake.pids, names)
+      for (const pid of pids) assert.ok(alive(pid), 'the stand-in is running')
+      const asked = Date.now()
+      const exited = exitOf(child)
+      stopIt(child)
+      assert.equal(await exited, 0)
+      assert.ok(Date.now() - asked < STOP_WITHIN_MS, 'serve left at once')
+      for (const pid of pids) assert.ok(await gone(pid), `pid ${pid} is gone`)
+    } finally {
+      if (child.exitCode === null) child.kill('SIGKILL')
+      rmSync(fake.root, { recursive: true, force: true })
+    }
+  }
+
+  it('stdin closing during the first-run install stops the install and its children', () =>
+    stopsCleanly(false, ['install', 'install-child'], (child) => child.stdin?.end()))
+
+  it('SIGTERM during the first-run install stops it as well', () =>
+    stopsCleanly(false, ['install', 'install-child'], (child) => child.kill('SIGTERM')))
+
+  it('stdin closing while the daemon is not yet healthy stops the daemon and its children', () =>
+    stopsCleanly(true, ['daemon', 'daemon-child'], (child) => child.stdin?.end()))
+
+  it('--keep-group keeps the install in the parent-made group, which a parent can kill whole', async () => {
+    const fake = fakeCheckout(false)
+    const child = serve(fake, ['--keep-group'])
+    try {
+      const pids = await pidsOf(fake.pids, ['install', 'install-child'])
+      const groups = pids.map((pid) =>
+        Number(execFileSync('ps', ['-o', 'pgid=', '-p', String(pid)], { encoding: 'utf8' }).trim())
+      )
+      assert.deepEqual(groups, [child.pid, child.pid])
+      // What the desktop app does when the script does not leave in time.
+      const exited = exitOf(child)
+      process.kill(-(child.pid ?? 0), 'SIGKILL')
+      await exited
+      for (const pid of pids) assert.ok(await gone(pid), `pid ${pid} is gone`)
+    } finally {
+      if (child.exitCode === null) child.kill('SIGKILL')
+      rmSync(fake.root, { recursive: true, force: true })
+    }
+  })
+})
+
+describe('the environment the daemon inherits', () => {
+  it('drops every analytics and trace setting Open Design reads, and the API token settings', () => {
+    const env = inheritedEnv({
+      PATH: '/bin',
+      HOME: '/h',
+      POSTHOG_KEY: 'k',
+      LANGFUSE_PUBLIC_KEY: 'k',
+      OPEN_DESIGN_TELEMETRY_RELAY_URL: 'u',
+      OPEN_DESIGN_OBJECT_RELAY_URL: 'u',
+      OPEN_DESIGN_VELA_TELEMETRY: '1',
+      OPEN_DESIGN_AMR_ANALYTICS_URL: 'u',
+      OPEN_DESIGN_AMR_ANALYTICS_ENV: 'prod',
+      OD_STOCK_ANALYTICS_DEVICE_ID: 'd',
+      OD_STOCK_ANALYTICS_SESSION_ID: 's',
+      OD_TELEMETRY_ENV: 'prod',
+      OD_API_TOKEN: 't',
+      OD_DISABLE_API_AUTH: '1'
+    })
+    assert.deepEqual(env, { PATH: '/bin', HOME: '/h' })
   })
 })

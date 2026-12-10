@@ -14,7 +14,7 @@ node apps/design/tools/dev/open-design/src/server.ts build    # install and buil
 node apps/design/tools/dev/open-design/src/server.ts start    # foreground; Ctrl-C stops it
 node apps/design/tools/dev/open-design/src/server.ts status   # running <url> pid=<n> | stopped
 node apps/design/tools/dev/open-design/src/server.ts stop
-# optional: --data-dir <path>
+# optional: --data-dir <path>; OPEN_DESIGN_ROOT=<checkout> runs another Open Design checkout
 
 node --test apps/design/tools/dev/open-design/tests/server.test.ts   # tests
 node apps/design/tools/dev/open-design/src/smoke.ts [--agent <id>]  # real run end to end
@@ -39,6 +39,8 @@ install writes only `node_modules/` and `dist/`, which the submodule's own
 - Sets a fresh random `OD_API_TOKEN` on every start. The token is returned to the caller only and is never logged or written to disk.
   Upstream skips the token check for loopback peers (`apps/daemon/src/server.ts`), so a tokenless call from this machine still succeeds. The token only protects against non-loopback peers, and nothing listens there.
 - Starts the daemon in its own process group. `stop()`, process exit and Ctrl-C kill the whole group.
+- Can be stopped at any point of its start. `start({ signal })` stops the first-run install or the daemon it started when `signal` aborts, then rejects. `serve` stops the same way when its stdin closes or it gets SIGINT/SIGTERM while starting.
+- `serve --keep-group` is for a parent that made a process group for the script and kills it whole (the desktop app): the install and the daemon stay in that group instead of their own.
 - Health route: `GET /api/health` (also `/api/ready`, `/api/version`). They stay open even when a token is set.
 - Daemon log: `<dataDir>/../logs/daemon.log` (mode 0600).
 
@@ -55,7 +57,7 @@ Evidence is in `apps/daemon/src/analytics.ts`, `langfuse-trace.ts`,
 default when `app-config.json` is missing, and it sends only when a sink is configured. We close both:
 
 1. `app-config.json` in the data dir gets `{"telemetry":{"metrics":false,"content":false}}` on every start. This is the switch the daemon's own consent checks read.
-2. The environment passed to the daemon drops `POSTHOG_*`, `LANGFUSE_*`, `OPEN_DESIGN_TELEMETRY_*`, `OPEN_DESIGN_OBJECT_RELAY_URL`, and sets `OPEN_DESIGN_VELA_TELEMETRY=0`.
+2. The environment passed to the daemon drops `POSTHOG_*`, `LANGFUSE_*`, `OPEN_DESIGN_TELEMETRY_*`, `OPEN_DESIGN_OBJECT_RELAY_URL`, `OPEN_DESIGN_AMR_ANALYTICS_*`, `OD_STOCK_ANALYTICS_*`, `OD_TELEMETRY_*`, and sets `OPEN_DESIGN_VELA_TELEMETRY=0`.
    Without a PostHog key, a Langfuse key or a relay URL there is no sink.
 
 The tests check `/api/analytics/config` reports `enabled: false` with no key, even
