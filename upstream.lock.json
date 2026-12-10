@@ -169,9 +169,9 @@
       "role": "Design app base (copied, changed locally)"
     },
     "open-design-server": {
-      "pin": "v0.27.4 @ 7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5 (git submodule, unchanged)",
+      "pin": "v0.27.4 @ 7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5 (git submodule vendor/open-design, unchanged)",
       "licence": "Apache-2.0",
-      "adapter": "vendor/open-design, apps/design/scripts/open-design",
+      "adapter": "apps/design/tools/dev/open-design",
       "role": "Design app: AI directions, critique, brand design systems, HTML prototypes (run as a local loopback daemon)",
       "checked": "2026-12-10",
       "risk": "medium"

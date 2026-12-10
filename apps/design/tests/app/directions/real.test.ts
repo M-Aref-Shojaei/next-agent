@@ -10,7 +10,7 @@ import { startDirections } from '@/app/directions/orchestrate'
 
 /**
  * Manual: one real direction end to end against a running Open Design server, then its page
- * imported as layers. Start the server (`node scripts/open-design/server.mjs start`) and run
+ * imported as layers. Start the server (`node tools/dev/open-design/src/server.ts start`) and run
  *
  *   OPEN_DESIGN_URL=http://127.0.0.1:<port> OPEN_DESIGN_AGENT=hermes \
  *     bun test tests/app/directions/real.test.ts

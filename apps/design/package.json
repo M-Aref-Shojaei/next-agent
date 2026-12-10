@@ -53,6 +53,7 @@
     "tools/dev/cloud",
     "tools/dev/dev-server",
     "tools/dev/navigation-benchmark",
+    "tools/dev/open-design",
     "tools/dev/rust-mutants",
     "tools/dev/unit-tests",
     "tools/generate/authoring-reference",

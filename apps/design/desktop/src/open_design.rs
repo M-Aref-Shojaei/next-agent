@@ -1,4 +1,4 @@
-//! The Open Design server for the AI directions panel: `scripts/open-design/server.mjs serve`
+//! The Open Design server for the AI directions panel: `tools/dev/open-design/src/server.ts serve`
 //! (DSG-02), started with the app and stopped with it. The script starts the daemon on a random
 //! loopback port with a fresh token and telemetry off, and writes one JSON line with the address,
 //! the token, and its log's path to our pipe. Nothing here logs or stores the token; the editor
@@ -21,7 +21,7 @@ use tauri::{AppHandle, Manager, Runtime, State, Webview};
 const STOP_GRACE: Duration = Duration::from_secs(12);
 const POLL: Duration = Duration::from_millis(50);
 /// The script, from the repository root.
-const SCRIPT: &str = "apps/design/scripts/open-design/server.mjs";
+const SCRIPT: &str = "apps/design/tools/dev/open-design/src/server.ts";
 
 /// What the editor sees of the server.
 #[derive(Debug, Clone, Default, Serialize, PartialEq, Eq)]
@@ -352,7 +352,7 @@ mod tests {
         assert_eq!(
             args,
             [
-                "/repo/apps/design/scripts/open-design/server.mjs",
+                "/repo/apps/design/tools/dev/open-design/src/server.ts",
                 "serve",
                 "--data-dir",
                 "/data/open-design"
@@ -385,7 +385,7 @@ mod tests {
         let log = dir.as_ref().map(|d| d.path().join("server.log"));
         let log = log.as_deref().unwrap_or(Path::new("/dev/null"));
         let server = server();
-        // Like `server.mjs serve`: one line, then wait for stdin to close.
+        // Like `server.ts serve`: one line, then wait for stdin to close.
         server.launch(
             shell(r#"echo '{"url":"http://127.0.0.1:9","token":"tok"}'; cat >/dev/null"#),
             log,

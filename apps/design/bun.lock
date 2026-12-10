@@ -1091,6 +1091,12 @@
     "tools/dev/navigation-benchmark": {
       "name": "@open-pencil/navigation-benchmark-tools",
     },
+    "tools/dev/open-design": {
+      "name": "@open-pencil/open-design-tools",
+      "dependencies": {
+        "@open-pencil/std": "workspace:*",
+      },
+    },
     "tools/dev/rust-mutants": {
       "name": "@open-pencil/rust-mutants-tools",
       "dependencies": {
@@ -2176,6 +2182,8 @@
     "@open-pencil/mermaid-sources-tools": ["@open-pencil/mermaid-sources-tools@workspace:tools/generate/mermaid-sources"],
 
     "@open-pencil/navigation-benchmark-tools": ["@open-pencil/navigation-benchmark-tools@workspace:tools/dev/navigation-benchmark"],
+
+    "@open-pencil/open-design-tools": ["@open-pencil/open-design-tools@workspace:tools/dev/open-design"],
 
     "@open-pencil/oxlint-plugin": ["@open-pencil/oxlint-plugin@workspace:packages/oxlint-plugin"],
 

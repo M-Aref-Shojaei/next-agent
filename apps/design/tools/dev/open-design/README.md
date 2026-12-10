@@ -10,19 +10,20 @@ design app. Only the daemon runs, not its Next.js web app and not Electron.
 ```bash
 git submodule update --init vendor/open-design   # once
 
-node apps/design/scripts/open-design/server.mjs start    # foreground; Ctrl-C stops it
-node apps/design/scripts/open-design/server.mjs status   # running <url> pid=<n> | stopped
-node apps/design/scripts/open-design/server.mjs stop
+node apps/design/tools/dev/open-design/src/server.ts build    # install and build the daemon (first run only)
+node apps/design/tools/dev/open-design/src/server.ts start    # foreground; Ctrl-C stops it
+node apps/design/tools/dev/open-design/src/server.ts status   # running <url> pid=<n> | stopped
+node apps/design/tools/dev/open-design/src/server.ts stop
 # optional: --data-dir <path>
 
-node --test apps/design/scripts/open-design/server.test.mjs   # tests
-node apps/design/scripts/open-design/smoke.mjs [--agent <id>]  # real run end to end
+node --test apps/design/tools/dev/open-design/tests/server.test.ts   # tests
+node apps/design/tools/dev/open-design/src/smoke.ts [--agent <id>]  # real run end to end
 ```
 
 From code:
 
 ```js
-import { start } from './server.mjs';
+import { start } from './server.ts';
 const { port, token, url, stop } = await start({ dataDir });
 // call `${url}/api/...` with `Authorization: Bearer ${token}`; await stop() when done
 ```
@@ -65,7 +66,7 @@ when a PostHog key is set in the parent shell.
 Open Design detects local agent CLIs on `PATH` (`GET /api/agents`, list in
 `apps/daemon/src/runtimes/registry.ts`). A run without `agentId` uses the saved
 `agentId` from app config, else the first available agent, which is the hosted
-`amr` runtime when it is available. `smoke.mjs` skips `amr` and takes the next
+`amr` runtime when it is available. `smoke.ts` skips `amr` and takes the next
 one. To choose: pass `--agent <id>` to the smoke, or put `"agentId": "<id>"` in
 `<dataDir>/app-config.json`, or send `agentId` in the `POST /api/runs` body.
 Credentials stay with each CLI (`claude`, `codex`, `hermes`, ...). This code does not read or pass any.
@@ -77,4 +78,4 @@ Credentials stay with each CLI (`claude`, `codex`, `hermes`, ...). This code doe
 `{ runId }`. Follow `GET /api/runs/:id/events` (SSE), then read
 `GET /api/runs/:id`, `GET /api/runs/:id/result-package` and
 `GET /api/projects/:id/files`. Open Design plans first and builds on a second
-turn in the same conversation, which `smoke.mjs` sends.
+turn in the same conversation, which `smoke.ts` sends.

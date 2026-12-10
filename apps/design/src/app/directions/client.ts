@@ -16,7 +16,7 @@ import { createSSEParser, type ServerSentEvent } from './sse'
 
 /**
  * A client for the Open Design daemon's HTTP API (`vendor/open-design`, Apache-2.0), the routes
- * `scripts/open-design/smoke.mjs` proved: projects, runs and their event stream, project files,
+ * `tools/dev/open-design/src/smoke.ts` proved: projects, runs and their event stream, project files,
  * cancel, and the artifact linter. Nothing here logs; prompts and designs stay in memory.
  */
 

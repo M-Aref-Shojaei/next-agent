@@ -42,6 +42,7 @@ function fakeClient(
   }
   const failing = (id: string) => !!options.failPosture && id.includes(`-${options.failPosture}-`)
   const client: OpenDesignClient = {
+    connection: { url: 'http://127.0.0.1:1', token: '' },
     listAgents: async () => [],
     createProject: async (id) => {
       projects.set(id, { messages: [], runs: [] })
