@@ -8,6 +8,7 @@ import { SceneGraph } from '@open-pencil/scene-graph'
 import { graphOf } from '#core/figma-api/graph'
 
 const io = new IORegistry(BUILTIN_IO_FORMATS)
+const LAYOUT_TIMEOUT_MS = 30_000
 
 /** Mutating tools that build or move layers under a `parent_id`. */
 const parentTools = ALL_TOOLS.filter(
@@ -42,6 +43,10 @@ const ARGS: Partial<Record<string, ArgsFor>> = {
   render: (parent) => ({ jsx: '<Frame w={20} h={20} bg="#f00" />', parent_id: parent }),
   import_svg: (parent) => ({
     svg: '<svg width="10" height="10"><rect width="10" height="10"/></svg>',
+    parent_id: parent
+  }),
+  import_html: (parent) => ({
+    html: '<div style="width:10px;height:10px;background:#000"></div>',
     parent_id: parent
   }),
   generate_vector: (parent) => ({ prompt: 'a square', parent_id: parent, width: 10, height: 10 }),
@@ -122,7 +127,9 @@ describe('tools that take a parent', () => {
       expect(graph.getNode(fixture.loose)?.parentId).toBe(fixture.figma.currentPage.id)
       // Layers the component does not know would leave the instance unsaveable.
       await io.writeDocument('fig', graph)
-    }
+    },
+    // import_html lays its page out with the HTML engine, whose first load takes seconds.
+    LAYOUT_TIMEOUT_MS
   )
 
   test.each(cases.filter(([name]) => !NEEDS_SERVICES.has(name)))(
@@ -134,6 +141,8 @@ describe('tools that take a parent', () => {
       expect(error).toBeNull()
       expect(graph.getNode(fixture.slot)?.childIds.length).toBeGreaterThan(0)
       await io.writeDocument('fig', graph)
-    }
+    },
+    // import_html lays its page out with the HTML engine, whose first load takes seconds.
+    LAYOUT_TIMEOUT_MS
   )
 })

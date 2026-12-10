@@ -3,6 +3,7 @@ export { createSlot, getBehaviour, setBehaviour, setListingRole } from './create
 export { combineAsVariants, createInstance, exposeInstanceSwap } from './create/components'
 export { fetchIconsTool, insertIcon, searchIconsTool } from './create/icons'
 export { render } from './create/render'
+export { importHTML } from './create/html'
 export { importMermaid } from './create/mermaid'
 export { importSVG } from './create/svg'
 export { createVector } from './create/vector'

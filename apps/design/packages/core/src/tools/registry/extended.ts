@@ -28,6 +28,7 @@ import {
   createSlot,
   fetchIconsTool,
   getBehaviour,
+  importHTML,
   importMermaid,
   importSVG,
   insertIcon,
@@ -154,6 +155,7 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   createSlice,
   createConnectorTool,
   importSVG,
+  importHTML,
   importMermaid,
   // Modify (advanced)
   setEffects,
