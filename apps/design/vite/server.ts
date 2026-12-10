@@ -35,11 +35,21 @@ function hmrOptions(host: string | undefined, hmrURL: string | undefined): Serve
 /** Where the browser dev build reaches the Open Design server named by `VITE_OPEN_DESIGN_URL`. */
 export const OPEN_DESIGN_DEV_PATH = '/open-design'
 
+/** Methods that only read, which a terminal may send without an `Origin`. */
+const READ_METHODS = new Set(['GET', 'HEAD'])
+
+/** Whether a peer address is this machine: `127.0.0.0/8`, `::1`, or IPv4 loopback mapped to IPv6. */
+function isLoopback(address: string | undefined): boolean {
+  if (!address) return false
+  const ipv4 = address.startsWith('::ffff:') ? address.slice('::ffff:'.length) : address
+  return ipv4.startsWith('127.') || address === '::1'
+}
+
 /**
  * Forwards `OPEN_DESIGN_DEV_PATH` to a local Open Design server. Its API answers no cross-origin
  * request that carries a token, so the dev page reaches it from its own origin. The proxy adds the
- * token, which so stays out of the page, and refuses calls from any other site's page, since the
- * server sees every forwarded call as a direct local client.
+ * token, which so stays out of the page, and refuses calls from any other site's page and from
+ * any other machine, since the server sees every forwarded call as a direct local client.
  */
 export function openDesignProxy(
   target: string | undefined,
@@ -52,8 +62,15 @@ export function openDesignProxy(
       changeOrigin: true,
       rewrite: (path) => path.slice(OPEN_DESIGN_DEV_PATH.length),
       bypass: (request, response) => {
+        // With `TAURI_DEV_HOST` the dev server listens on the network, and this proxy adds the
+        // token: only this machine may use it. A call that changes something must come from the
+        // dev page itself; a read may also come from a terminal, which sends no `Origin`.
         const origin = request.headers.origin
-        if (!origin || origin === `http://${request.headers.host}`) return undefined
+        const sameOrigin = origin === `http://${request.headers.host}`
+        const allowed =
+          isLoopback(request.socket.remoteAddress) &&
+          (sameOrigin || (!origin && READ_METHODS.has(request.method ?? 'GET')))
+        if (allowed) return undefined
         response?.writeHead(403).end()
         return false
       },
