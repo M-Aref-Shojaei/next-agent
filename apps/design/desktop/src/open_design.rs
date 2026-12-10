@@ -460,7 +460,8 @@ pub async fn restart_open_design_server<R: Runtime>(
 }
 
 // The tests drive `/bin/sh` scripts and signal process groups.
-#[cfg(all(test, unix))]
+#[cfg(test)]
+#[cfg(unix)]
 mod tests {
     use super::*;
 
