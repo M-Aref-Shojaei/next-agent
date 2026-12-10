@@ -1,5 +1,5 @@
 /** The colour scheme a custom property is declared for. */
-export type CSSScheme = 'light' | 'dark'
+type CSSScheme = 'light' | 'dark'
 
 /** One `--name: value` declaration from a style sheet, with the scheme its rule applies in. */
 export interface CSSProperty {

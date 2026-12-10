@@ -1,10 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import {
-  DesignSystemError,
-  cssToDesignTokens,
-  type DesignSystemTokens
-} from '@/app/design-system/convert'
+import { cssToDesignTokens } from '@/app/design-system/convert'
+import { DesignSystemError } from '@/app/design-system/errors'
+import type { DesignSystemTokens } from '@/app/design-system/types'
 
 import { fixture, modeDocument, tokenAt } from '#tests/helpers/design-system/tokens'
 

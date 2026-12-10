@@ -14,9 +14,6 @@ import {
 import { DesignSystemError } from './errors'
 import type { DesignSystemTokens, SkippedToken } from './types'
 
-export { DesignSystemError } from './errors'
-export type { DesignSystemTokens, SkippedToken } from './types'
-
 /** A value read from CSS: a token of its own, or a reference to another custom property. */
 type Classified =
   | { kind: 'token'; type: string; value: unknown }
@@ -285,7 +282,7 @@ export function cssToDesignTokens(css: string, name: string): DesignSystemTokens
 }
 
 /** As `cssToDesignTokens`, from properties already read. */
-export function propertiesToDesignTokens(
+function propertiesToDesignTokens(
   properties: readonly CSSProperty[],
   name: string
 ): DesignSystemTokens {

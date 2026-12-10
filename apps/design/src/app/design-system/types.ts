@@ -16,7 +16,7 @@ export interface DesignSystemTokens {
 }
 
 /** Where a design system the person chose came from. */
-export type DesignSystemOrigin = 'brand' | 'project'
+type DesignSystemOrigin = 'brand' | 'project'
 
 /**
  * The design system a document works with, as other panels read it: a brand's id or a scanned
