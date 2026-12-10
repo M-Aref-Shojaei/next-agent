@@ -1,0 +1,9 @@
+:root {
+  --color-hex: #3b5bdb;
+  --color-short: #fff;
+  --color-rgb: rgb(255, 0, 0);
+  --color-rgb-space: rgb(0 128 255 / 50%);
+  --color-hsl: hsl(120 100% 25%);
+  --color-oklch: oklch(0.7 0.15 150);
+  --color-name: rebeccapurple;
+}

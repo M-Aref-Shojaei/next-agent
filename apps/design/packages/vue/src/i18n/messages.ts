@@ -22,6 +22,7 @@ import { commentMessageDefaults } from '#vue/i18n/messages/comments'
 import { commonMessageDefaults } from '#vue/i18n/messages/common'
 import { credentialsMessageDefaults } from '#vue/i18n/messages/credentials'
 import { designCheckMessageDefaults } from '#vue/i18n/messages/design-check'
+import { designSystemMessageDefaults } from '#vue/i18n/messages/design-system'
 import { diagnosticsMessageDefaults } from '#vue/i18n/messages/diagnostics'
 import { editorMessageDefaults } from '#vue/i18n/messages/editor'
 import { figJamMessageDefaults } from '#vue/i18n/messages/figjam'
@@ -75,6 +76,7 @@ export const messageDefaults = {
   common: commonMessageDefaults,
   credentials: credentialsMessageDefaults,
   'design-check': designCheckMessageDefaults,
+  'design-system': designSystemMessageDefaults,
   diagnostics: diagnosticsMessageDefaults,
   editor: editorMessageDefaults,
   figjam: figJamMessageDefaults,

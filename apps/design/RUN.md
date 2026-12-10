@@ -66,6 +66,15 @@ bun run test:unit:quick   # unit tests only (no Playwright / e2e)
 
 The 13 Git LFS fixtures (`tests/fixtures/*.fig`, `tests/fixtures/fonts/*.ttf`, 148 MB) are not committed here. Without them the tests that open those files fail or skip. To get them, clone `open-pencil/open-pencil` at `v0.18.0`, run `git lfs pull`, and copy the files into the same paths.
 
+## Design system panel (DSG-04)
+
+A toggle in the right panel's header opens a Design system panel beside the canvas. It loads a design system into the document as a variable collection, one undo step, from either source:
+
+- **Scan a project** (desktop app only): the app asks for a folder and runs the Design Studio's builder, `crates/design/examples/design_system.rs`, through `cargo run -q -p next-agent-design --example design_system` from the repository root. It reads the `tokens.css` it writes and converts the custom properties to W3C tokens. Variables: `NEXT_AGENT_REPO_ROOT` (default: three folders above `desktop/`) and `NEXT_AGENT_DESIGN_BIN` (a built copy of the example, run instead of Cargo). The first run compiles the crate, which takes minutes.
+- **Pick a brand** (desktop app only): Open Design's brand systems, read from `vendor/open-design/design-systems`. Until that submodule exists, point `OPEN_DESIGN_DIR` at any copy of `design-systems/`. A brand's `tokens.css` is converted when it has one, else what its `DESIGN.md` lists.
+
+Other panels read the chosen system through `selectedDesignSystemId(store)` and `selectedDesignSystemMarkdown(store)` in `src/app/design-system/selection.ts`.
+
 ## Local changes to the copy
 
-None to OpenPencil source. Outside `apps/design`, the repo-root checks skip this folder: `scripts/check-rust-structure.mjs`, `scripts/check-boundaries.mjs` (log folder rule), `scripts/check-log-fields.mjs` and `scripts/test.mjs` (the node test runner would otherwise pick up its Bun tests).
+DSG-04 adds the Design system panel: `src/app/design-system/`, `src/components/design-system/`, `desktop/src/design_system/`, the `design-system` message namespace, and a mount and toggle in `src/components/editor/EditorWorkspace.vue`. No other OpenPencil source changes. Outside `apps/design`, the repo-root checks skip this folder: `scripts/check-rust-structure.mjs`, `scripts/check-boundaries.mjs` (log folder rule), `scripts/check-log-fields.mjs` and `scripts/test.mjs` (the node test runner would otherwise pick up its Bun tests).

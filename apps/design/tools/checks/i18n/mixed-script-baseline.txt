@@ -153,6 +153,10 @@ ja:credentials.storeUnavailable
 ja:design-check.ruleColorContrastHelp
 ja:design-check.ruleMinTextSizeHelp
 ja:design-check.ruleTouchTargetSizeHelp
+ja:design-system.errorBuilderMissing
+ja:design-system.errorNoCss
+ja:design-system.errorNoTokens
+ja:design-system.scanDescription
 ja:diagnostics.acpFailed
 ja:diagnostics.chatCompleted
 ja:diagnostics.chatFailed
@@ -403,6 +407,10 @@ zh-cn:credentials.storeUnavailable
 zh-cn:design-check.ruleColorContrastHelp
 zh-cn:design-check.ruleMinTextSizeHelp
 zh-cn:design-check.ruleTouchTargetSizeHelp
+zh-cn:design-system.errorBuilderMissing
+zh-cn:design-system.errorNoCss
+zh-cn:design-system.errorNoTokens
+zh-cn:design-system.scanDescription
 zh-cn:diagnostics.acpFailed
 zh-cn:diagnostics.chatCompleted
 zh-cn:diagnostics.chatFailed

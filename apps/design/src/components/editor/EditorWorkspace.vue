@@ -11,6 +11,7 @@ import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { floatingChatOpen, propertiesTab } from '@/app/ai/chat/panel'
+import { designSystemPanelOpen } from '@/app/design-system/selection'
 import { provideTabEditorStore } from '@/app/editor/active-store'
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { interfaceScaleFactor } from '@/app/shell/interface-scale'
@@ -24,6 +25,7 @@ import CollabPanel from '@/components/collab-panel/CollabPanel.vue'
 import ActiveRoomOverlay from '@/components/collab-room/ActiveRoomOverlay.vue'
 import { useRoomActions } from '@/components/collab-room/useRoomActions'
 import CommentDeleteDialog from '@/components/comments/CommentDeleteDialog.vue'
+import DesignSystemPanel from '@/components/design-system/DesignSystemPanel.vue'
 import EditorCanvas from '@/components/EditorCanvas.vue'
 import FontStatusBanner from '@/components/font-status/FontStatusBanner.vue'
 import LayersPanel from '@/components/LayersPanel.vue'
@@ -135,6 +137,10 @@ const toolsStay = computed(() => {
  * canvas keeps its drawing surfaces and split views rather than starting new ones.
  */
 const showPanels = computed(() => store.state.showUI && !canvasAlone.value)
+/** The Design system panel, beside the canvas so the left and right panels keep their places. */
+const designSystem = designSystemPanelOpen(store)
+const designSystemShown = computed(() => showPanels.value && designSystem.value)
+const designSystemMessages = useMessages('design-system')
 const timelineShown = computed(() => showPanels.value && propertiesTab.value === 'motion')
 const notesShown = computed(() => showPanels.value && resolveEditorProfile(store.state).filmstrip)
 const editor = useMessages('editor')
@@ -181,71 +187,94 @@ const { pending: roomPending } = useRoomActions()
     </template>
     <!-- Let the canvas take the remainder; its cached default must not outlive sidebar changes. -->
     <SplitterPanel id="canvas" :order="1" :min-size="30" class="flex">
-      <!-- A deck keeps its speaker notes in a strip under the canvas, which a person can resize. -->
-      <SplitterGroup direction="vertical" auto-save-id="slide-notes-layout" class="flex-1">
-        <SplitterPanel id="stage" :order="0" :min-size="40" class="flex">
-          <div class="relative flex min-w-0 flex-1">
-            <CanvasSplitRoot />
-            <ActiveRoomOverlay />
-            <EditorToolbar v-if="showPanels || (toolsStay && !canvasAlone)" />
-            <template v-if="!showPanels">
-              <WorkspacePill
-                v-if="canvasAlone"
-                mode="preview"
-                :document-name="store.state.documentName"
-                :shortcut="formatShortcut(appMenuShortcut('toggle-preview')) ?? ''"
-                :motion="store.playMotionState()"
-                @toggle-motion="store.togglePlayMotion()"
-                @reset="store.resetPlay()"
-                @leave="store.stopPlay()"
-              />
-              <WorkspacePill
-                v-else
-                mode="collapsed"
-                :document-name="store.state.documentName"
-                :shortcut="formatShortcut(appMenuShortcut('toggle-ui')) ?? ''"
-                :chat-open="floatingChat"
-                @show-ui="store.state.showUI = true"
-                @toggle-chat="floatingChat = !floatingChat"
-              />
-              <FloatingChat v-if="!canvasAlone && floatingChat" @close="floatingChat = false" />
+      <!-- The Design system panel takes a strip beside the stage, which a person can resize. -->
+      <SplitterGroup direction="horizontal" auto-save-id="design-system-layout" class="flex-1">
+        <SplitterPanel id="workarea" :order="0" :min-size="40" class="flex">
+          <!-- A deck keeps its speaker notes in a strip under the canvas, which a person can resize. -->
+          <SplitterGroup direction="vertical" auto-save-id="slide-notes-layout" class="flex-1">
+            <SplitterPanel id="stage" :order="0" :min-size="40" class="flex">
+              <div class="relative flex min-w-0 flex-1">
+                <CanvasSplitRoot />
+                <ActiveRoomOverlay />
+                <EditorToolbar v-if="showPanels || (toolsStay && !canvasAlone)" />
+                <template v-if="!showPanels">
+                  <WorkspacePill
+                    v-if="canvasAlone"
+                    mode="preview"
+                    :document-name="store.state.documentName"
+                    :shortcut="formatShortcut(appMenuShortcut('toggle-preview')) ?? ''"
+                    :motion="store.playMotionState()"
+                    @toggle-motion="store.togglePlayMotion()"
+                    @reset="store.resetPlay()"
+                    @leave="store.stopPlay()"
+                  />
+                  <WorkspacePill
+                    v-else
+                    mode="collapsed"
+                    :document-name="store.state.documentName"
+                    :shortcut="formatShortcut(appMenuShortcut('toggle-ui')) ?? ''"
+                    :chat-open="floatingChat"
+                    @show-ui="store.state.showUI = true"
+                    @toggle-chat="floatingChat = !floatingChat"
+                  />
+                  <FloatingChat v-if="!canvasAlone && floatingChat" @close="floatingChat = false" />
+                </template>
+              </div>
+            </SplitterPanel>
+            <template v-if="timelineShown">
+              <SplitterResizeHandle
+                data-test-id="motion-timeline-splitter-handle"
+                :class="verticalSplitterStyles.handle()"
+              >
+                <div :class="verticalSplitterStyles.divider()" />
+              </SplitterResizeHandle>
+              <SplitterPanel
+                id="timeline"
+                :order="2"
+                :default-size="30"
+                :min-size="12"
+                :max-size="60"
+                class="flex"
+              >
+                <MotionTimeline />
+              </SplitterPanel>
             </template>
-          </div>
+            <template v-if="notesShown">
+              <SplitterResizeHandle
+                data-test-id="slide-notes-splitter-handle"
+                :class="verticalSplitterStyles.handle()"
+              >
+                <div :class="verticalSplitterStyles.divider()" />
+              </SplitterResizeHandle>
+              <SplitterPanel
+                id="notes"
+                :order="1"
+                :default-size="16"
+                :min-size="8"
+                :max-size="50"
+                class="flex"
+              >
+                <SlideNotes />
+              </SplitterPanel>
+            </template>
+          </SplitterGroup>
         </SplitterPanel>
-        <template v-if="timelineShown">
+        <template v-if="designSystemShown">
           <SplitterResizeHandle
-            data-test-id="motion-timeline-splitter-handle"
-            :class="verticalSplitterStyles.handle()"
+            data-test-id="design-system-splitter-handle"
+            :class="horizontalSplitterStyles.handle()"
           >
-            <div :class="verticalSplitterStyles.divider()" />
+            <div :class="horizontalSplitterStyles.divider()" />
           </SplitterResizeHandle>
           <SplitterPanel
-            id="timeline"
-            :order="2"
-            :default-size="30"
-            :min-size="12"
-            :max-size="60"
-            class="flex"
-          >
-            <MotionTimeline />
-          </SplitterPanel>
-        </template>
-        <template v-if="notesShown">
-          <SplitterResizeHandle
-            data-test-id="slide-notes-splitter-handle"
-            :class="verticalSplitterStyles.handle()"
-          >
-            <div :class="verticalSplitterStyles.divider()" />
-          </SplitterResizeHandle>
-          <SplitterPanel
-            id="notes"
+            id="design-system"
             :order="1"
-            :default-size="16"
-            :min-size="8"
+            :default-size="30"
+            :min-size="18"
             :max-size="50"
             class="flex"
           >
-            <SlideNotes />
+            <DesignSystemPanel />
           </SplitterPanel>
         </template>
       </SplitterGroup>
@@ -270,6 +299,15 @@ const { pending: roomPending } = useRoomActions()
         <div class="flex shrink-0 items-center gap-1 border-b border-border px-1.5 py-1.5">
           <CollabPanel class="min-w-0 flex-1" />
           <PresentButton />
+          <IconButton
+            :label="designSystemMessages.toggle"
+            data-test-id="editor-toggle-design-system"
+            toggle
+            :active="designSystem"
+            @click="designSystem = !designSystem"
+          >
+            <icon-lucide-swatch-book class="size-3.5" />
+          </IconButton>
           <IconButton
             :label="
               editor.startPreview({

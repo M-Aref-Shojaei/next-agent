@@ -9,6 +9,7 @@ mod agents;
 mod capabilities;
 mod clipboard;
 mod credentials;
+mod design_system;
 mod explicit_sync;
 mod files;
 mod fonts;
@@ -150,6 +151,9 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             agents::lookup::agent_lookup,
+            design_system::design_system_scan,
+            design_system::design_system_brands,
+            design_system::design_system_brand,
             agents::lookup::agent_workspace,
             host::host_start,
             host::host_write,
