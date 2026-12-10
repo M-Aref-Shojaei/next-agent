@@ -6,12 +6,14 @@ status: accepted
 
 # Design System
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 The one design system for every Next Agent screen. Decision and trade-offs: [[ADR-0012 One Design System]].
 
 - **Code:** `apps/desktop/src/lib/ds/`: `tokens.css` holds the tokens; the components are exported from `index.ts`.
 - **Living style guide:** Settings → Design system (`/settings/design-system`). It shows every token and every component state, with a Light/Dark preview switch.
 - **Guard:** `scripts/check-design-tokens.mjs` runs in `make check`.
-- **Next version:** the owner's [[Design Spec v0.2]] is being adopted under [[Design Spec v0.2 Plan]]. Tooling choices: [[ADR-0014 Design Spec v0.2 Without Storybook, Radix or Tailwind]].
+- **Design history:** the earlier [[Design Spec v0.2]] and [[Design Spec v0.2 Plan]] record the former rollout. See the [approved Design capability](../capabilities/Design.md) for the product target.
 
 ## The rule
 

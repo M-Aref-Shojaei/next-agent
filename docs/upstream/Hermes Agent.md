@@ -6,6 +6,8 @@ status: researched
 
 # Hermes Agent — what we port
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - Repo: https://github.com/NousResearch/hermes-agent
 - Licence: **MIT** © 2025 Nous Research
 - Language: Python 3.11+. We ship no Python runtime: everything below is re-implemented in Rust.

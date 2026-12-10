@@ -5,6 +5,8 @@ tags: [plan, review, refactoring]
 
 # Clean Code Scope Audit
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 The audit covers RF-01-A through RF-01-C against `fe8c7bd`. The [feature consolidation audit](Feature%20Consolidation%20Audit.md) already assigns navigation, project-vault, Design, and provider consolidation to feature work. The [earlier clean-code review](Clean%20Code%20Review%202026-11-15.md) records larger refactors and unresolved behavior decisions.
 
 | Reviewer | Model and effort | Assignment |

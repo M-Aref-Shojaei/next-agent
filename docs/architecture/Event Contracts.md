@@ -6,6 +6,8 @@ status: draft
 
 # Event Contracts
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 Rust types in `crates/core` are the source of truth; TypeScript types and JSON Schemas are generated into `packages/contracts` (candidate tools: `specta` + `tauri-specta`, or `ts-rs` + `schemars`; decide in M0).
 
 ## Envelope

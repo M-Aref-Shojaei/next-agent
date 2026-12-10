@@ -6,6 +6,8 @@ status: proposed
 
 # Design Workspace Plan
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 ## Recommendation
 
 Give developers one project-scoped **Design** destination with **Boards**, **Screens**, **Flows**, and **Design System** views. Keep Excalidraw as the board editor and evaluate OpenPencil as the editable mockup engine. Use the existing Design Studio, model gateway, and worktree review for AI-assisted design and implementation. Keep the navigation and controls consistent with Next Agent's own design system.

@@ -6,6 +6,8 @@ status: researched
 
 # OpenClaw — what we port
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - Repo: https://github.com/openclaw/openclaw
 - Licence: **MIT** © 2026 OpenClaw Foundation
 - Built with TypeScript on Node 24 and pnpm.

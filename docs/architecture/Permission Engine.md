@@ -6,6 +6,8 @@ status: draft
 
 # Permission Engine
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 Crate: `crates/permission-engine`. Pure function, no I/O, so it's fully table-testable:
 
 ```rust

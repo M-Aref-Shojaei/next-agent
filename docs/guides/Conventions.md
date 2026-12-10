@@ -5,6 +5,8 @@ tags: [guide]
 
 # Conventions
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 - **Commits:** Conventional Commits (`feat(permission-engine): …`).
 - **Rust:** `cargo fmt`, `clippy -D warnings`, `thiserror` for library errors, `anyhow` only in app binary, `tracing` for logs.
 - **TS:** strict mode, ESLint + Prettier, no `any` in `packages/contracts`.

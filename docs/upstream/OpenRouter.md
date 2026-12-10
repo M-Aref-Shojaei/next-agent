@@ -6,6 +6,8 @@ status: researched
 
 # OpenRouter — ideas we add to the gateway
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - **Source:** the docs at https://openrouter.ai/docs and the GitHub org https://github.com/OpenRouterTeam.
 - **What's open:** the production router is **closed source**, so there is no gateway code to port. Only the SDKs are open (Apache-2.0); `tool-bench` is MIT (Rust).
 - **How we use it:** we re-implement ideas from the docs and credit OpenRouter in [[9Router]]-style headers ("Design adapted from OpenRouter docs: <page>"). We copy no code.

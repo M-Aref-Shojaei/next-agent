@@ -6,6 +6,8 @@ status: researched
 
 # opencode — what we port
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 - Repo: https://github.com/anomalyco/opencode (formerly `sst/opencode`).
 - Licence: **MIT** © 2025 opencode.
 - Studied the default branch `dev`. The V2 core lives in `packages/core/src`, and the branch is mid-rewrite, so **pin a commit before porting**.

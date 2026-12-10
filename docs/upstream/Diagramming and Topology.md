@@ -6,6 +6,8 @@ status: draft
 
 # Diagramming and Topology
 
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
 Goal: see how Next Agent fits together as box diagrams and a dependency map. That means crates, packages and services, the seams in [[Module Boundaries]], and the flow from chat to the vault record. The diagrams must stay true as the code changes. Later, the same kind of view could ship inside the app's vault (M4).
 
 Researched 2026-11-13. Licences come from project pages and package listings; confirm each one against the repo's LICENSE before adopting it.

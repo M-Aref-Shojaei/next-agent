@@ -6,185 +6,168 @@ status: live
 
 # Task Tracker
 
-All remaining work for the Next Agent project. Each task has a status, the change it makes, and an approval column. UI changes are verified through the Playwright pipeline (`docs/plan/UiTestResults.md`) before merging.
+Track delivery of the [approved product scope](../Product.md). Each row describes target behavior. Record implementation evidence and a reviewer’s decision before changing a product task to verified.
 
-## Remaining M1 tasks
-
-| # | Task | Change | Status | Tests | Approved |
-|---|------|--------|--------|-------|----------|
-| 1 | Honest structured diff review | Read-only old/new hunk renderer; whole-task Merge/Discard/Keep remain authoritative | approved | `apps/desktop/tests/diff-merge.test.ts`, Playwright smoke suite | ✓ |
-| 2 | LLM task summaries | Gateway-backed JSON summarizer with deterministic fallback when router unavailable | approved | Rust compile checks; existing `VaultWriter` fallback tests; adapter tests pending | ✓ |
-| 3 | Playwright smoke test | Deterministic browser smoke suite against Vite on port 1420; CI build validation | approved | Playwright: 5 passed | ✓ |
-| 4 | Security hardening | Canonical execution paths, worktree identity/stale-review validation, and regression tests from security audit | ready for approval | Workspace Rust tests: 446 core unit tests passed; permission corpus passed | ☐ |
-| 5 | Verify authenticated provider chat | Complete the installed app's live 9Router smoke test with an authorized key | awaiting credential setup | Model discovery passed. A test chat returned HTTP 401. A real reply through the installed app is required. | ☐ |
-| 6 | CI matrix | macOS/Windows/Linux CI on merged PRs | pending | `.github/workflows/ci.yml` (exists, needs run) | ☐ |
-| 9 | Command palette | Cmd/Ctrl+K opens route navigation and Notes retains its search shortcut | shipped in v0.2.0 | Playwright keyboard and focus tests, desktop type checks, and build passed in [PR #3](https://github.com/M-Aref-Shojaei/next-agent/pull/3) | ✓ |
-| 10 | Project setup and discovery | Open or create a project and discover its agent instructions, design files, supported vault graph and file tree | shipped in v0.2.0 | Three focused Rust tests and 10 Chromium tests passed. Installed app opened the project and discovered its instructions and design files. | ✓ |
-| 11 | Pull request and release | Fix the CI failures and publish verified platform installers from the approved tag | shipped in v0.2.0 | PR and main checks passed. The [release](https://github.com/M-Aref-Shojaei/next-agent/releases/tag/v0.2.0) contains six published installer assets. | ✓ |
-| 12 | Kill hardcoded UI/UX geometry | Route shell rail and control geometry (Slider, Spinner, Radio, Checkbox, Switch, Tabs, Kbd, Dialog, Swatch, ActivityRail) through tokens.css; fix phantom `--shell-rail` variable; remove unused legacy token aliases | ready for approval | Design-token check passed; 514 workspace tests passed; desktop build + svelte-check clean (0 errors); Playwright: 13 passed | ☐ |
-
-## Follow-up work
-
-See the [Product Work Plan](Product%20Work%20Plan.md) for the recommended order and the decisions behind these tasks.
+Next Agent is a fork of Hermes Agent with an add-on marketplace ([ADR-0022](../adr/ADR-0022%20Next%20Agent%20Is%20a%20Hermes%20Fork%20With%20an%20Add-on%20Marketplace.md), 2026-12-09). It changes the plugin route of [ADR-0019](../adr/ADR-0019%20Next%20Agent%20Is%20Hermes%20Plus%20On-Demand%20Feature%20Packs.md). The old Next Agent app is audited first; only what works and fits is kept.
 
 | ID | Task | Depends on | Status | Acceptance evidence | Approved |
 |---|---|---|---|---|---|
-| REL-01 | Fix the macOS release bundle signature | 11 | planned | A clean download verifies as a signed bundle and installs and launches on an Apple Silicon Mac without local repair. Record signing and notarization requirements for public distribution. | ☐ |
-| PROV-01 | Review guided 9Router setup and isolation | — | ready for approval | [PR #10](https://github.com/M-Aref-Shojaei/next-agent/pull/10) passed CI and UI checks. Model import, connection-scoped routing, fallback, and redirect regression tests passed against mock endpoints. | ☐ |
-| PS-01 | Load or create project instructions | 10 | planned | Open and New Project read root `AGENTS.md`. New Project creates a starter when absent. Open offers creation if missing. Reopening never overwrites edits, and switching projects reloads instructions from the selected root. | ☐ |
-| UX-01 | Audit the desktop UI and UX | CL-01 | planned | Annotated desktop and narrow-window review of project opening, vault and task setup, Design, agent chat, and diff review. Each finding identifies the affected action and a proposed fix. | ☐ |
-| UX-02 | Refactor the desktop workspace | UX-01 | planned | Clear primary actions in empty, ready, and error states. Keyboard navigation, project switching, and access to Tasks, Design, review, and Settings pass Playwright for the flows implemented. | ☐ |
-| RF-01 | Audit duplicate and redundant code | — | done | [Audit and handoff](Clean%20Code%20Scope%20Audit.md) record desktop and Rust candidates, ownership boundaries, and an independently reviewed first refactor. | ☐ |
-| RF-02 | Consolidate verified duplicate code | RF-01 | ready for approval | One-expression consolidation (cron listener now uses the `messageTaskId` helper). Focused channels+timeline tests 18/18 before and after; `pnpm verify` passed (514 tests + workspace/Rust/policy/boundary checks); desktop svelte-check clean; Codex review found no functional regressions. | ☐ |
-| SEC-01 | Review project isolation and sensitive data in diagnostics | — | planned | Document enforcement and test coverage for project isolation and sensitive data in diagnostics. Register each verified gap as a focused change for independent review. Reuse task 4 for execution paths and worktree review. | ☐ |
-| PERF-01 | Measure the main desktop workflows | — | planned | Reproducible baselines identify where native project discovery and vault indexing spend time. Record inputs, commit, hardware, and repeated results. | ☐ |
-| PERF-02 | Optimize one measured bottleneck | PERF-01 | planned | A focused change meets the target agreed from the baseline and preserves behavior and resource bounds. Record before-and-after evidence or close with a measured no-op decision. | ☐ |
-| PT-01 | Add the vault-backed project Tasks tab | CL-03, UX-01 | planned | Quick-add, acceptance checklists, and status changes update the canonical vault Markdown. The Tasks tab opens from the project sidebar by mouse and keyboard and addresses the Tasks findings from UX-01. Two offline projects reopen with independent task lists. | ☐ |
-| PT-02 | Link planned tasks to agent runs and review | PT-01 | planned | An explicit Run with Agent action links one or more runs and the diff to the same task. Retries create no duplicate task, and review approval is separate from run success. | ☐ |
-| PT-03 | Link work in Notes and Design | PT-01, DW-02, CL-03 | planned | A note TODO or board item can link to the same task. Switching projects cannot update the other project's task or source artifact. | ☐ |
-| PT-04 | Add optional task board and Markdown exchange | PT-01, PT-02 | planned | List and Kanban use the same vault task records and status. A sample Markdown import is previewed, deduplicated, and exported with acceptance criteria intact. | ☐ |
+| DOC-03 | Record the decisions of 2026-12-08 in the docs and tasks | — | In review | Product, capability, architecture, roadmap, tracker, and work-package docs match ADR-0017 and ADR-0019. Checks pass. PR #21. | ☐ |
+| NA-01 | Define the new Next Agent: a Hermes fork with an add-on marketplace | — | Done | ADR-0022 is accepted by the owner, with its open questions answered. | ☐ |
+| NA-02 | Audit the old app and delete what does not fit | NA-01 | Paused (owner, 2026-12-10: design app first; parts 1–2 reviewed) | Every part of the old app has a verdict with evidence; the owner approves; rejected parts are deleted and the rest still builds. | ☐ |
+| NA-03 | Create the fork, its marketplace, and its update watcher | NA-02 | Planned | Next Agent runs from the fork, takes a Hermes update by written steps, and installs a sample add-on with one press and no sign-in. | ☐ |
+| HB-01 | Confirm how Hermes is extended and what already works | — | In progress | A record from the Hermes source covers plugin screens, on-demand installs, and project creation. A live test shows the agent changing an OpenPencil design. Hermes's approvals are compared with the safeguards. | ☐ |
+| HB-02 | Build the Next Agent plugin: project definition and on-demand packs | HB-01 | Planned | With no project, Next Agent opens project definition. It proposes packs, installs one on the owner's click, and reopens the project with the same packs. | ☐ |
+| HB-03 | Deliver the Design pack | HB-02 | Planned | OpenPencil opens inside Next Agent and saves `.fig`. A design system feeds its variables. The design specialist reviews a design. A prototype runs as HTML and a broken link is reported. | ☐ |
+| HB-04 | Deliver the Notes pack (Logseq) | HB-02 | Planned | Logseq is connected. Linked notes, search, and a graph work per project through Hermes. | ☐ |
+| HB-05 | Deliver the Sources pack (something like NotebookLM) | HB-02 | Planned | The app is confirmed. A cited answer traces to project material and an unsupported claim is flagged. | ☐ |
+| HB-06 | Deliver the Workflows pack (something like n8n) | HB-02 | Planned | The app is confirmed. A branched workflow saves, validates, and runs with visible status. | ☐ |
+| HB-07 | One installer | HB-02 | Planned | A clean macOS, Windows, and Linux machine gets Hermes and the Next Agent plugin from one install. | ☐ |
+| HB-10 | Deliver the Voice pack: speech to text and text to speech, English and Persian | HB-01 | Planned | Dictation and spoken replies work in English and in Persian, using Hermes's built-in voice first. Accuracy and speed are measured on the owner's machine, and the chat model stays loaded while voice runs. | ☐ |
+| HB-11 | Deliver the Assistant pack (something like OpenAI's Dots or Meta's Muse) | HB-01 | Planned | The assistant keeps working in the background, organises tasks, hands work to specialists, reports back, and asks before anything consequential. It can run on the home lab server and send requests to Hermes on the Mac. | ☐ |
+| HB-08 | Verify the complete first workflow | HB-03, HB-04, HB-05, HB-06, HB-10, HB-11 | Planned | The workflow in the [white paper](../Product.md) is run in the actual UI and the results and gaps are recorded. | ☐ |
+| HB-09 | Change the interface | HB-08 | Planned | The UI and UX changes are planned from the working product, by plugin or theme where possible. | ☐ |
 
-## Design Workspace
+Cards are in the [implementation work packages](Implementation%20Work%20Packages.md). The [previous tracker](Previous%20Task%20Tracker.md) holds earlier task IDs.
 
-See [Design Workspace Plan](Design%20Workspace%20Plan.md) for dependencies and acceptance criteria.
+## Design app (P-001, due 2026-12-11 morning)
+
+The owner paused the Next Agent fork on 2026-12-10 and asked for one design app first. Cards: [Work Packages - Design App](Work%20Packages%20-%20Design%20App.md).
 
 | ID | Task | Depends on | Status | Acceptance evidence | Approved |
 |---|---|---|---|---|---|
-| CL-01 | Remove misleading duplicate navigation | — | ready for approval | 10 Chromium tests passed, including one current rail destination, narrow-window keyboard access to Settings, and Boards from the palette | ☐ |
-| CL-02 | Consolidate project and app navigation | CL-01, DW-02 | planned | Project Design is the canonical workspace and the app component preview has a distinct purpose and label, with old links still reachable | ☐ |
-| CL-03 | Discover or attach the vault on Open and New Project | 10 | planned | Existing vault documents, links, and graph load as project context without copying or modifying source files. Explicit selection and fresh project-local setup both work. Existing global-vault artifacts stay readable, and two-project tests prove writes stay scoped. | ☐ |
-| CL-04 | Consolidate provider setup | PROV-01 | planned | Saved connections and model roles work through one settings entry, with keychain and fallback regressions covered | ☐ |
-| DW-01 | Evaluate OpenPencil in the packaged desktop app | — | planned | Offline edit/save/reopen on supported desktop platforms, a representative .fig compatibility report, and comparable cold-start and bundle measurements | ☐ |
-| DW-02 | Add a project-scoped Design Workspace | — | planned | One Design destination links existing boards and prototypes to the active project, with accessible navigation and no migration of existing files | ☐ |
-| DW-03 | Edit and preview high-fidelity mockups | DW-01, DW-02 | planned | Open an imported copy or create a mockup, edit reusable components, undo, save and reopen without changing the original | ☐ |
-| DW-04 | Author and check clickable flows | DW-02, DW-03 | planned | Board sketch opens an editable mockup, a keyboard-operable flow runner handles expected and failure paths, and invalid links are flagged | ☐ |
-| DW-05 | Connect project tokens and AI-assisted design | DW-02, DW-03 | planned | Light/dark token mappings apply to previews, AI changes are reviewable, and existing tokens are updated only through an explicit approved diff | ☐ |
-| DW-06 | Implement and verify the pilot workflow | DW-04, DW-05 | planned | Approved prototype becomes a worktree diff, with matching Playwright checks against the running app and owner review evidence | ☐ |
+| [DSG-01](Work%20Packages%20-%20Design%20App.md) | Bring OpenPencil into `apps/design` and run it | — | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-02](Work%20Packages%20-%20Design%20App.md) | Add Open Design as a local server the app starts | — | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-03](Work%20Packages%20-%20Design%20App.md) | AI directions panel: prompt → 3–5 critiqued designs → editable layers | DSG-01, DSG-02 | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-04](Work%20Packages%20-%20Design%20App.md) | Design system panel: scan a project or pick a brand → variables | DSG-01, DSG-02 | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-05](Work%20Packages%20-%20Design%20App.md) | Clickable app prototypes played and imported in the app | DSG-02, DSG-03 | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-06](Work%20Packages%20-%20Design%20App.md) | One-command start, docs, review, PR | DSG-03, DSG-04, DSG-05 | In review | Built, tested and reviewed; PR #22. | ☐ |
 
-## Planning and maintenance
+## Execution queue
 
-| ID | Task | Status | Acceptance evidence |
-|---|---|---|---|
-| PLAN-01 | Assess and decompose the active tracker | Done | 70 work packages cover 25 tracker items with remaining work or evidence. Independently reviewed. Verified parent status preservation, unique IDs, link targets, and an acyclic dependency graph. |
-| PLAN-02 | Sequence the four refactors for parallel execution | Done | Four concurrent starting assignments and eight new security and performance cards. Independent review, link and dependency validation, and `pnpm check` passed. |
+Cards are passed to the Hermes agent one at a time. The coordinating session reviews each result against the card and records approve or reject here.
 
-## Execution table
+Since 2026-12-09 the order is: approve the new definition, audit the old app, create the fork and its marketplace, then build each add-on. The HB rows on hold followed the plugin route; each becomes an add-on card after the audit. HB-01-C, HB-01-D, HB-10-A and HB-11-A still apply.
 
-Use the [Parallel Refactor Plan](Parallel%20Refactor%20Plan.md) to start the UI/UX, security, optimization, and readability lanes together.
+| Package | Stage | What it delivers | Depends on | Suggested lead | Status | Assignee and evidence |
+|---|---|---|---|---|---|---|
+| [NA-01-A](Implementation%20Work%20Packages.md#na-01-a--approve-the-new-definition) | Next Agent fork | The owner's approved definition of the new Next Agent | — | Owner | Done | Owner approved ADR-0022 on 2026-12-09 and answered its three questions: the fork lives in this repository after the audit; a watcher checks Hermes releases and the owner approves each update; others can publish add-ons. |
+| [NA-02-A](Implementation%20Work%20Packages.md#na-02-a--audit-the-old-next-agent-app-against-the-new-definition) | Next Agent fork | A keep or delete verdict, with evidence, for every part of the old app | NA-01-A | Software architect | Planned | — |
+| [NA-03-A](Implementation%20Work%20Packages.md#na-03-a--delete-what-the-audit-rejects) | Next Agent fork | The old app's rejected parts removed | NA-02-A | Software engineer | Planned | — |
+| [NA-04-A](Implementation%20Work%20Packages.md#na-04-a--create-the-next-agent-fork-of-hermes) | Next Agent fork | Next Agent running from its own fork of Hermes | NA-03-A | DevOps specialist | Planned | — |
+| [NA-05-A](Implementation%20Work%20Packages.md#na-05-a--build-the-add-on-marketplace-into-the-fork) | Next Agent fork | The marketplace: one-press add-ons inside Next Agent | NA-04-A | Software architect | Planned | — |
+| [NA-06-A](Implementation%20Work%20Packages.md#na-06-a--watch-hermes-releases-and-take-updates) | Next Agent fork | A watcher that reports on each Hermes release; updates only with the owner's approval | NA-04-A | DevOps specialist | Planned | — |
+| [MDL-01-A](Implementation%20Work%20Packages.md#mdl-01-a--record-what-hermes-provides-for-models) | 0 Foundation | What Hermes provides for models | — | Software architect | Done | Hermes agent, 2026-12-08. [ADR-0018](../adr/ADR-0018%20Hermes%20Model%20Handling%20%28MDL-01-A%29.md), from Hermes revision `a6d60eda`. First pass rejected for a wrong sign-in description, a wrong gateway size, and one wrong path. Second pass approved after checking citations against the source. Its owner decisions are closed by ADR-0019: Hermes's own model handling is used as it is. |
+| [HB-01-A](Implementation%20Work%20Packages.md#hb-01-a--record-how-hermes-can-be-extended) | 0 Foundation | How Hermes can be extended | — | Software architect | Done | Hermes agent, 2026-12-08. [ADR-0020](../adr/ADR-0020%20Extending%20Hermes%20for%20Next%20Agent%20%28HB-01-A%29.md), from Hermes revision `a6d60eda`. First pass rejected: it said a catalog setting installs our plugin with no change to Hermes, when only Hermes's maintainers can list a plugin that way; it described the installer as Windows only; and five smaller points. Second and third passes approved after about 130 citations were checked against the source. Findings: a plugin can show a local app's screen, install an app on demand, and act on project creation; our plugin installs from our own repository, pinned, with no fork. Notes for readers: its list of owner decisions predates the Logseq choice, and catalog rules 12 and 13 bind catalog-listed plugins only. |
+| [HB-01-B](Implementation%20Work%20Packages.md#hb-01-b--test-the-openpencil-connection-that-exists) | 0 Foundation | A live test of today's OpenPencil connection | — | Product designer | Skipped | Hermes agent, 2026-12-08. [Report](HB-01-B%20OpenPencil%20Connection%20Test.md). The "done when" was not met: no design was created in two runs. Findings: Hermes sees 127 OpenPencil tools; the tools only work while the OpenPencil desktop app is open with a document; OpenPencil writes only inside its allowed root folder. Run 1 also used a scratch folder outside that root, which was the orchestrator's mistake. The owner skipped the rest, because ADR-0019 decision 5 replaces this dependency: HB-03-A builds the editor into Hermes and retests there. |
+| [HB-01-C](Implementation%20Work%20Packages.md#hb-01-c--compare-hermes-approvals-with-the-safeguards) | 0 Foundation | Hermes's approvals compared with our safeguards | — | Security reviewer | In progress | Hermes agent, started 2026-12-08. |
+| [HB-01-D](Implementation%20Work%20Packages.md#hb-01-d--close-the-safeguard-gaps) | 0 Foundation | Every safeguard Hermes does not meet is fixed or accepted by the owner | HB-01-C | Security reviewer | Planned | — |
+| [HB-02-A](Implementation%20Work%20Packages.md#hb-02-a--create-the-next-agent-plugin) | 1 Plugin | An empty Next Agent plugin that installs into Hermes from our repository | HB-01-A | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-02-B](Implementation%20Work%20Packages.md#hb-02-b--define-the-pack-format-and-the-pack-list) | 1 Plugin | One file format that describes a pack, and the list of packs | HB-02-A | Software architect | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-02-C](Implementation%20Work%20Packages.md#hb-02-c--install-start-and-stop-a-packs-app) | 1 Plugin | Press Install and the app downloads, is verified, runs, and stops cleanly | HB-02-B | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-02-D](Implementation%20Work%20Packages.md#hb-02-d--show-a-packs-app-in-a-hermes-panel) | 1 Plugin | A running pack app appears as a panel inside the Hermes window | HB-02-C | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-02-E](Implementation%20Work%20Packages.md#hb-02-e--define-a-project-and-propose-packs) | 1 Plugin | With no project, Next Agent opens project definition and proposes the packs it needs | HB-02-B | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-02-F](Implementation%20Work%20Packages.md#hb-02-f--install-packs-from-project-definition-and-list-them-per-project) | 1 Plugin | Install button in project definition; the project's packs sit in the left sidebar | HB-02-C, HB-02-D, HB-02-E | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-03-A](Implementation%20Work%20Packages.md#hb-03-a--build-openpencil-into-next-agent) | 2 Design | The OpenPencil editor runs inside Next Agent without the separate app | HB-02-F | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-03-B](Implementation%20Work%20Packages.md#hb-03-b--design-system-and-design-specialist) | 2 Design | A design system feeds the editor; a specialist reviews designs | HB-03-A | Product designer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-03-C](Implementation%20Work%20Packages.md#hb-03-c--run-html-prototypes) | 2 Design | The agent turns a design into real HTML that runs in a safe preview | HB-03-A | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-03-D](Implementation%20Work%20Packages.md#hb-03-d--verify-the-design-pack) | 2 Design | The Design acceptance test passes, run by someone other than the builder | HB-03-B, HB-03-C | QA specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-04-A](Implementation%20Work%20Packages.md#hb-04-a--confirm-logseq-and-choose-how-it-runs-inside-next-agent) | 3 Notes | Logseq's licence duties are known and one way of running it inside Next Agent is proven | HB-02-D | Research specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-04-B](Implementation%20Work%20Packages.md#hb-04-b--connect-logseq-as-the-notes-pack) | 3 Notes | Notes work per project: write, link, search, and graph, by hand and through the agent | HB-04-A, HB-02-F | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-04-C](Implementation%20Work%20Packages.md#hb-04-c--verify-the-notes-pack) | 3 Notes | The Notes acceptance test passes | HB-04-B | QA specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-05-A](Implementation%20Work%20Packages.md#hb-05-a--choose-the-sources-app-and-how-it-runs-inside-next-agent) | 4 Sources | One NotebookLM-like app is chosen, with its licence, and proven to run inside Next Agent | HB-02-D | Research specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-05-B](Implementation%20Work%20Packages.md#hb-05-b--connect-the-sources-pack) | 4 Sources | Add material to a project and get answers with citations that trace back to it | HB-05-A, HB-02-F | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-05-C](Implementation%20Work%20Packages.md#hb-05-c--verify-the-sources-pack) | 4 Sources | The Sources acceptance test passes | HB-05-B | QA specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-06-A](Implementation%20Work%20Packages.md#hb-06-a--choose-the-workflows-app-and-how-it-runs-inside-next-agent) | 5 Workflows | n8n or an alternative is chosen on its licence and proven to run inside Next Agent | HB-02-D | Research specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-06-B](Implementation%20Work%20Packages.md#hb-06-b--connect-the-workflows-pack) | 5 Workflows | Hermes starts a workflow, and a workflow can ask Hermes to do something | HB-06-A, HB-02-F | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-06-C](Implementation%20Work%20Packages.md#hb-06-c--verify-the-workflows-pack) | 5 Workflows | The Workflows acceptance test passes | HB-06-B | QA specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-10-A](Implementation%20Work%20Packages.md#hb-10-a--choose-and-test-english-and-persian-voice-models) | 6 Voice | Measured results for Hermes's built-in voice, Hex, and small models, in English and Persian | HB-01-A | Research specialist | Planned | — |
+| [HB-10-B](Implementation%20Work%20Packages.md#hb-10-b--set-up-the-voice-pack) | 6 Voice | Dictation and spoken replies work in English and Persian | HB-10-A, HB-02-C | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-10-C](Implementation%20Work%20Packages.md#hb-10-c--verify-the-voice-pack) | 6 Voice | The Voice acceptance test passes | HB-10-B | QA specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-11-A](Implementation%20Work%20Packages.md#hb-11-a--define-the-always-on-assistant) | 7 Assistant | What the assistant does, what Hermes already has for it, and how the home lab reaches the Mac | HB-01-A, HB-01-C | Project planner | Planned | — |
+| [HB-11-B](Implementation%20Work%20Packages.md#hb-11-b--connect-the-home-lab-server-to-hermes-on-the-mac) | 7 Assistant | The home lab sends a request to Hermes on the Mac over the private network | HB-11-A, HB-01-D | DevOps specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-11-C](Implementation%20Work%20Packages.md#hb-11-c--build-the-always-on-behaviours) | 7 Assistant | The assistant keeps working in the background, reports back, and asks before anything consequential | HB-11-B | Software engineer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-11-D](Implementation%20Work%20Packages.md#hb-11-d--verify-the-assistant-pack) | 7 Assistant | The Assistant acceptance test passes | HB-11-C | QA specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-07-A](Implementation%20Work%20Packages.md#hb-07-a--one-installer-for-macos) | 8 Install | One install on a clean Mac ends with Next Agent open at project definition | HB-02-F | DevOps specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-07-B](Implementation%20Work%20Packages.md#hb-07-b--one-installer-for-windows-and-linux) | 8 Install | The same one install on clean Windows and Linux machines | HB-07-A | DevOps specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-07-C](Implementation%20Work%20Packages.md#hb-07-c--updates) | 8 Install | Hermes, the plugin, and each pack update safely | HB-07-A | DevOps specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-08-A](Implementation%20Work%20Packages.md#hb-08-a--run-the-complete-first-workflow) | 9 Whole product | The whole product is used end to end and the gaps are listed | HB-03-D, HB-04-C, HB-05-C, HB-06-C, HB-10-C, HB-11-D, HB-01-D, HB-07-A | QA specialist | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
+| [HB-09-A](Implementation%20Work%20Packages.md#hb-09-a--plan-the-interface-change) | 9 Whole product | A plan for Hermes's look and feel, made from the working product | HB-08-A | Product designer | On hold | Replaced by ADR-0022; rewritten as an add-on card after NA-02-A. |
 
-Each row is one work package. Open its ID for scope and the specific conditions to mark it **Done**. Update the status, assignee, and evidence in this table. Dependencies include the parent’s gates. See the [Work Package Guide](Work%20Package%20Guide.md) for how to claim, parallelize, review, and close work.
+## Superseded by ADR-0019
 
-### Release and providers
+These rows planned the same product on the repository's own Rust and Tauri app. They are kept for their acceptance criteria, which the packs above reuse. None is scheduled.
 
-| ID | Task | Depends on | Status | Assignee | Evidence or blocker |
+| ID | Task | Depends on | Status | Acceptance evidence | Approved |
 |---|---|---|---|---|---|
-| [2-A](Work%20Packages%20-%20Release%20and%20Providers.md#2-a--verify-valid-structured-summaries-through-the-gateway-adapter) | Verify valid structured summaries through the gateway adapter | — | Planned | — | — |
-| [2-B](Work%20Packages%20-%20Release%20and%20Providers.md#2-b--verify-deterministic-summary-fallback) | Verify deterministic summary fallback | 2-A | Planned | — | — |
-| [4-A](Work%20Packages%20-%20Release%20and%20Providers.md#4-a--recheck-execution-path-and-permission-regressions) | Recheck execution-path and permission regressions | — | Planned | — | — |
-| [4-B](Work%20Packages%20-%20Release%20and%20Providers.md#4-b--recheck-worktree-identity-and-review-outcomes) | Recheck worktree identity and review outcomes | — | Planned | — | — |
-| [4-C](Work%20Packages%20-%20Release%20and%20Providers.md#4-c--record-independent-review-and-owner-disposition) | Record independent review and owner disposition | 4-A, 4-B | Planned | — | — |
-| [5-A](Work%20Packages%20-%20Release%20and%20Providers.md#5-a--configure-and-test-an-authorized-9router-connection) | Configure and test an authorized 9Router connection | — | Blocked | — | Requires an authorized 9Router credential. |
-| [5-B](Work%20Packages%20-%20Release%20and%20Providers.md#5-b--verify-a-reply-in-the-installed-desktop-app) | Verify a reply in the installed desktop app | 5-A | Planned | — | — |
-| [6-A](Work%20Packages%20-%20Release%20and%20Providers.md#6-a--define-shared-and-platform-specific-ci-coverage) | Define shared and platform-specific CI coverage | — | Planned | — | — |
-| [6-B](Work%20Packages%20-%20Release%20and%20Providers.md#6-b--add-the-missing-platform-checks) | Add the missing platform checks | 6-A | Planned | — | — |
-| [6-C](Work%20Packages%20-%20Release%20and%20Providers.md#6-c--record-cross-platform-evidence-on-main) | Record cross-platform evidence on main | 6-B | Planned | — | — |
-| [REL-01-A](Work%20Packages%20-%20Release%20and%20Providers.md#rel-01-a--identify-the-bundle-signing-break) | Identify the bundle signing break | 11 | Planned | — | — |
-| [REL-01-B](Work%20Packages%20-%20Release%20and%20Providers.md#rel-01-b--correct-packaging-and-document-distribution-requirements) | Correct packaging and document distribution requirements | 11, REL-01-A | Planned | — | — |
-| [REL-01-C](Work%20Packages%20-%20Release%20and%20Providers.md#rel-01-c--verify-the-final-installer-on-a-clean-mac) | Verify the final installer on a clean Mac | 11, REL-01-B | Planned | — | — |
-| [PROV-01-A](Work%20Packages%20-%20Release%20and%20Providers.md#prov-01-a--review-existing-provider-and-ui-evidence) | Review existing provider and UI evidence | — | Planned | — | — |
-| [PROV-01-B](Work%20Packages%20-%20Release%20and%20Providers.md#prov-01-b--record-owner-approval-and-integration-evidence) | Record owner approval and integration evidence | PROV-01-A | Planned | — | — |
-| [CL-04-A](Work%20Packages%20-%20Release%20and%20Providers.md#cl-04-a--specify-legacy-connection-compatibility) | Specify legacy connection compatibility | PROV-01 | Planned | — | — |
-| [CL-04-B](Work%20Packages%20-%20Release%20and%20Providers.md#cl-04-b--implement-and-verify-the-compatibility-path) | Implement and verify the compatibility path | PROV-01, CL-04-A | Planned | — | — |
-| [CL-04-C](Work%20Packages%20-%20Release%20and%20Providers.md#cl-04-c--make-providers-the-single-setup-entry-point) | Make Providers the single setup entry point | PROV-01, CL-04-B | Planned | — | — |
+| DOC-01 | Publish the approved documentation rewrite | — | Landed locally as `ce4a54d`; goes to GitHub with DOC-03 | Owner approved groups A–E. Independent review and documentation link checks passed. `pnpm verify` passed 514 tests with 7 skipped. `make check`, desktop type check, and frontend build passed. | Scope approved |
+| DOC-02 | Prepare the [Hermes implementation work packages](Implementation%20Work%20Packages.md) | DOC-01 | In review | Every delivery item has a specialist, prerequisite, bounded deliverable, and acceptance evidence. Verify package links and dependencies before handoff. | ☐ |
+| DOC-03 | Record the [scope decisions of 2026-12-08](../adr/ADR-0017%20Scope%20Decisions%202026-12-08.md) in the docs and tasks | DOC-01 | In review | Product, capability, architecture, roadmap, tracker, and work-package docs match ADR-0017. Link and capability checks pass. Replaces PR #19. | ☐ |
+| CLN-01 | Remove the Coucou overlay | — | Ready | The vendored overlay, its panel crate, and its settings pages are gone. Build, lint, and all tests pass on the three platforms. Notices and the upstream lock are updated. | ☐ |
+| CLN-02 | Remove the Telegram channels | CLN-01 | Planned | The channel crate, settings page, and channel task path are gone. Stored channel data is handled safely. All checks pass. | ☐ |
+| MDL-01 | Replace the 9Router port with Hermes's model handling | — | Ready | A task runs against a local model and a hosted provider through the new layer. Keys stay in the OS keychain. The 9Router port is removed afterwards. | ☐ |
+| V1-01 | Define project, task, and permission boundaries | — | Planned | Two projects remain isolated. Accepted tasks are recorded once. Approvals and cancellation follow an observable lifecycle. | ☐ |
+| AGT-01 | Route ordinary requests to named specialists | V1-01 | Planned | One request selects the correct specialist. A multi-step request hands off evidence and returns combined results. Unavailable tools and child failures are visible. Authorized specialists can work with pilot project sources and designs. | ☐ |
+| AGT-02 | Expand the specialist catalog | AGT-01, V1-02 | Planned | At least 80 reviewed profiles. Compare routing and dispatch timing with the smaller catalog. Load only selected specialist bodies. | ☐ |
+| PRJ-01 | Define projects and adapt the sidebar | V1-01 | Planned | With no project, the app opens project definition. Each project shows its chosen capabilities, lets the owner add or remove them, and reopens the same way. The command palette reaches every capability. | ☐ |
+| NOTE-01 | Deliver linked project notes | V1-01 | Planned | Search, note links, and graph are scoped to a project. Saved edits reopen consistently. | ☐ |
+| DSN-01 | Deliver screens and clickable prototypes | V1-01 | Planned | A design opens and saves as `.fig` in the embedded OpenPencil editor. A saved branched prototype reopens, works by keyboard, and identifies broken connections. | ☐ |
+| DSN-02 | Deliver the design system, AI editing, and design review | DSN-01, MDL-01, AGT-01 | Planned | A design system built from a project feeds the editor's variables. The agent changes an open design on request. The design specialist's review proposes changes that can be accepted or rejected. Boards and the generate-directions flow are removed. | ☐ |
+| SRC-01 | Deliver evidence-grounded answers | V1-01 | Planned | Cite supporting passages, present contradictory evidence, flag unsupported claims, and demonstrate project isolation. | ☐ |
+| WF-01 | Deliver visual workflow editing and validation | V1-01 | Planned | Save and reopen a branched workflow and show validation problems at the affected steps. | ☐ |
+| WF-02 | Verify workflow execution | WF-01, AGT-01 | Planned | A controlled run records results and pauses for approvals. Cancellation and failure states are observable. | ☐ |
+| V1-02 | Verify the complete first workflow | AGT-01, NOTE-01, DSN-01, DSN-02, SRC-01, WF-02, PRJ-01 | Planned | Verify the end-to-end sequence in the white paper with the actual UI. Record checks and known gaps for release review. | ☐ |
 
-### Project setup and tasks
+| Package | Depends on | Suggested lead | Status | Assignee and evidence |
+|---|---|---|---|---|
+| [V1-01-A](Implementation%20Work%20Packages.md#v1-01-a--agree-on-the-implementation-baseline) | — | Project planner | Approved | Owner approved 2026-12-04. Baseline = existing Rust core + contracts (ADR-0015 accepted). Pinned at `ce4a54d`. Delegation was broken, so run inline (planner + engineer + reviewer lenses). |
+| [MDL-01-A](Implementation%20Work%20Packages.md#mdl-01-a--record-what-hermes-provides-for-models) | — | Software architect | Ready | — |
+| [MDL-01-B](Implementation%20Work%20Packages.md#mdl-01-b--build-the-hermes-derived-model-layer) | MDL-01-A | Software engineer | Planned | — |
+| [MDL-01-C](Implementation%20Work%20Packages.md#mdl-01-c--remove-the-9router-port) | MDL-01-B | Software engineer | Planned | — |
+| [CLN-01-A](Implementation%20Work%20Packages.md#cln-01-a--finish-removing-the-coucou-overlay) | — | Software engineer | Ready | — |
+| [CLN-02-A](Implementation%20Work%20Packages.md#cln-02-a--remove-the-telegram-channels) | CLN-01-A | Software engineer | Planned | — |
+| [V1-01-B](Implementation%20Work%20Packages.md#v1-01-b--establish-project-ownership-and-isolation) | V1-01-A | Software engineer | Ready | — |
+| [V1-01-C](Implementation%20Work%20Packages.md#v1-01-c--record-tasks-once-and-track-their-lifecycle) | V1-01-B | Software engineer | Planned | — |
+| [V1-01-D](Implementation%20Work%20Packages.md#v1-01-d--enforce-scoped-permissions-and-approvals) | V1-01-C | Software engineer | Planned | — |
+| [AGT-01-A](Implementation%20Work%20Packages.md#agt-01-a--define-the-pilot-catalog) | V1-01-A | Project planner | Planned | — |
+| [AGT-01-B](Implementation%20Work%20Packages.md#agt-01-b--route-and-delegate-requests-on-demand) | AGT-01-A, V1-01-D | Software engineer | Planned | — |
+| [AGT-01-C](Implementation%20Work%20Packages.md#agt-01-c--show-task-progress-and-combine-results) | AGT-01-B | Software engineer | Planned | — |
+| [AGT-01-D](Implementation%20Work%20Packages.md#agt-01-d--connect-specialists-to-pilot-project-artifacts) | AGT-01-C, NOTE-01-B, DSN-01-B, SRC-01-C, MDL-01-B | Software engineer | Planned | — |
+| [PRJ-01-A](Implementation%20Work%20Packages.md#prj-01-a--define-a-project-and-store-its-capabilities) | V1-01-B | Product designer | Planned | — |
+| [PRJ-01-B](Implementation%20Work%20Packages.md#prj-01-b--adapt-the-sidebar-to-the-project) | PRJ-01-A, CLN-01-A | Software engineer | Planned | — |
+| [PRJ-01-C](Implementation%20Work%20Packages.md#prj-01-c--land-the-command-palette) | PRJ-01-B | Software engineer | Planned | — |
+| [NOTE-01-A](Implementation%20Work%20Packages.md#note-01-a--save-and-reopen-project-notes) | V1-01-B | Software engineer | Planned | — |
+| [NOTE-01-B](Implementation%20Work%20Packages.md#note-01-b--add-note-links-backlinks-and-graph-navigation) | NOTE-01-A | Software engineer | Planned | — |
+| [DSN-00-A](Implementation%20Work%20Packages.md#dsn-00-a--test-embedding-openpencil) | — | Software architect | Ready | — |
+| [DSN-01-A](Implementation%20Work%20Packages.md#dsn-01-a--save-screens-and-edit-prototype-links) | V1-01-B, DSN-00-A | Product designer | Planned | — |
+| [DSN-01-B](Implementation%20Work%20Packages.md#dsn-01-b--play-prototypes-and-report-broken-connections) | DSN-01-A | Product designer | Planned | — |
+| [DSN-02-A](Implementation%20Work%20Packages.md#dsn-02-a--feed-the-design-system-into-the-editor) | DSN-01-A | Software engineer | Planned | — |
+| [DSN-02-B](Implementation%20Work%20Packages.md#dsn-02-b--let-the-agent-edit-and-review-designs) | DSN-02-A, MDL-01-B, AGT-01-B | Software engineer | Planned | — |
+| [DSN-02-C](Implementation%20Work%20Packages.md#dsn-02-c--remove-boards-and-the-generate-directions-flow) | DSN-01-B | Software engineer | Planned | — |
+| [SRC-01-A](Implementation%20Work%20Packages.md#src-01-a--add-and-track-evidence-in-a-project) | V1-01-B | Software engineer | Planned | — |
+| [SRC-01-B](Implementation%20Work%20Packages.md#src-01-b--retrieve-evidence-and-build-cited-answers) | SRC-01-A | Research specialist | Planned | — |
+| [SRC-01-C](Implementation%20Work%20Packages.md#src-01-c--let-people-verify-and-revisit-citations) | SRC-01-B | QA specialist | Planned | — |
+| [WF-01-A](Implementation%20Work%20Packages.md#wf-01-a--save-and-edit-a-branched-workflow) | V1-01-B | Software engineer | Planned | — |
+| [WF-01-B](Implementation%20Work%20Packages.md#wf-01-b--validate-structure-before-execution) | WF-01-A | QA specialist | Planned | — |
+| [WF-02-A](Implementation%20Work%20Packages.md#wf-02-a--run-a-controlled-workflow-with-traceable-results) | WF-01-B, AGT-01-C | Software engineer | Planned | — |
+| [V1-02-A](Implementation%20Work%20Packages.md#v1-02-a--prepare-a-repeatable-pilot-walkthrough) | AGT-01-D, WF-02-A, DSN-02-B, PRJ-01-C | Project planner | Planned | — |
+| [V1-02-B](Implementation%20Work%20Packages.md#v1-02-b--run-independent-end-to-end-acceptance) | V1-02-A | QA specialist | Planned | — |
+| [AGT-02-A](Implementation%20Work%20Packages.md#agt-02-a--expand-and-review-the-specialist-catalog) | V1-02-B | Project planner | Planned | — |
+| [AGT-02-B](Implementation%20Work%20Packages.md#agt-02-b--measure-routing-quality-and-dispatch-time) | AGT-02-A | QA specialist | Planned | — |
 
-| ID | Task | Depends on | Status | Assignee | Evidence or blocker |
-|---|---|---|---|---|---|
-| [PS-01-A](Work%20Packages%20-%20Project%20and%20Tasks.md#ps-01-a--read-and-scaffold-root-instructions) | Read and scaffold root instructions | 10 | Planned | — | — |
-| [PS-01-B](Work%20Packages%20-%20Project%20and%20Tasks.md#ps-01-b--load-instructions-for-the-selected-project) | Load instructions for the selected project | 10, PS-01-A | Planned | — | — |
-| [PS-01-C](Work%20Packages%20-%20Project%20and%20Tasks.md#ps-01-c--use-project-instructions-during-agent-runs) | Use project instructions during agent runs | 10, PS-01-A | Planned | — | — |
-| [CL-03-A](Work%20Packages%20-%20Project%20and%20Tasks.md#cl-03-a--persist-the-project-vault-destination) | Persist the project vault destination | 10 | Planned | — | — |
-| [CL-03-B](Work%20Packages%20-%20Project%20and%20Tasks.md#cl-03-b--open-existing-vaults-and-initialize-fresh-ones) | Open existing vaults and initialize fresh ones | 10, CL-03-A | Planned | — | — |
-| [CL-03-C](Work%20Packages%20-%20Project%20and%20Tasks.md#cl-03-c--route-project-artifacts-through-the-attachment) | Route project artifacts through the attachment | 10, CL-03-A | Planned | — | — |
-| [CL-03-D](Work%20Packages%20-%20Project%20and%20Tasks.md#cl-03-d--offer-vault-setup-from-project-context) | Offer vault setup from project context | 10, CL-03-B, CL-03-C | Planned | — | — |
-| [PT-01-A](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-01-a--store-planned-tasks-in-vault-markdown) | Store planned tasks in vault Markdown | CL-03, UX-01 | Planned | — | — |
-| [PT-01-B](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-01-b--add-the-project-tasks-route-and-list) | Add the project Tasks route and list | CL-03, UX-01, PT-01-A | Planned | — | — |
-| [PT-01-C](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-01-c--verify-offline-persistence-and-project-isolation) | Verify offline persistence and project isolation | CL-03, UX-01, PT-01-B | Planned | — | — |
-| [PT-02-A](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-02-a--store-run-links-by-planned-task-id) | Store run links by planned task ID | PT-01 | Planned | — | — |
-| [PT-02-B](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-02-b--launch-through-the-existing-agent-flow) | Launch through the existing agent flow | PT-01, PT-02-A | Planned | — | — |
-| [PT-02-C](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-02-c--keep-run-success-and-approval-distinct) | Keep run success and approval distinct | PT-01, PT-02-B | Planned | — | — |
-| [PT-03-A](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-03-a--define-stable-source-references) | Define stable source references | PT-01, DW-02, CL-03 | Planned | — | — |
-| [PT-03-B](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-03-b--link-a-notes-todo-to-a-planned-task) | Link a Notes TODO to a planned task | PT-01, DW-02, CL-03, PT-03-A | Planned | — | — |
-| [PT-03-C](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-03-c--link-a-design-board-item-to-a-planned-task) | Link a Design board item to a planned task | PT-01, DW-02, CL-03, PT-03-A | Planned | — | — |
-| [PT-04-A](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-04-a--present-status-columns-from-the-same-task-list) | Present status columns from the same task list | PT-01, PT-02 | Planned | — | — |
-| [PT-04-B](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-04-b--preview-and-apply-a-markdown-import) | Preview and apply a Markdown import | PT-01, PT-02 | Planned | — | — |
-| [PT-04-C](Work%20Packages%20-%20Project%20and%20Tasks.md#pt-04-c--export-and-verify-the-exchange-flow) | Export and verify the exchange flow | PT-01, PT-02, PT-04-B | Planned | — | — |
+## Future
 
-### UX and refactoring
+Not scheduled. Phone access left the first release on 2026-12-08 ([ADR-0017](../adr/ADR-0017%20Scope%20Decisions%202026-12-08.md)).
 
-| ID | Task | Depends on | Status | Assignee | Evidence or blocker |
-|---|---|---|---|---|---|
-| [CL-01-A](Work%20Packages%20-%20UX%20and%20Refactoring.md#cl-01-a--close-the-duplicate-navigation-review) | Close the duplicate navigation review | — | Planned | — | — |
-| [UX-01-A](Work%20Packages%20-%20UX%20and%20Refactoring.md#ux-01-a--audit-open-and-new-project) | Audit Open and New Project | CL-01 | Planned | — | — |
-| [UX-01-B](Work%20Packages%20-%20UX%20and%20Refactoring.md#ux-01-b--audit-navigation-design-chat-and-review) | Audit navigation, Design, chat, and review | CL-01 | Planned | — | — |
-| [UX-01-C](Work%20Packages%20-%20UX%20and%20Refactoring.md#ux-01-c--turn-findings-into-a-prioritized-change-list) | Turn findings into a prioritized change list | CL-01, UX-01-A, UX-01-B | Planned | — | — |
-| [UX-02-A](Work%20Packages%20-%20UX%20and%20Refactoring.md#ux-02-a--simplify-project-opening-and-empty-states) | Simplify project opening and empty states | UX-01, PS-01, CL-03 | Planned | — | — |
-| [UX-02-B](Work%20Packages%20-%20UX%20and%20Refactoring.md#ux-02-b--simplify-chat-and-diff-review) | Simplify chat and diff review | UX-01 | Planned | — | — |
-| [UX-02-C](Work%20Packages%20-%20UX%20and%20Refactoring.md#ux-02-c--verify-the-desktop-workflow-at-both-widths) | Verify the desktop workflow at both widths | UX-01, UX-02-A, UX-02-B | Planned | — | — |
-| [UX-02-D](Work%20Packages%20-%20UX%20and%20Refactoring.md#ux-02-d--improve-project-form-recovery-with-existing-services) | Improve project form recovery with existing services | — | In review | Desktop UI and QA | [Local evidence and owner review](UiTestResults.md) |
-| [RF-01-A](Work%20Packages%20-%20UX%20and%20Refactoring.md#rf-01-a--inventory-overlapping-desktop-paths) | Inventory overlapping desktop paths | — | Done | Desktop reviewer | [Desktop caller and behavior inventory](Clean%20Code%20Scope%20Audit.md) |
-| [RF-01-B](Work%20Packages%20-%20UX%20and%20Refactoring.md#rf-01-b--inventory-overlapping-tauri-commands-and-core-paths) | Inventory overlapping Tauri commands and core paths | — | Done | Rust reviewer | [Rust caller and compatibility inventory](Clean%20Code%20Scope%20Audit.md) |
-| [RF-01-C](Work%20Packages%20-%20UX%20and%20Refactoring.md#rf-01-c--pick-the-first-safe-refactor) | Pick the first safe refactor | RF-01-A, RF-01-B | Done | Coordinator and validation reviewer | [Independent review and first refactor](Clean%20Code%20Scope%20Audit.md) |
-| [RF-02-A](Work%20Packages%20-%20UX%20and%20Refactoring.md#rf-02-a--lock-down-the-existing-behavior) | Lock down the existing behavior | RF-01 | Done | Coordinator | [Selected scope and checks](Clean%20Code%20Scope%20Audit.md#rf-02-handoff): focused channels+timeline tests 18/18 on the implementation base; separate cron/channel membership guards verified in source |
-| [RF-02-B](Work%20Packages%20-%20UX%20and%20Refactoring.md#rf-02-b--move-callers-to-the-surviving-implementation) | Move callers to the surviving implementation | RF-01, RF-02-A | Done | Coordinator | Cron stream listener now calls `messageTaskId(message)`; surrounding callbacks, membership sets, and channel path untouched |
-| [RF-02-C](Work%20Packages%20-%20UX%20and%20Refactoring.md#rf-02-c--remove-the-redundant-implementation-and-recheck) | Remove the redundant implementation and recheck | RF-01, RF-02-B | Done | Coordinator | Inline duplicate gone (expression remains only in the helper); `pnpm verify` 514 passed; desktop svelte-check clean; Codex review: no functional regressions |
+| ID | Task | Acceptance evidence when scheduled |
+|---|---|---|
+| MOB-01 | Pair a phone and manage tasks | Pair, revoke, submit a task once, recover from disconnect, and confirm cancellation or the actual final state. |
+| MOB-02 | Deliver phone notifications | On supported devices, verify foreground and background task updates, denied notification permission, and safe lock-screen content. |
 
-### Security and optimization
-
-| ID | Task | Depends on | Status | Assignee | Evidence or blocker |
-|---|---|---|---|---|---|
-| [SEC-01-A](Parallel%20Refactor%20Plan.md#sec-01-a--map-project-and-vault-isolation) | Map project and vault isolation | — | Planned | — | — |
-| [SEC-01-B](Parallel%20Refactor%20Plan.md#sec-01-b--review-sensitive-data-in-diagnostics) | Review sensitive data in diagnostics | — | Planned | — | — |
-| [SEC-01-C](Parallel%20Refactor%20Plan.md#sec-01-c--schedule-confirmed-security-fixes) | Schedule confirmed security fixes | SEC-01-A, SEC-01-B | Planned | — | — |
-| [PERF-01-A](Parallel%20Refactor%20Plan.md#perf-01-a--measure-native-project-discovery) | Measure native project discovery | — | Planned | — | — |
-| [PERF-01-B](Parallel%20Refactor%20Plan.md#perf-01-b--measure-vault-indexing-and-refresh) | Measure vault indexing and refresh | — | Planned | — | — |
-| [PERF-01-C](Parallel%20Refactor%20Plan.md#perf-01-c--select-one-measured-bottleneck) | Select one measured bottleneck | PERF-01-A, PERF-01-B | Planned | — | — |
-| [PERF-02-A](Parallel%20Refactor%20Plan.md#perf-02-a--change-the-selected-hot-path) | Change the selected hot path | PERF-01 | Planned | — | — |
-| [PERF-02-B](Parallel%20Refactor%20Plan.md#perf-02-b--compare-and-review-the-candidate) | Compare and review the candidate | PERF-01, PERF-02-A | Planned | — | — |
-
-### Design workspace
-
-| ID | Task | Depends on | Status | Assignee | Evidence or blocker |
-|---|---|---|---|---|---|
-| [DW-01-A](Work%20Packages%20-%20Design.md#dw-01-a--pin-the-candidate-and-define-repeatable-checks) | Pin the candidate and define repeatable checks | — | Planned | — | — |
-| [DW-01-B](Work%20Packages%20-%20Design.md#dw-01-b--package-a-minimal-offline-editor) | Package a minimal offline editor | DW-01-A | Planned | — | — |
-| [DW-01-C](Work%20Packages%20-%20Design.md#dw-01-c--measure-fidelity-and-decide-whether-to-integrate) | Measure fidelity and decide whether to integrate | DW-01-B | Planned | — | — |
-| [DW-02-A](Work%20Packages%20-%20Design.md#dw-02-a--define-artifact-references-and-project-boundaries) | Define artifact references and project boundaries | — | Planned | — | — |
-| [DW-02-B](Work%20Packages%20-%20Design.md#dw-02-b--build-the-project-design-navigation-shell) | Build the project Design navigation shell | DW-02-A | Planned | — | — |
-| [DW-02-C](Work%20Packages%20-%20Design.md#dw-02-c--bring-existing-boards-and-directions-into-the-workspace) | Bring existing boards and directions into the workspace | DW-02-B, CL-03 | Planned | — | — |
-| [CL-02-A](Work%20Packages%20-%20Design.md#cl-02-a--connect-the-canonical-destinations-and-retain-old-routes) | Connect the canonical destinations and retain old routes | CL-01, DW-02 | Planned | — | — |
-| [CL-02-B](Work%20Packages%20-%20Design.md#cl-02-b--verify-desktop-and-narrow-window-navigation) | Verify desktop and narrow-window navigation | CL-01, DW-02, CL-02-A | Planned | — | — |
-| [DW-03-A](Work%20Packages%20-%20Design.md#dw-03-a--save-and-reopen-versioned-screens) | Save and reopen versioned screens | DW-01, DW-02 | Planned | — | — |
-| [DW-03-B](Work%20Packages%20-%20Design.md#dw-03-b--import-a-bounded-working-copy) | Import a bounded working copy | DW-01, DW-02, DW-03-A | Planned | — | — |
-| [DW-03-C](Work%20Packages%20-%20Design.md#dw-03-c--connect-the-editing-controls) | Connect the editing controls | DW-01, DW-02, DW-03-A | Planned | — | — |
-| [DW-04-A](Work%20Packages%20-%20Design.md#dw-04-a--validate-flow-data-and-add-a-static-map) | Validate flow data and add a static map | DW-02, DW-03 | Planned | — | — |
-| [DW-04-B](Work%20Packages%20-%20Design.md#dw-04-b--link-a-board-sketch-to-saved-screens-and-author-transitions) | Link a board sketch to saved screens and author transitions | DW-02, DW-03, DW-04-A | Planned | — | — |
-| [DW-04-C](Work%20Packages%20-%20Design.md#dw-04-c--play-flows-with-keyboard-and-pointer) | Play flows with keyboard and pointer | DW-02, DW-03, DW-04-A | Planned | — | — |
-| [DW-05-A](Work%20Packages%20-%20Design.md#dw-05-a--map-existing-tokens-into-screen-previews) | Map existing tokens into screen previews | DW-02, DW-03 | Planned | — | — |
-| [DW-05-B](Work%20Packages%20-%20Design.md#dw-05-b--draft-a-screen-or-revision-from-a-board-frame) | Draft a screen or revision from a board frame | DW-02, DW-03 | Planned | — | — |
-| [DW-05-C](Work%20Packages%20-%20Design.md#dw-05-c--review-and-approve-token-changes-explicitly) | Review and approve token changes explicitly | DW-02, DW-03, DW-05-A, DW-05-B | Planned | — | — |
-| [DW-06-A](Work%20Packages%20-%20Design.md#dw-06-a--record-the-approved-project-opening-prototype) | Record the approved project-opening prototype | DW-04, DW-05 | Planned | — | — |
-| [DW-06-B](Work%20Packages%20-%20Design.md#dw-06-b--produce-a-reviewable-implementation-diff) | Produce a reviewable implementation diff | DW-04, DW-05, DW-06-A | Planned | — | — |
-| [DW-06-C](Work%20Packages%20-%20Design.md#dw-06-c--compare-the-real-app-with-the-approved-flow) | Compare the real app with the approved flow | DW-04, DW-05, DW-06-B | Planned | — | — |
-
-## Definition of done (M1)
-
-- All steps accepted on macOS, Windows, Linux.
-- Security review of permission engine & path checker done.
-- Docs in this vault updated; ADRs accepted.
-- UI test pipeline green on every PR merge.
-
-## Change log (UI pipeline results)
-
-See [UiTestResults](UiTestResults.md) for the table of UI changes awaiting your approval.
+| Package | Depends on | Suggested lead | Status | Notes |
+|---|---|---|---|---|
+| [MOB-01-A](Implementation%20Work%20Packages.md#mob-01-a--choose-the-phone-connection-and-notification-pilot) | — | DevOps specialist | Future | Deferred by the owner on 2026-12-08. ADR-0016 keeps the earlier investigation and a zero-cost starting design. |
+| [MOB-01-B](Implementation%20Work%20Packages.md#mob-01-b--pair-and-revoke-devices) | MOB-01-A, V1-01-D | Software engineer | Future | — |
+| [MOB-01-C](Implementation%20Work%20Packages.md#mob-01-c--submit-observe-and-cancel-a-task-from-a-phone) | MOB-01-B, AGT-01-C | Software engineer | Future | — |
+| [MOB-02-A](Implementation%20Work%20Packages.md#mob-02-a--produce-minimal-notification-events) | MOB-01-C | Software engineer | Future | — |
+| [MOB-02-B](Implementation%20Work%20Packages.md#mob-02-b--deliver-and-verify-notifications-on-a-phone) | MOB-02-A | DevOps specialist | Future | — |

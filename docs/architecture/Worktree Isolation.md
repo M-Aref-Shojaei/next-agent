@@ -6,6 +6,8 @@ status: draft
 
 # Worktree Isolation
 
+> **Current-checkout reference.** See the [product documentation](../Home.md) for the approved target.
+
 Any task that mutates the repo in `auto` mode works in an isolated Git worktree. See [[ADR-0005 Git Worktrees for Auto Mode]].
 
 ## Lifecycle

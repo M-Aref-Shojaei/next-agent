@@ -5,7 +5,9 @@ tags: [plan, tracking]
 
 # Work Package Guide
 
-The [Task Tracker](Task%20Tracker.md) is the working queue. Its parent rows define the outcome and owner approval. Its execution table keeps the status of each small work package. Open a package by ID to read its scope, dependencies, and completion checks.
+> **Historical reference.** See the [product documentation](../Home.md) for the approved target.
+
+The [Task Tracker](Previous%20Task%20Tracker.md) is the working queue. Its parent rows define the outcome and owner approval. Its execution table keeps the status of each small work package. Open a package by ID to read its scope, dependencies, and completion checks.
 
 ## What the tracker covers
 
