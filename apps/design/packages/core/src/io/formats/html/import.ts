@@ -60,6 +60,12 @@ export interface ReadHTMLOptions {
   variables?: ReadHTMLVariables
   /** Makes components of the layers the page marks; see `createMarkedComponents`. */
   components?: boolean
+  /**
+   * What the page may load: `any` (the default) reads `file:` URLs from disk and the rest over the
+   * network; `inline` reads only `data:` URLs and the files `readAsset` gives, for markup nobody
+   * vouches for, such as a page an agent wrote, which must not reach the network or the disk.
+   */
+  resources?: 'any' | 'inline'
 }
 
 /** A way to style the page: the attributes its root element has then, such as a theme's class. */
@@ -143,6 +149,15 @@ function pageFetch(readAsset: ReadHTMLOptions['readAsset'], fromWeb: boolean): D
   }
 }
 
+/** `pageFetch` held to what the page carries: `data:` URLs and its own files through `readAsset`. */
+function inlineFetch(readAsset: ReadHTMLOptions['readAsset']): DesignResourceFetch {
+  return async (url, signal) => {
+    if (url.startsWith(ASSET_BASE_URL)) return readAssetAt(url, readAsset)
+    if (URL.canParse(url) && new URL(url).protocol === 'data:') return fetchFromNetwork(url, signal)
+    return null
+  }
+}
+
 /**
  * HTML and CSS laid out as a browser lays them out, with the HTML engine: computed styles, media
  * queries for the viewport, and the boxes that placement keeps auto layout to. The fonts a page's
@@ -163,7 +178,11 @@ export async function readHTMLDocument(
   const pageFamilies = new Map<string, string>()
   const faces = pageFaceFiles()
   const baseURL = options.baseURL ?? (options.readAsset ? ASSET_BASE_URL : undefined)
-  const fetchResource = pageResourceFetch(pageFetch(options.readAsset, isWebPage(baseURL)))
+  const fetchResource = pageResourceFetch(
+    options.resources === 'inline'
+      ? inlineFetch(options.readAsset)
+      : pageFetch(options.readAsset, isWebPage(baseURL))
+  )
   const runtime = createHTMLEngineRuntime({
     engine: async () => engine,
     baseURL,

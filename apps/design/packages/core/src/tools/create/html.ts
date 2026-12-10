@@ -26,7 +26,10 @@ function countLayers(graph: SceneGraph, ids: readonly string[]): number {
 /**
  * Lays `html` out with the HTML engine, as `readHTMLDocument` does, and copies its layers into the
  * document under `parentId`, or onto a new page named `name` when no parent is given. The layout
- * waits outside the caller's edit, so the layers come in one step.
+ * waits outside the caller's edit, so the layers come in one step. The markup comes from an agent
+ * or a tool call, so it loads only what it carries in `data:` URLs, nothing from the network or
+ * from disk; a prototype's screens come with their own files already inlined
+ * (`src/app/prototype/bundle.ts`).
  */
 export async function importHTMLLayers(
   figma: FigmaAPI,
@@ -41,7 +44,7 @@ export async function importHTMLLayers(
   // A parent that cannot take layers is refused before the page is laid out.
   if (options.parentId) checkParent(options.parentId)
   const { graph: source } = await graph.waitOutsideEdit(
-    readHTMLDocument(html, { pageName: options.name })
+    readHTMLDocument(html, { pageName: options.name, resources: 'inline' })
   )
   const sourcePage = source.getPages().at(0)
   const rootIds = sourcePage ? source.getChildren(sourcePage.id).map((node) => node.id) : []
@@ -73,7 +76,7 @@ export const importHTML = defineTool({
   name: 'import_html',
 
   description:
-    'Import an HTML page (with its <style> blocks and inline styles) as editable layers, laid out as a browser lays it out: frames for boxes with their fills, strokes, radii, shadows, and auto layout, and text layers with their fonts and colors. Without parent_id the layers go on a new page named `name`. Returns the page id, the top-level layer ids, and the number of layers.',
+    'Import an HTML page (with its <style> blocks and inline styles) as editable layers, laid out as a browser lays it out: frames for boxes with their fills, strokes, radii, shadows, and auto layout, and text layers with their fonts and colors. Only data: URLs load; linked files on the web or on disk are not fetched. Without parent_id the layers go on a new page named `name`. Returns the page id, the top-level layer ids, and the number of layers.',
   execution: { kind: 'async', mutation: 'document' },
   input: v.strictObject({
     html: v.pipe(v.string(), v.description('HTML markup: a whole document or a fragment')),
