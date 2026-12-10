@@ -112,7 +112,8 @@ export default defineConfig(async ({ command, mode }) => {
     server: createDevServerOptions(
       host,
       __dirname,
-      cloudSite ? process.env.PORTLESS_URL : undefined
+      cloudSite ? process.env.PORTLESS_URL : undefined,
+      { url: env.VITE_OPEN_DESIGN_URL, token: process.env.OPEN_DESIGN_TOKEN }
     )
   }
 })

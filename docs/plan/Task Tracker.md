@@ -60,6 +60,7 @@ See [Design Workspace Plan](Design%20Workspace%20Plan.md) for dependencies and a
 | DW-04 | Author and check clickable flows | DW-02, DW-03 | planned | Board sketch opens an editable mockup, a keyboard-operable flow runner handles expected and failure paths, and invalid links are flagged | ☐ |
 | DW-05 | Connect project tokens and AI-assisted design | DW-02, DW-03 | planned | Light/dark token mappings apply to previews, AI changes are reviewable, and existing tokens are updated only through an explicit approved diff | ☐ |
 | DW-06 | Implement and verify the pilot workflow | DW-04, DW-05 | planned | Approved prototype becomes a worktree diff, with matching Playwright checks against the running app and owner review evidence | ☐ |
+| DSG-03 | AI directions panel in the design app (`apps/design`) | DSG-02, DSG-04 | ready for approval | 3–5 parallel Open Design directions with streamed progress, cancel, sandboxed previews, five-dimension scoring and `import_html` to a new page. Gates: lint, typecheck, check:i18n, test:unit:quick, check:rust:desktop (187 Rust tests) and the serve node test passed; check:arch fails only on the existing `scripts/open-design/` shims. Panel checked in browser dev against a live server. A real page was not produced, because every local agent was unavailable (see RUN.md, AI directions panel). | ☐ |
 
 ## Planning and maintenance
 

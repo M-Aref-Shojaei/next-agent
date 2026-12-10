@@ -14,7 +14,9 @@
     "packages/demos/.webreel/",
     "packages/scene-graph/tests/connectors/*.json",
     "packages/mermaid/src/upstream/",
-    "tools/release/release-packages/src/notices/rust.hbs"
+    "tools/release/release-packages/src/notices/rust.hbs",
+    // Next Agent's Open Design wrapper: plain Node scripts in their own style, run outside the app.
+    "scripts/open-design/"
   ],
   "trailingComma": "none",
   "tabWidth": 2,

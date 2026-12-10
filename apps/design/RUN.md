@@ -75,6 +75,22 @@ A toggle in the right panel's header opens a Design system panel beside the canv
 
 Other panels read the chosen system through `selectedDesignSystemId(store)` and `selectedDesignSystemMarkdown(store)` in `src/app/design-system/selection.ts`.
 
+## AI directions panel (DSG-03)
+
+A sparkles toggle in the right panel's header opens the AI directions panel. Give a brief, pick 3 to 5 directions and an agent (default `hermes`, from the agents the Open Design server reports), and press Generate. Each direction is its own Open Design project and run, in parallel, with its own posture (minimal, bold, editorial, playful, corporate). The selected design system's `DESIGN.md` goes with every direction. A card streams progress, can be cancelled, shows the page in a sandboxed frame (`allow-scripts` only, a strict CSP first in the head), opens large, and imports the page to a new canvas page as layers (`import_html`). With "Score each direction" on, a second short turn scores the page on Open Design's five critique dimensions; a failed score reads "not scored".
+
+- **Desktop app**: starts the server at launch with `node apps/design/scripts/open-design/server.mjs serve` (when host programs are on) and stops it on quit. Data: the app data folder's `open-design/`; log: `logs/open-design-server.log` there. The token reaches only the main window, through the `open_design_server` command; Retry calls `restart_open_design_server`.
+- **Browser dev**: start a server by hand and pass it to Vite. The dev server forwards `/open-design` to it and adds the token, which the page never sees:
+
+  ```sh
+  OD_ALLOWED_ORIGINS=http://localhost:1420 node scripts/open-design/server.mjs serve   # prints {url, token, logPath}
+  VITE_OPEN_DESIGN_URL=<url> OPEN_DESIGN_TOKEN=<token> bun run dev
+  ```
+
+- **One real direction from the command line**: `OPEN_DESIGN_URL=<url> OPEN_DESIGN_TOKEN=<token> OPEN_DESIGN_AGENT=hermes bun test tests/app/directions/real.test.ts` (skipped without `OPEN_DESIGN_URL`; add `OPEN_DESIGN_CRITIQUE=1` to score it).
+
 ## Local changes to the copy
+
+DSG-03 adds the AI directions panel: `src/app/directions/`, `src/components/directions/`, `desktop/src/open_design.rs`, the `directions` message namespace, a mount and toggle in `src/components/editor/EditorWorkspace.vue`, the core tool `import_html` (`packages/core/src/tools/create/html.ts`, registered with the other import tools), the `serve` command of `scripts/open-design/server.mjs`, and the `/open-design` dev proxy in `vite/server.ts`. `scripts/open-design/` is left out of oxlint and oxfmt, as before this task it already failed both.
 
 DSG-04 adds the Design system panel: `src/app/design-system/`, `src/components/design-system/`, `desktop/src/design_system/`, the `design-system` message namespace, and a mount and toggle in `src/components/editor/EditorWorkspace.vue`. No other OpenPencil source changes. Outside `apps/design`, the repo-root checks skip this folder: `scripts/check-rust-structure.mjs`, `scripts/check-boundaries.mjs` (log folder rule), `scripts/check-log-fields.mjs` and `scripts/test.mjs` (the node test runner would otherwise pick up its Bun tests).

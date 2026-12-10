@@ -12,6 +12,7 @@ import { useMessages } from '@open-pencil/vue/i18n'
 
 import { floatingChatOpen, propertiesTab } from '@/app/ai/chat/panel'
 import { designSystemPanelOpen } from '@/app/design-system/selection'
+import { directionsPanelOpen } from '@/app/directions/state'
 import { provideTabEditorStore } from '@/app/editor/active-store'
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { interfaceScaleFactor } from '@/app/shell/interface-scale'
@@ -26,6 +27,7 @@ import ActiveRoomOverlay from '@/components/collab-room/ActiveRoomOverlay.vue'
 import { useRoomActions } from '@/components/collab-room/useRoomActions'
 import CommentDeleteDialog from '@/components/comments/CommentDeleteDialog.vue'
 import DesignSystemPanel from '@/components/design-system/DesignSystemPanel.vue'
+import DirectionsPanel from '@/components/directions/DirectionsPanel.vue'
 import EditorCanvas from '@/components/EditorCanvas.vue'
 import FontStatusBanner from '@/components/font-status/FontStatusBanner.vue'
 import LayersPanel from '@/components/LayersPanel.vue'
@@ -141,6 +143,10 @@ const showPanels = computed(() => store.state.showUI && !canvasAlone.value)
 const designSystem = designSystemPanelOpen(store)
 const designSystemShown = computed(() => showPanels.value && designSystem.value)
 const designSystemMessages = useMessages('design-system')
+/** The AI directions panel, in its own strip beside the canvas. */
+const directions = directionsPanelOpen(store)
+const directionsShown = computed(() => showPanels.value && directions.value)
+const directionsMessages = useMessages('directions')
 const timelineShown = computed(() => showPanels.value && propertiesTab.value === 'motion')
 const notesShown = computed(() => showPanels.value && resolveEditorProfile(store.state).filmstrip)
 const editor = useMessages('editor')
@@ -277,6 +283,24 @@ const { pending: roomPending } = useRoomActions()
             <DesignSystemPanel />
           </SplitterPanel>
         </template>
+        <template v-if="directionsShown">
+          <SplitterResizeHandle
+            data-test-id="directions-splitter-handle"
+            :class="horizontalSplitterStyles.handle()"
+          >
+            <div :class="horizontalSplitterStyles.divider()" />
+          </SplitterResizeHandle>
+          <SplitterPanel
+            id="directions"
+            :order="2"
+            :default-size="34"
+            :min-size="20"
+            :max-size="60"
+            class="flex"
+          >
+            <DirectionsPanel />
+          </SplitterPanel>
+        </template>
       </SplitterGroup>
     </SplitterPanel>
     <template v-if="showPanels">
@@ -307,6 +331,15 @@ const { pending: roomPending } = useRoomActions()
             @click="designSystem = !designSystem"
           >
             <icon-lucide-swatch-book class="size-3.5" />
+          </IconButton>
+          <IconButton
+            :label="directionsMessages.toggle"
+            data-test-id="editor-toggle-directions"
+            toggle
+            :active="directions"
+            @click="directions = !directions"
+          >
+            <icon-lucide-sparkles class="size-3.5" />
           </IconButton>
           <IconButton
             :label="

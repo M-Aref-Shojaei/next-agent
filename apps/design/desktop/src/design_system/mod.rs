@@ -5,6 +5,8 @@
 mod brands;
 mod builder;
 
+pub(crate) use builder::repo_root;
+
 use serde::Serialize;
 use serde_with::SerializeDisplay;
 use std::path::PathBuf;

@@ -68,8 +68,11 @@ function enforceTelemetryOptOut(dir) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Install dependencies and build the daemon once. Idempotent. */
-export function ensureBuilt({ log = () => {} } = {}) {
+/**
+ * Install dependencies and build the daemon once. Idempotent. `installStdout` is where the
+ * installer's output goes; `serve` sends it to stderr, since its stdout carries the hand-off.
+ */
+export function ensureBuilt({ log = () => {}, installStdout = 'inherit' } = {}) {
   if (!existsSync(join(OPEN_DESIGN_ROOT, 'package.json'))) {
     throw new Error(
       `vendor/open-design is empty. Run: git submodule update --init vendor/open-design`,
@@ -81,7 +84,7 @@ export function ensureBuilt({ log = () => {} } = {}) {
   // The root postinstall also builds the daemon and its workspace packages.
   const res = spawnSync('corepack', ['pnpm', 'install', '--frozen-lockfile'], {
     cwd: OPEN_DESIGN_ROOT,
-    stdio: ['ignore', 'inherit', 'inherit'],
+    stdio: ['ignore', installStdout, 'inherit'],
     env: {
       ...process.env,
       COREPACK_ENABLE_DOWNLOAD_PROMPT: '0',
@@ -135,8 +138,8 @@ async function waitForHealth(url, child, timeoutMs) {
  * Start the daemon. Returns { port, token, url, pid, stop() }.
  * The token is returned to the caller only; it is never logged or written to disk.
  */
-export async function start({ dataDir = DEFAULT_DATA_DIR, log = () => {} } = {}) {
-  ensureBuilt({ log });
+export async function start({ dataDir = DEFAULT_DATA_DIR, log = () => {}, installStdout } = {}) {
+  ensureBuilt({ log, installStdout });
   const dir = resolve(dataDir);
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const logDir = join(dirname(dir), 'logs');
@@ -270,6 +273,43 @@ async function cli(argv) {
     return 1;
   }
 
+  if (cmd === 'serve') {
+    // For a parent process such as the desktop app: one JSON line on stdout with the url, the
+    // token and the log path (a pipe to the parent only, never a file or the log), then run until
+    // stdin closes or a signal arrives. The parent closing stdin, or dying, stops the daemon.
+    // The parent may leave while the daemon is still starting: remember it, and stop the daemon
+    // as soon as it is up.
+    let srv;
+    let leaving = false;
+    const shutdown = async () => {
+      if (leaving) return;
+      leaving = true;
+      if (!srv) return;
+      await srv.stop();
+      process.exit(0);
+    };
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
+    process.stdin.on('end', shutdown);
+    process.stdin.on('error', shutdown);
+    process.stdin.resume();
+    try {
+      srv = await start({ dataDir, log: (m) => console.error(m), installStdout: 2 });
+    } catch (err) {
+      process.stdout.write(`${JSON.stringify({ error: err.message })}\n`);
+      return 1;
+    }
+    if (leaving) {
+      await srv.stop();
+      return 0;
+    }
+    process.stdout.write(
+      `${JSON.stringify({ url: srv.url, token: srv.token, logPath: srv.logPath })}\n`,
+    );
+    while (isAlive(srv.pid)) await sleep(1_000);
+    return 1;
+  }
+
   if (cmd === 'stop') {
     const st = readState(dataDir);
     if (!st) {
@@ -304,7 +344,7 @@ async function cli(argv) {
     return ok ? 0 : 1;
   }
 
-  console.error('usage: node server.mjs start|stop|status [--data-dir <path>]');
+  console.error('usage: node server.mjs start|serve|stop|status [--data-dir <path>]');
   return 2;
 }
 

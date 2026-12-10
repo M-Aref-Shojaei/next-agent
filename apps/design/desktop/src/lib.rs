@@ -18,6 +18,7 @@ mod icons;
 mod launch;
 mod menu;
 mod network;
+mod open_design;
 #[cfg(target_os = "linux")]
 mod pinch;
 mod system;
@@ -138,6 +139,7 @@ pub fn run() {
         .manage(NativeMenuState(Mutex::new(NativeMenuInputs::default())))
         .manage(launch::PendingCloudLinks::default())
         .manage(host::HostProcesses::default())
+        .manage(open_design::OpenDesignServer::default())
         .manage(files::grants::FileGrants::default())
         .manage(host::permission::Permissions::default())
         // A reload starts the editor afresh: the programs the old page started go with it.
@@ -154,6 +156,8 @@ pub fn run() {
             design_system::design_system_scan,
             design_system::design_system_brands,
             design_system::design_system_brand,
+            open_design::open_design_server,
+            open_design::restart_open_design_server,
             agents::lookup::agent_workspace,
             host::host_start,
             host::host_write,
@@ -240,6 +244,10 @@ pub fn run() {
             discovery_for_sandbox(app.handle(), &capabilities);
             // Before the main window exists, so the files it reopens are reachable.
             files::grants::restore(app.handle());
+            // The AI directions panel's Open Design server, ready by the time someone asks.
+            if capabilities.host_processes {
+                open_design::start(app.handle());
+            }
 
             // Panics from here on are kept for the next launch to offer as a report.
             if let Ok(directory) = app.path().app_data_dir() {
@@ -371,7 +379,10 @@ pub fn run() {
                 has_visible_windows: false,
                 ..
             } => show_main_window(_app),
-            tauri::RunEvent::Exit => _app.state::<host::HostProcesses>().stop_all(_app, false),
+            tauri::RunEvent::Exit => {
+                _app.state::<host::HostProcesses>().stop_all(_app, false);
+                _app.state::<open_design::OpenDesignServer>().stop();
+            }
             _ => {}
         });
 }

@@ -5,6 +5,8 @@
 interface ImportMetaEnv {
   /** `on` only in official release builds; without it the app sends no pings or usage stats. */
   readonly VITE_OPENPENCIL_FEEDBACK?: string
+  /** Development in a browser: an Open Design server started by hand, for the AI directions. */
+  readonly VITE_OPEN_DESIGN_URL?: string
 }
 
 declare const __OPENPENCIL_APP_VERSION__: string

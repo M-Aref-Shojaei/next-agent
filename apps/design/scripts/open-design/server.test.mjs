@@ -1,11 +1,12 @@
 // Run: node --test apps/design/scripts/open-design/server.test.mjs
 // Needs the vendor/open-design submodule (first run installs and builds it).
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { networkInterfaces, tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { after, before, describe, it } from 'node:test';
 
 import { start } from './server.mjs';
@@ -129,5 +130,41 @@ describe('Open Design local server', { timeout: 300_000 }, () => {
     stopped = true;
     assert.equal(alive(pid), false);
     assert.equal(await canConnect('127.0.0.1', port), false);
+  });
+});
+
+describe('serve: the desktop app\'s hand-off', { timeout: 300_000 }, () => {
+  it('prints url, token and log path once, and stops the daemon when stdin closes', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'od-serve-'));
+    const script = join(dirname(fileURLToPath(import.meta.url)), 'server.mjs');
+    const child = spawn(process.execPath, [script, 'serve', '--data-dir', join(root, 'open-design')], {
+      stdio: ['pipe', 'pipe', 'ignore'],
+    });
+    try {
+      const line = await new Promise((resolve, reject) => {
+        let buf = '';
+        child.stdout.on('data', (chunk) => {
+          buf += chunk;
+          const i = buf.indexOf('\n');
+          if (i >= 0) resolve(buf.slice(0, i));
+        });
+        child.once('exit', (code) => reject(new Error(`serve exited early (${code})`)));
+      });
+      const info = JSON.parse(line);
+      assert.match(info.url, /^http:\/\/127\.0\.0\.1:\d+$/);
+      assert.match(info.token, /^[0-9a-f]{64}$/);
+      assert.ok(info.logPath.endsWith('daemon.log'));
+      assert.ok(!readFileSync(info.logPath, 'utf8').includes(info.token));
+      assert.equal((await fetch(`${info.url}/api/health`)).status, 200);
+
+      const exited = new Promise((resolve) => child.once('exit', resolve));
+      child.stdin.end();
+      assert.equal(await exited, 0);
+      const port = Number(new URL(info.url).port);
+      assert.equal(await canConnect('127.0.0.1', port), false);
+    } finally {
+      if (child.exitCode === null) child.kill('SIGKILL');
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

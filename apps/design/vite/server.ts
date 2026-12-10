@@ -32,6 +32,41 @@ function hmrOptions(host: string | undefined, hmrURL: string | undefined): Serve
   }
 }
 
+/** Where the browser dev build reaches the Open Design server named by `VITE_OPEN_DESIGN_URL`. */
+export const OPEN_DESIGN_DEV_PATH = '/open-design'
+
+/**
+ * Forwards `OPEN_DESIGN_DEV_PATH` to a local Open Design server. Its API answers no cross-origin
+ * request that carries a token, so the dev page reaches it from its own origin. The proxy adds the
+ * token, which so stays out of the page, and refuses calls from any other site's page, since the
+ * server sees every forwarded call as a direct local client.
+ */
+export function openDesignProxy(
+  target: string | undefined,
+  token: string | undefined
+): ServerOptions['proxy'] {
+  if (!target) return undefined
+  return {
+    [OPEN_DESIGN_DEV_PATH]: {
+      target,
+      changeOrigin: true,
+      rewrite: (path) => path.slice(OPEN_DESIGN_DEV_PATH.length),
+      bypass: (request, response) => {
+        const origin = request.headers.origin
+        if (!origin || origin === `http://${request.headers.host}`) return undefined
+        response?.writeHead(403).end()
+        return false
+      },
+      configure: (proxy) => {
+        proxy.on('proxyReq', (request) => {
+          request.removeHeader('origin')
+          if (token) request.setHeader('authorization', `Bearer ${token}`)
+        })
+      }
+    }
+  }
+}
+
 /**
  * `hmrURL` is the server's own public address, for pages another server serves: the Cloud server
  * forwards their files here in `cloud:dev` but not WebSockets, so updates connect here directly.
@@ -39,9 +74,11 @@ function hmrOptions(host: string | undefined, hmrURL: string | undefined): Serve
 export function createDevServerOptions(
   host: string | undefined,
   rootDir: string,
-  hmrURL?: string
+  hmrURL?: string,
+  openDesign: { url?: string; token?: string } = {}
 ): ServerOptions {
   return {
+    proxy: openDesignProxy(openDesign.url, openDesign.token),
     port: 1420,
     strictPort: true,
     host: host || false,

@@ -22,6 +22,7 @@ import credentials from './credentials.json'
 import designCheck from './design-check.json'
 import designSystem from './design-system.json'
 import diagnostics from './diagnostics.json'
+import directions from './directions.json'
 import editor from './editor.json'
 import figjam from './figjam.json'
 import files from './files.json'
@@ -71,6 +72,7 @@ export default {
   credentials,
   'design-check': designCheck,
   'design-system': designSystem,
+  directions,
   diagnostics,
   editor,
   figjam,

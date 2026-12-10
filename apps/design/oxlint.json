@@ -33,7 +33,8 @@
     "*.config.*",
     "lint/",
     "packages/feedback/worker-configuration.d.ts",
-    "packages/vue/example/"
+    "packages/vue/example/",
+    "scripts/open-design/"
   ],
   "rules": {
     "no-restricted-imports": [

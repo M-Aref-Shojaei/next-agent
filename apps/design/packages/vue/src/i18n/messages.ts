@@ -24,6 +24,7 @@ import { credentialsMessageDefaults } from '#vue/i18n/messages/credentials'
 import { designCheckMessageDefaults } from '#vue/i18n/messages/design-check'
 import { designSystemMessageDefaults } from '#vue/i18n/messages/design-system'
 import { diagnosticsMessageDefaults } from '#vue/i18n/messages/diagnostics'
+import { directionsMessageDefaults } from '#vue/i18n/messages/directions'
 import { editorMessageDefaults } from '#vue/i18n/messages/editor'
 import { figJamMessageDefaults } from '#vue/i18n/messages/figjam'
 import { filesMessageDefaults } from '#vue/i18n/messages/files'
@@ -77,6 +78,7 @@ export const messageDefaults = {
   credentials: credentialsMessageDefaults,
   'design-check': designCheckMessageDefaults,
   'design-system': designSystemMessageDefaults,
+  directions: directionsMessageDefaults,
   diagnostics: diagnosticsMessageDefaults,
   editor: editorMessageDefaults,
   figjam: figJamMessageDefaults,
