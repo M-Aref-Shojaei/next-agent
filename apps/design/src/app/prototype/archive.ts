@@ -19,12 +19,19 @@ const TEXT_FILE = /\.(html?|css|m?js|json|svg|txt|md)$/i
 export const MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
 export const MAX_FILE_BYTES = 5 * 1024 * 1024
 export const MAX_FILES = 200
+/** The most every kept file may hold together once unpacked, as the archive declares it. */
+export const MAX_UNPACKED_BYTES = 50 * 1024 * 1024
+/** The most entries an archive may list, the skipped ones (folders, hidden files) included. */
+export const MAX_ENTRIES = 1000
 
 export type ArchiveErrorCode = 'unreadable' | 'too-large' | 'no-page'
 
 export class PrototypeArchiveError extends Error {
-  constructor(readonly code: ArchiveErrorCode) {
-    super(`The prototype archive is not usable: ${code}`)
+  constructor(
+    readonly code: ArchiveErrorCode,
+    detail?: string
+  ) {
+    super(`The prototype archive is not usable: ${detail ?? code}`)
     this.name = 'PrototypeArchiveError'
   }
 }
@@ -94,26 +101,42 @@ function sharedFolder(names: readonly string[]): string {
 }
 
 export function unpackPrototype(bytes: Uint8Array): Prototype {
-  if (bytes.byteLength > MAX_ARCHIVE_BYTES) throw new PrototypeArchiveError('too-large')
-  const counted = { files: 0, tooLarge: false }
+  if (bytes.byteLength > MAX_ARCHIVE_BYTES)
+    throw new PrototypeArchiveError(
+      'too-large',
+      `the archive holds more than ${MAX_ARCHIVE_BYTES} bytes`
+    )
+  const counted = { entries: 0, files: 0, bytes: 0, refused: null as string | null }
   let entries: Record<string, Uint8Array>
   try {
     entries = unzipSync(bytes, {
-      // Decided from the sizes the archive declares, before anything inflates.
+      // Decided from the sizes the archive declares, before anything inflates: each file, every
+      // kept file together, and how many entries there are, so a zip bomb never unpacks.
       filter: (entry) => {
-        if (entry.name.endsWith('/') || safeFileName(entry.name) === null) return false
-        if (entry.originalSize > MAX_FILE_BYTES || counted.files >= MAX_FILES) {
-          counted.tooLarge ||= entry.originalSize > MAX_FILE_BYTES || counted.files >= MAX_FILES
+        if (counted.refused) return false
+        counted.entries += 1
+        if (counted.entries > MAX_ENTRIES) {
+          counted.refused = `it lists more than ${MAX_ENTRIES} entries`
           return false
         }
+        if (entry.name.endsWith('/') || safeFileName(entry.name) === null) return false
+        if (entry.originalSize > MAX_FILE_BYTES) {
+          counted.refused = `a file holds more than ${MAX_FILE_BYTES} bytes`
+        } else if (counted.files >= MAX_FILES) {
+          counted.refused = `it holds more than ${MAX_FILES} files`
+        } else if (counted.bytes + entry.originalSize > MAX_UNPACKED_BYTES) {
+          counted.refused = `its files hold more than ${MAX_UNPACKED_BYTES} bytes together`
+        }
+        if (counted.refused) return false
         counted.files += 1
+        counted.bytes += entry.originalSize
         return true
       }
     })
   } catch {
     throw new PrototypeArchiveError('unreadable')
   }
-  if (counted.tooLarge) throw new PrototypeArchiveError('too-large')
+  if (counted.refused) throw new PrototypeArchiveError('too-large', counted.refused)
 
   const kept = Object.keys(entries).flatMap((raw) => {
     const name = safeFileName(raw)

@@ -3,6 +3,10 @@ import { describe, expect, test } from 'bun:test'
 import { strToU8, unzipSync, zipSync } from 'fflate'
 
 import {
+  MAX_ENTRIES,
+  MAX_FILES,
+  MAX_FILE_BYTES,
+  MAX_UNPACKED_BYTES,
   PrototypeArchiveError,
   archiveFileName,
   packPrototype,
@@ -81,6 +85,43 @@ describe('opening a prototype archive', () => {
   test('refuses an archive with no page, and bytes that are not an archive', () => {
     expect(() => unpackPrototype(zipOf({ 'style.css': 'p{}' }))).toThrow(PrototypeArchiveError)
     expect(() => unpackPrototype(new Uint8Array([1, 2, 3]))).toThrow(PrototypeArchiveError)
+  })
+
+  function tooLarge(zip: Uint8Array): unknown {
+    try {
+      unpackPrototype(zip)
+    } catch (failure) {
+      return failure instanceof PrototypeArchiveError ? failure.code : failure
+    }
+    return null
+  }
+
+  test('refuses an archive whose files together declare more than the unpacked cap', () => {
+    // Each file is under the per-file cap; together they pass the total. Zeros pack to almost nothing.
+    const size = MAX_FILE_BYTES - 1
+    const count = Math.ceil(MAX_UNPACKED_BYTES / size) + 1
+    const entries: Record<string, Uint8Array> = { 'index.html': strToU8('<p>i</p>') }
+    for (let i = 0; i < count; i++) entries[`page-${i}.html`] = new Uint8Array(size)
+    const zip = zipSync(entries, { level: 1 })
+    expect(zip.byteLength).toBeLessThan(MAX_FILE_BYTES)
+    expect(tooLarge(zip)).toBe('too-large')
+  })
+
+  test('refuses an archive with more kept files, or more entries, than the caps', () => {
+    const pages: Record<string, string> = {}
+    for (let i = 0; i <= MAX_FILES; i++) pages[`p${i}.html`] = '<p>x</p>'
+    expect(tooLarge(zipOf(pages))).toBe('too-large')
+
+    // Entries that are skipped (here: hidden files) still count against the entry cap.
+    const skipped: Record<string, string> = { 'index.html': '<p>i</p>' }
+    for (let i = 0; i <= MAX_ENTRIES; i++) skipped[`.hidden/${i}`] = ''
+    expect(tooLarge(zipOf(skipped))).toBe('too-large')
+  })
+
+  test('the error names which cap the archive passed', () => {
+    const pages: Record<string, string> = {}
+    for (let i = 0; i <= MAX_FILES; i++) pages[`p${i}.html`] = '<p>x</p>'
+    expect(() => unpackPrototype(zipOf(pages))).toThrow(/more than 200 files/)
   })
 
   test('ignores a manifest that names an entry the archive lacks', () => {
