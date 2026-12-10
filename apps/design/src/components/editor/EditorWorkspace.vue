@@ -14,6 +14,7 @@ import { floatingChatOpen, propertiesTab } from '@/app/ai/chat/panel'
 import { designSystemPanelOpen } from '@/app/design-system/selection'
 import { directionsPanelOpen } from '@/app/directions/state'
 import { provideTabEditorStore } from '@/app/editor/active-store'
+import { prototypePanelOpen } from '@/app/prototype/state'
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { interfaceScaleFactor } from '@/app/shell/interface-scale'
 import { loadEditorLayout, saveEditorLayout } from '@/app/shell/layout-storage'
@@ -35,6 +36,7 @@ import MobileDrawer from '@/components/MobileDrawer.vue'
 import MobileHud from '@/components/MobileHud/MobileHud.vue'
 import MotionTimeline from '@/components/motion/timeline/MotionTimeline.vue'
 import PropertiesPanel from '@/components/PropertiesPanel.vue'
+import PrototypePanel from '@/components/prototype/PrototypePanel.vue'
 import PresentButton from '@/components/slides/present/PresentButton.vue'
 import PresentView from '@/components/slides/present/PresentView.vue'
 import SlideNotes from '@/components/slides/SlideNotes.vue'
@@ -147,6 +149,10 @@ const designSystemMessages = useMessages('design-system')
 const directions = directionsPanelOpen(store)
 const directionsShown = computed(() => showPanels.value && directions.value)
 const directionsMessages = useMessages('directions')
+/** The prototype panel, in its own strip beside the canvas. */
+const prototype = prototypePanelOpen(store)
+const prototypeShown = computed(() => showPanels.value && prototype.value)
+const prototypeMessages = useMessages('prototype')
 const timelineShown = computed(() => showPanels.value && propertiesTab.value === 'motion')
 const notesShown = computed(() => showPanels.value && resolveEditorProfile(store.state).filmstrip)
 const editor = useMessages('editor')
@@ -301,6 +307,24 @@ const { pending: roomPending } = useRoomActions()
             <DirectionsPanel />
           </SplitterPanel>
         </template>
+        <template v-if="prototypeShown">
+          <SplitterResizeHandle
+            data-test-id="prototype-splitter-handle"
+            :class="horizontalSplitterStyles.handle()"
+          >
+            <div :class="horizontalSplitterStyles.divider()" />
+          </SplitterResizeHandle>
+          <SplitterPanel
+            id="prototype"
+            :order="3"
+            :default-size="34"
+            :min-size="20"
+            :max-size="60"
+            class="flex"
+          >
+            <PrototypePanel />
+          </SplitterPanel>
+        </template>
       </SplitterGroup>
     </SplitterPanel>
     <template v-if="showPanels">
@@ -340,6 +364,15 @@ const { pending: roomPending } = useRoomActions()
             @click="directions = !directions"
           >
             <icon-lucide-sparkles class="size-3.5" />
+          </IconButton>
+          <IconButton
+            :label="prototypeMessages.toggle"
+            data-test-id="editor-toggle-prototype"
+            toggle
+            :active="prototype"
+            @click="prototype = !prototype"
+          >
+            <icon-lucide-smartphone class="size-3.5" />
           </IconButton>
           <IconButton
             :label="

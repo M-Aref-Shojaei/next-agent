@@ -1,16 +1,10 @@
-import { useIntervalFn } from '@vueuse/core'
-import { computed, onMounted, shallowRef, watch } from 'vue'
+import { computed } from 'vue'
 
 import { errorMessage } from '@open-pencil/std/errors'
-import { SECOND_MS } from '@open-pencil/std/timing'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { selectedDesignSystem } from '@/app/design-system/selection'
-import {
-  createOpenDesignClient,
-  type OpenDesignAgent,
-  type OpenDesignClient
-} from '@/app/directions/client'
+import { useOpenDesignConnection } from '@/app/directions/connection'
 import { useDirectionsForm } from '@/app/directions/form'
 import { importDirectionToCanvas } from '@/app/directions/import'
 import {
@@ -18,22 +12,18 @@ import {
   type DirectionState,
   type DirectionsSession
 } from '@/app/directions/orchestrate'
-import {
-  openDesignServerStatus,
-  restartOpenDesignServer,
-  type OpenDesignServerStatus
-} from '@/app/directions/server'
+import type { Posture } from '@/app/directions/prompts'
 import { documentDirections } from '@/app/directions/state'
 import type { EditorStore } from '@/app/editor/active-store'
-import { createTauriFetch } from '@/app/tauri/http'
-import { IS_TAURI } from '@/constants'
+import { documentPrototype } from '@/app/prototype/state'
 
-/** How often the panel asks whether a starting server is ready. */
-const SERVER_POLL_MS = 2 * SECOND_MS
-/** Open Design's default local runtime on this machine; others fail without their sign-in. */
-const PREFERRED_AGENT = 'hermes'
-/** The hosted runtime, which needs an account the app does not set up. */
-const HOSTED_AGENT = 'amr'
+const POSTURE_LABELS = {
+  minimal: 'postureMinimal',
+  bold: 'postureBold',
+  editorial: 'postureEditorial',
+  playful: 'posturePlayful',
+  corporate: 'postureCorporate'
+} as const satisfies Record<Posture, keyof ReturnType<typeof useMessages<'directions'>>['value']>
 
 const ACTIVE: ReadonlySet<DirectionState['phase']> = new Set(['starting', 'running', 'finishing'])
 
@@ -46,71 +36,15 @@ export function useDirectionsPanel(store: EditorStore) {
   const messages = useMessages('directions')
   const doc = documentDirections(store)
   const system = selectedDesignSystem(store)
-  const server = shallowRef<OpenDesignServerStatus>({ state: 'starting', logPath: '' })
-  const agents = shallowRef<OpenDesignAgent[]>([])
-  const agentsError = shallowRef<string | null>(null)
   const form = useDirectionsForm(messages)
-
-  // A status poll that finds the same server keeps the client, and the agents it loaded.
-  const client = shallowRef<OpenDesignClient | null>(null)
-  watch(server, (next) => {
-    const current = client.value
-    if (next.state !== 'ready') client.value = null
-    else if (current?.connection.url !== next.url || current.connection.token !== next.token)
-      client.value = createOpenDesignClient(
-        { url: next.url, token: next.token },
-        // A page on tauri:// is cross-origin to the daemon; the native fetch is not held to CORS.
-        { fetch: IS_TAURI ? createTauriFetch() : undefined }
-      )
-  })
+  const { server, client, agentOptions, agentsError, retryServer } = useOpenDesignConnection(
+    form.agentId
+  )
   const running = computed(() =>
     doc.directions.value.some(
       (direction) => ACTIVE.has(direction.phase) || direction.critique.state === 'scoring'
     )
   )
-  const agentOptions = computed(() =>
-    agents.value
-      .filter((agent) => agent.available && agent.id !== HOSTED_AGENT)
-      .map((agent) => ({ value: agent.id, label: agent.name }))
-  )
-
-  async function loadAgents() {
-    const current = client.value
-    if (!current) return
-    try {
-      agents.value = await current.listAgents()
-      agentsError.value = null
-      const options = agentOptions.value
-      if (!options.some((option) => option.value === form.agentId.value)) {
-        form.agentId.value =
-          options.find((option) => option.value === PREFERRED_AGENT)?.value ??
-          options.at(0)?.value ??
-          ''
-      }
-    } catch (failure) {
-      agentsError.value = errorMessage(failure)
-    }
-  }
-
-  const poll = useIntervalFn(() => void refreshServer(), SERVER_POLL_MS, { immediate: false })
-  async function refreshServer() {
-    server.value = await openDesignServerStatus()
-    if (server.value.state === 'starting') poll.resume()
-    else poll.pause()
-  }
-  watch(client, (next) => {
-    if (next) void loadAgents()
-  })
-  async function retryServer() {
-    try {
-      await restartOpenDesignServer()
-    } catch (failure) {
-      server.value = { state: 'failed', error: errorMessage(failure), logPath: '' }
-      return
-    }
-    await refreshServer()
-  }
-  onMounted(() => void refreshServer())
 
   function setDirection(index: number, state: DirectionState) {
     const next = [...doc.directions.value]
@@ -158,6 +92,19 @@ export function useDirectionsPanel(store: EditorStore) {
     }
   }
 
+  /** Opens the prototype panel with this direction's page as the look to keep. */
+  function makePrototype(index: number) {
+    const direction = doc.directions.value.at(index)
+    if (!direction?.html) return
+    const prototype = documentPrototype(store)
+    prototype.seed.value = {
+      label: messages.value[POSTURE_LABELS[direction.posture]],
+      html: direction.html,
+      brief: form.brief.value
+    }
+    prototype.open.value = true
+  }
+
   return {
     messages,
     server,
@@ -172,6 +119,7 @@ export function useDirectionsPanel(store: EditorStore) {
     generate,
     cancel: (index: number) => doc.session.value?.cancel(index),
     cancelAll: () => doc.session.value?.cancelAll(),
-    importDirection
+    importDirection,
+    makePrototype
   }
 }

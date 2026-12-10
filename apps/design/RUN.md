@@ -89,6 +89,18 @@ A sparkles toggle in the right panel's header opens the AI directions panel. Giv
 
 - **One real direction from the command line**: `OPEN_DESIGN_URL=<url> OPEN_DESIGN_TOKEN=<token> OPEN_DESIGN_AGENT=hermes bun test tests/app/directions/real.test.ts` (skipped without `OPEN_DESIGN_URL`; add `OPEN_DESIGN_CRITIQUE=1` to score it).
 
+## Clickable prototypes (DSG-05)
+
+A phone toggle in the right panel's header opens the Prototype panel, beside the AI directions panel. It needs the same Open Design server (see the directions section for starting it) and the same agents.
+
+- **Make prototype**: a brief, a platform (mobile or web), and an agent; or "Make prototype from this" on a direction card, which carries that page as the look to keep and the brief of the form. One Open Design project and run asks for 3 to 6 linked HTML files (`index.html` first, shared `style.css`). The web platform follows Open Design's `web-prototype` skill (`skillId` of `POST /api/runs`); the phone platform follows none, as `mobile-app` draws its own device around one screen. The selected design system's `DESIGN.md` goes with the request.
+- **Player**: a sandboxed frame (`allow-scripts` only, the directions CSP, no `allow-same-origin`) inside a phone frame for mobile. The frame holds one page at a time (`srcdoc`). Links between screens are rewritten to `data-od-screen` and a script in the page asks the player, which checks the name against the prototype's screens and swaps the page; any other link is dead. Back, forward, restart, and a screen list; Open large shows it in a dialog.
+- **Import screens**: each screen goes through the `import_html` tool, the first onto a new page, the others onto it, each wrapped in one frame (a phone screen at 390 px) and laid out in a row with `arrange`.
+- **Save and open**: a zip of the files plus `prototype.json` (title, platform, first screen). The desktop app asks where, starting in the folder of the open document; a browser saves through its file picker or downloads. Open a saved prototype takes any such zip, or a zip of linked pages without the manifest.
+- **Without a working agent** (Hermes pauses on battery, the others need a sign-in): open a zip. `bun test tests/app/prototype` covers the bundle, navigation, archive, import, and the run against a fake server.
+
+DSG-05 adds `src/app/prototype/`, `src/components/prototype/`, the `prototype` message namespace, a mount and toggle in `src/components/editor/EditorWorkspace.vue`, "Make prototype from this" on `DirectionCard.vue`, and shared pieces taken out of the directions code: `src/app/directions/turn.ts` (one agent turn), `src/app/directions/connection.ts` (server, client, agents), and `OpenDesignServerNotice.vue`. `startRun` takes an optional `skillId`.
+
 ## Local changes to the copy
 
 DSG-03 adds the AI directions panel: `src/app/directions/`, `src/components/directions/`, `desktop/src/open_design.rs`, the `directions` message namespace, a mount and toggle in `src/components/editor/EditorWorkspace.vue`, the core tool `import_html` (`packages/core/src/tools/create/html.ts`, registered with the other import tools), the `serve` command of `scripts/open-design/server.mjs`, and the `/open-design` dev proxy in `vite/server.ts`. `scripts/open-design/` is left out of oxlint and oxfmt, as before this task it already failed both.

@@ -125,6 +125,8 @@ export interface StartRunInput {
   agentId: string
   message: string
   conversationId?: string
+  /** An Open Design skill the run follows (`skillId` of the runs route), such as `web-prototype`. */
+  skillId?: string
   signal?: AbortSignal
 }
 
@@ -201,13 +203,14 @@ export function createOpenDesignClient(
 
   /** Starts a run and returns its id, waiting out `RUN_IN_PROGRESS` from the turn before. */
   async function startRun(input: StartRunInput): Promise<string> {
-    const body = {
+    const body: Record<string, string> = {
       projectId: input.projectId,
       agentId: input.agentId,
       message: input.message,
-      clientRequestId: crypto.randomUUID(),
-      ...(input.conversationId ? { conversationId: input.conversationId } : {})
+      clientRequestId: crypto.randomUUID()
     }
+    if (input.conversationId) body.conversationId = input.conversationId
+    if (input.skillId) body.skillId = input.skillId
     for (let attempt = 0; ; attempt++) {
       try {
         const created = await call(runCreatedSchema, '/api/runs', {

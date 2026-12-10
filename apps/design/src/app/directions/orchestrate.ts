@@ -1,5 +1,4 @@
 import { compact } from 'es-toolkit'
-import * as v from 'valibot'
 
 import { errorMessage, isAbortError } from '@open-pencil/std/errors'
 import { randomHex } from '@open-pencil/std/random'
@@ -8,8 +7,7 @@ import {
   OpenDesignError,
   mainHTMLFile,
   type OpenDesignClient,
-  type OpenDesignErrorCode,
-  type RunStatus
+  type OpenDesignErrorCode
 } from './client'
 import {
   CRITIQUE_FILE,
@@ -20,7 +18,7 @@ import {
   type CritiqueScores,
   type Posture
 } from './prompts'
-import type { ServerSentEvent } from './sse'
+import { RunFailureError, appendAgentNote, failedRuns, runAgentTurn } from './turn'
 
 /**
  * Several directions for one brief, each its own Open Design project and run, all at once. A
@@ -79,32 +77,9 @@ export interface DirectionsSession {
   readonly settled: Promise<void>
 }
 
-const SUCCESS: RunStatus = 'succeeded'
-/** How much of the agent's last words a failed card keeps, to say why it made no page. */
-const AGENT_NOTE_CHARS = 400
-
-const agentTextSchema = v.object({ type: v.literal('text_delta'), delta: v.string() })
-
-/** The text an `agent` event adds to the agent's answer, if it is one that does. */
-function agentText(event: ServerSentEvent): string | null {
-  if (event.event !== 'agent') return null
-  const parsed = v.safeParse(v.pipe(v.string(), v.parseJson(), agentTextSchema), event.data)
-  return parsed.success ? parsed.output.delta : null
-}
-
 function failure(error: unknown): DirectionState['error'] {
   if (error instanceof OpenDesignError) return { code: error.code, detail: error.message }
   return { code: 'unknown', detail: errorMessage(error) }
-}
-
-class DirectionFailureError extends Error {
-  constructor(
-    readonly code: DirectionErrorCode,
-    message: string
-  ) {
-    super(message)
-    this.name = 'DirectionFailureError'
-  }
 }
 
 export function startDirections(
@@ -148,20 +123,20 @@ export function startDirections(
     signal: AbortSignal,
     shown: boolean
   ) {
-    const runId = await client.startRun({ projectId, agentId: request.agentId, message, signal })
-    if (shown) update(index, { runId })
-    await client.followRun(runId, {
+    return runAgentTurn(client, {
+      projectId,
+      agentId: request.agentId,
+      message,
       signal,
+      onStarted: shown ? (runId) => update(index, { runId }) : undefined,
       onEvent: shown
         ? (event) => {
-            const text = agentText(event)
-            if (text) notes[index] = (notes[index] + text).slice(-AGENT_NOTE_CHARS)
+            notes[index] = appendAgentNote(notes[index], event)
             update(index, { events: directions[index].events + 1 })
           }
-        : undefined
+        : undefined,
+      onFollowed: shown ? () => update(index, { phase: 'finishing' }) : undefined
     })
-    if (shown) update(index, { phase: 'finishing' })
-    return client.waitForIdle(projectId, { signal })
   }
 
   async function score(index: number, projectId: string, signal: AbortSignal) {
@@ -199,13 +174,11 @@ export function startDirections(
       update(index, { phase: 'running' })
       const message = directionMessage(request.brief, posture, request.designMd)
       const runs = await turn(index, projectId, message, signal, true)
-      if (!runs.some((r) => r.status === SUCCESS)) {
-        const last = runs.at(-1)
-        throw new DirectionFailureError('run-failed', last?.error ?? (notes[index] || 'failed'))
-      }
+      const failed = failedRuns(runs, notes[index])
+      if (failed) throw failed
       const file = mainHTMLFile(await client.listFiles(projectId, signal))
       // The agent's own words say why, such as a question it asked or a runtime that is paused.
-      if (!file) throw new DirectionFailureError('no-html', notes[index] || 'No HTML page')
+      if (!file) throw new RunFailureError('no-html', notes[index] || 'No HTML page')
       const fileName = file.path ?? file.name
       const html = await client.readFile(projectId, fileName, signal)
       update(index, { phase: 'done', html, fileName, finishedAt: now() })
@@ -218,7 +191,7 @@ export function startDirections(
         update(index, {
           phase: 'failed',
           error:
-            error instanceof DirectionFailureError
+            error instanceof RunFailureError
               ? { code: error.code, detail: error.message }
               : failure(error),
           critique: { state: 'off' },

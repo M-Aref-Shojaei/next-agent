@@ -15,9 +15,10 @@ const { direction, importState = null } = defineProps<{
   direction: DirectionState
   importState?: DirectionImport | null
 }>()
-const emit = defineEmits<{ cancel: []; import: [pageName: string] }>()
+const emit = defineEmits<{ cancel: []; import: [pageName: string]; prototype: [] }>()
 
 const messages = useMessages('directions')
+const prototypeMessages = useMessages('prototype')
 const large = ref(false)
 
 /** Previews lay the page out at a desktop width and scale it down to the card. */
@@ -186,6 +187,15 @@ const scores = computed(() => {
         >
           <icon-lucide-layers class="size-3" />
           {{ importState?.state === 'importing' ? messages.importing : messages.importToCanvas }}
+        </AppButton>
+        <AppButton
+          size="xs"
+          variant="outline"
+          data-test-id="direction-prototype"
+          @click="emit('prototype')"
+        >
+          <icon-lucide-smartphone class="size-3" />
+          {{ prototypeMessages.fromDirection }}
         </AppButton>
       </template>
     </div>

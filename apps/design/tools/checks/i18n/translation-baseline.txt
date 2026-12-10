@@ -954,3 +954,15 @@ pt-br:ai/suggestions.wireframesTitle
 pt-br:ai/suggestions.pitchDeckTitle
 pt-br:directions.serverLog
 pt-br:directions.postureEditorial
+de:prototype.platformWeb
+de:prototype.screens
+es:prototype.platformWeb
+fr:prototype.toggle
+fr:prototype.platformMobile
+fr:prototype.platformWeb
+it:prototype.platformMobile
+it:prototype.platformWeb
+ja:prototype.platformWeb
+pl:prototype.platformWeb
+pt-br:prototype.platformMobile
+pt-br:prototype.platformWeb

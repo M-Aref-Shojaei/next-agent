@@ -37,6 +37,7 @@ import panelsMotion from './panels/motion.json'
 import panelsPickers from './panels/pickers.json'
 import panelsTypography from './panels/typography.json'
 import permission from './permission.json'
+import prototype from './prototype.json'
 import recovery from './recovery.json'
 import rename from './rename.json'
 import settings from './settings.json'
@@ -88,6 +89,7 @@ export default {
   'panels/pickers': panelsPickers,
   'panels/typography': panelsTypography,
   permission,
+  prototype,
   recovery,
   rename,
   settings,

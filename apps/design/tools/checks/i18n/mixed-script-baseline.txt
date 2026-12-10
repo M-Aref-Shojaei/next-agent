@@ -867,3 +867,5 @@ zh-cn:directions.errorUnreachable
 zh-cn:directions.errorHttp
 zh-cn:directions.errorInvalidResponse
 zh-cn:directions.errorNoHtml
+ja:prototype.archiveNoPage
+zh-cn:prototype.archiveNoPage

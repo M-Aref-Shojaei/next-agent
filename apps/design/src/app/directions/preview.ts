@@ -34,7 +34,7 @@ const PREFETCH_RELS = [
 ]
 
 /** The end of the tag starting at `start`, past its `>`, skipping quoted attribute values. */
-function tagEnd(lower: string, start: number): number {
+export function tagEnd(lower: string, start: number): number {
   let quote: string | null = null
   for (let i = start; i < lower.length; i++) {
     const ch = lower[i]

@@ -6,8 +6,6 @@ import { directionsPanelOpen } from '@/app/directions/state'
 import { useEditorStore } from '@/app/editor/active-store'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
-import AppAlert from '@/components/ui/feedback/AppAlert.vue'
-import AppAlertDetails from '@/components/ui/feedback/AppAlertDetails.vue'
 import AppFormField from '@/components/ui/input/AppFormField.vue'
 import AppTextarea from '@/components/ui/input/AppTextarea.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
@@ -15,6 +13,7 @@ import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
 import AppCheckbox from '@/components/ui/toggle/AppCheckbox.vue'
 
 import DirectionCard from './DirectionCard.vue'
+import OpenDesignServerNotice from './OpenDesignServerNotice.vue'
 import { useDirectionsPanel } from './useDirectionsPanel'
 
 const store = useEditorStore()
@@ -26,9 +25,6 @@ const { brief, count, agentId, critique, errors } = form
 const scoreLabelId = useId()
 const countOptions = DIRECTION_COUNTS.map((value) => ({ value, label: value }))
 const ready = computed(() => server.value.state === 'ready')
-const logPath = computed(() =>
-  server.value.state === 'failed' || server.value.state === 'starting' ? server.value.logPath : ''
-)
 </script>
 
 <template>
@@ -47,39 +43,7 @@ const logPath = computed(() =>
     </header>
 
     <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-2">
-      <p
-        v-if="server.state === 'starting'"
-        class="flex items-center gap-1.5 text-2xs text-muted"
-        role="status"
-        data-test-id="directions-server-starting"
-      >
-        <icon-lucide-loader-2 class="size-3 animate-spin" />
-        {{ messages.serverStarting }}
-      </p>
-      <AppAlert
-        v-else-if="server.state === 'failed'"
-        tone="error"
-        :heading="messages.serverFailed"
-        :description="logPath ? messages.serverLog({ path: logPath }) : ''"
-        data-test-id="directions-server-failed"
-      >
-        <template #details>
-          <AppAlertDetails :label="messages.errorDetails" :detail="server.error" />
-        </template>
-      </AppAlert>
-      <p v-else-if="server.state === 'off'" class="text-xs text-muted">{{ messages.serverOff }}</p>
-      <p v-else-if="server.state === 'unconfigured'" class="text-xs text-muted">
-        {{ messages.serverUnconfigured }}
-      </p>
-      <AppButton
-        v-if="!ready && server.state !== 'starting'"
-        size="sm"
-        variant="outline"
-        class="self-start"
-        @click="panel.retryServer()"
-      >
-        {{ messages.retry }}
-      </AppButton>
+      <OpenDesignServerNotice :server="server" @retry="panel.retryServer()" />
 
       <form
         v-if="ready"
@@ -172,6 +136,7 @@ const logPath = computed(() =>
           :import-state="imports[index] ?? null"
           @cancel="panel.cancel(index)"
           @import="(pageName) => panel.importDirection(index, pageName)"
+          @prototype="panel.makePrototype(index)"
         />
       </div>
     </div>

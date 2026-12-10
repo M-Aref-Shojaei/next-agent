@@ -36,6 +36,19 @@ async function caught(promise: Promise<unknown>): Promise<OpenDesignError> {
 }
 
 describe('Open Design client', () => {
+  test('names the skill a run follows only when asked', async () => {
+    const { server, client } = daemon({ 'POST /api/runs': () => Response.json({ runId: 'run-1' }) })
+    await client.startRun({ projectId: 'p1', agentId: 'hermes', message: 'm' })
+    await client.startRun({
+      projectId: 'p1',
+      agentId: 'hermes',
+      message: 'm',
+      skillId: 'web-prototype'
+    })
+    expect(server.received[0].body).not.toHaveProperty('skillId')
+    expect(server.received[1].body).toMatchObject({ skillId: 'web-prototype' })
+  })
+
   test('creates a project and a run with the token and the documented bodies', async () => {
     const { server, client } = daemon({
       'POST /api/projects': () => Response.json({ project: {} }),
