@@ -244,9 +244,10 @@ pub fn run() {
             discovery_for_sandbox(app.handle(), &capabilities);
             // Before the main window exists, so the files it reopens are reachable.
             files::grants::restore(app.handle());
-            // The AI directions panel's Open Design server, ready by the time someone asks.
+            // The Open Design server for the AI directions and prototype panels starts the first
+            // time one of them asks for it.
             if capabilities.host_processes {
-                open_design::start(app.handle());
+                app.state::<open_design::OpenDesignServer>().enable();
             }
 
             // Panics from here on are kept for the next launch to offer as a report.
@@ -381,7 +382,9 @@ pub fn run() {
             } => show_main_window(_app),
             tauri::RunEvent::Exit => {
                 _app.state::<host::HostProcesses>().stop_all(_app, false);
-                _app.state::<open_design::OpenDesignServer>().stop();
+                // Bounded (EXIT_GRACE), so quitting does not hang on the daemon.
+                _app.state::<open_design::OpenDesignServer>()
+                    .stop_for_exit();
             }
             _ => {}
         });

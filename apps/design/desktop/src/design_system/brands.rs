@@ -13,7 +13,9 @@ const CATALOG_ENV: &str = "OPEN_DESIGN_DIR";
 pub fn catalog_dir() -> PathBuf {
     match std::env::var_os(CATALOG_ENV).filter(|value| !value.is_empty()) {
         Some(dir) => PathBuf::from(dir),
-        None => super::builder::repo_root().join(VENDORED_CATALOG),
+        None => super::builder::repo_root()
+            .map(|root| root.join(VENDORED_CATALOG))
+            .unwrap_or_default(),
     }
 }
 

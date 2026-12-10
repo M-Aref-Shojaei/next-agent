@@ -9,22 +9,34 @@ use std::time::{Duration, Instant};
 use super::{DesignSystemError, ScannedSystem};
 
 /// Names the repository root, when the app does not sit in its checkout.
-const ROOT_ENV: &str = "NEXT_AGENT_REPO_ROOT";
+pub const ROOT_ENV: &str = "NEXT_AGENT_REPO_ROOT";
+/// A file only a checkout of this repository has, relative to its root.
+const CHECKOUT_MARKER: &str = "apps/design/desktop/Cargo.toml";
 /// Names a built `design_system` example to run instead of Cargo.
 const BIN_ENV: &str = "NEXT_AGENT_DESIGN_BIN";
 /// The first build compiles the crate, which takes minutes on a cold target folder.
 const BUILD_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 const POLL: Duration = Duration::from_millis(50);
 
-/// The repository root: `NEXT_AGENT_REPO_ROOT`, else three folders above the app's `desktop`.
-pub fn repo_root() -> PathBuf {
-    match std::env::var_os(ROOT_ENV).filter(|value| !value.is_empty()) {
-        Some(root) => PathBuf::from(root),
-        None => Path::new(env!("CARGO_MANIFEST_DIR"))
-            .ancestors()
-            .nth(3)
-            .map_or_else(|| PathBuf::from("."), Path::to_path_buf),
+/// The repository root, found when the app runs: `NEXT_AGENT_REPO_ROOT`, else the checkout the app
+/// runs from (`make design` runs the binary from `target/` inside it), else none, as for an app
+/// installed on its own. Never the folder the binary was built in, which another machine lacks.
+pub fn repo_root() -> Option<PathBuf> {
+    if let Some(root) = std::env::var_os(ROOT_ENV).filter(|value| !value.is_empty()) {
+        return Some(PathBuf::from(root));
     }
+    let starts = [std::env::current_exe().ok(), std::env::current_dir().ok()];
+    find_checkout(starts.iter().flatten())
+}
+
+/// The nearest folder at or above one of `starts` that holds a checkout of this repository.
+pub fn find_checkout<'a>(starts: impl IntoIterator<Item = &'a PathBuf>) -> Option<PathBuf> {
+    starts.into_iter().find_map(|start| {
+        start
+            .ancestors()
+            .find(|dir| dir.join(CHECKOUT_MARKER).is_file())
+            .map(Path::to_path_buf)
+    })
 }
 
 /// How to run the builder.
@@ -38,7 +50,7 @@ pub struct Setup {
 impl Setup {
     pub fn from_env() -> Self {
         Self {
-            repo_root: repo_root(),
+            repo_root: repo_root().unwrap_or_default(),
             binary: std::env::var_os(BIN_ENV)
                 .filter(|value| !value.is_empty())
                 .map(PathBuf::from),
@@ -167,7 +179,9 @@ fn run(
 
 /// Builds the design system of the project at `project`.
 pub fn build(project: &Path, setup: &Setup) -> Result<ScannedSystem, DesignSystemError> {
-    if setup.binary.is_none() && !setup.repo_root.join("crates/design/Cargo.toml").is_file() {
+    let has_crate = !setup.repo_root.as_os_str().is_empty()
+        && setup.repo_root.join("crates/design/Cargo.toml").is_file();
+    if setup.binary.is_none() && !has_crate {
         return Err(DesignSystemError::BuilderMissing(format!(
             "The Design Studio's crate was not found in {}. Set {ROOT_ENV} to the repository root.",
             setup.repo_root.display()
@@ -213,6 +227,21 @@ pub fn build(project: &Path, setup: &Setup) -> Result<ScannedSystem, DesignSyste
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn finds_the_checkout_above_the_binary_at_run_time() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path().join("repo");
+        let marker = root.join(CHECKOUT_MARKER);
+        std::fs::create_dir_all(marker.parent().expect("parent")).expect("mkdir");
+        std::fs::write(&marker, "").expect("marker");
+        let binary = root.join("apps/design/target/debug/OpenPencil");
+        let elsewhere = dir
+            .path()
+            .join("Applications/OpenPencil.app/Contents/MacOS/OpenPencil");
+        assert_eq!(find_checkout([&elsewhere, &binary]), Some(root.clone()));
+        assert_eq!(find_checkout([&elsewhere]), None);
+    }
 
     #[cfg(unix)]
     fn script(dir: &Path, body: &str) -> PathBuf {

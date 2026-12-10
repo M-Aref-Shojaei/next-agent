@@ -137,7 +137,8 @@ function ensureOpenDesignBuilt() {
 
 /** The environment for the desktop build; on macOS a `swift` first on PATH when Swift needs it. */
 function desktopEnv() {
-  const env = envWithPath();
+  // The app finds the Open Design server and the Design Studio crate here at run time.
+  const env = envWithPath({ NEXT_AGENT_REPO_ROOT: ROOT });
   if (process.platform !== "darwin") return env;
   const version = output("/usr/bin/swift", ["--version"], env);
   if (!swiftNeedsShim(version)) return env;

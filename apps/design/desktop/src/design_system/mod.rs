@@ -5,7 +5,7 @@
 mod brands;
 mod builder;
 
-pub(crate) use builder::repo_root;
+pub(crate) use builder::{repo_root, ROOT_ENV};
 
 use serde::Serialize;
 use serde_with::SerializeDisplay;
