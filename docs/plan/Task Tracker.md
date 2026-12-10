@@ -36,12 +36,12 @@ The owner paused the Next Agent fork on 2026-12-10 and asked for one design app 
 
 | ID | Task | Depends on | Status | Acceptance evidence | Approved |
 |---|---|---|---|---|---|
-| [DSG-01](Work%20Packages%20-%20Design%20App.md) | Bring OpenPencil into `apps/design` and run it | — | Open | — | ☐ |
-| [DSG-02](Work%20Packages%20-%20Design%20App.md) | Add Open Design as a local server the app starts | — | Open | — | ☐ |
-| [DSG-03](Work%20Packages%20-%20Design%20App.md) | AI directions panel: prompt → 3–5 critiqued designs → editable layers | DSG-01, DSG-02 | Open | — | ☐ |
-| [DSG-04](Work%20Packages%20-%20Design%20App.md) | Design system panel: scan a project or pick a brand → variables | DSG-01, DSG-02 | Open | — | ☐ |
-| [DSG-05](Work%20Packages%20-%20Design%20App.md) | Clickable app prototypes played and imported in the app | DSG-02, DSG-03 | Open | — | ☐ |
-| [DSG-06](Work%20Packages%20-%20Design%20App.md) | One-command start, docs, review, PR | DSG-03, DSG-04, DSG-05 | Open | — | ☐ |
+| [DSG-01](Work%20Packages%20-%20Design%20App.md) | Bring OpenPencil into `apps/design` and run it | — | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-02](Work%20Packages%20-%20Design%20App.md) | Add Open Design as a local server the app starts | — | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-03](Work%20Packages%20-%20Design%20App.md) | AI directions panel: prompt → 3–5 critiqued designs → editable layers | DSG-01, DSG-02 | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-04](Work%20Packages%20-%20Design%20App.md) | Design system panel: scan a project or pick a brand → variables | DSG-01, DSG-02 | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-05](Work%20Packages%20-%20Design%20App.md) | Clickable app prototypes played and imported in the app | DSG-02, DSG-03 | In review | Built, tested and reviewed; PR #22. | ☐ |
+| [DSG-06](Work%20Packages%20-%20Design%20App.md) | One-command start, docs, review, PR | DSG-03, DSG-04, DSG-05 | In review | Built, tested and reviewed; PR #22. | ☐ |
 
 ## Execution queue
 
