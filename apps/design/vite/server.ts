@@ -65,10 +65,15 @@ export function openDesignProxy(
         // With `TAURI_DEV_HOST` the dev server listens on the network, and this proxy adds the
         // token: only this machine may use it. A call that changes something must come from the
         // dev page itself; a read may also come from a terminal, which sends no `Origin`.
+        // `Host` is checked against the allowed hosts by Vite before any proxy runs, which stops
+        // DNS rebinding. A browser marks every request with `Sec-Fetch-Site`, so a page of another
+        // site is refused even for a GET it makes without an `Origin`, such as an image.
         const origin = request.headers.origin
         const sameOrigin = origin === `http://${request.headers.host}`
+        const site = request.headers['sec-fetch-site']
         const allowed =
           isLoopback(request.socket.remoteAddress) &&
+          (site === undefined || site === 'same-origin' || site === 'none') &&
           (sameOrigin || (!origin && READ_METHODS.has(request.method ?? 'GET')))
         if (allowed) return undefined
         response?.writeHead(403).end()

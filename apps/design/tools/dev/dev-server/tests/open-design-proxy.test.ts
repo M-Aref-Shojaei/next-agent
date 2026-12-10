@@ -11,7 +11,11 @@ function proxyFor(target?: string) {
 
 function bypass(
   origin: string | undefined,
-  { method = 'GET', peer = '127.0.0.1' }: { method?: string; peer?: string } = {}
+  {
+    method = 'GET',
+    peer = '127.0.0.1',
+    site
+  }: { method?: string; peer?: string; site?: string } = {}
 ) {
   const options = proxyFor('http://127.0.0.1:9')
   if (!options || typeof options === 'string' || !options.bypass) throw new Error('no bypass')
@@ -19,7 +23,7 @@ function bypass(
   Object.defineProperty(socket, 'remoteAddress', { value: peer })
   const request = new IncomingMessage(socket)
   request.method = method
-  request.headers = { host: 'localhost:1420', origin }
+  request.headers = { host: 'localhost:1420', origin, 'sec-fetch-site': site }
   const response = new ServerResponse(request)
   const result = options.bypass(request, response, options)
   return { result, status: response.headersSent ? response.statusCode : null }
@@ -65,4 +69,11 @@ test('a call that changes something needs the dev page as its origin', () => {
   // Reads still work from a terminal, without an Origin.
   expect(bypass(undefined, { method: 'GET' }).result).toBeUndefined()
   expect(bypass(undefined, { method: 'HEAD' }).result).toBeUndefined()
+})
+
+test('refuses another site’s page even for a GET without an Origin, such as an image', () => {
+  expect(bypass(undefined, { site: 'cross-site' })).toEqual({ result: false, status: 403 })
+  expect(bypass(undefined, { site: 'same-site' })).toEqual({ result: false, status: 403 })
+  expect(bypass(undefined, { site: 'same-origin' }).result).toBeUndefined()
+  expect(bypass(undefined, { site: 'none' }).result).toBeUndefined()
 })

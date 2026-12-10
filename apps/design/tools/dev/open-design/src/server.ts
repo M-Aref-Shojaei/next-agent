@@ -360,6 +360,8 @@ export async function start({
 
   try {
     await waitForHealth(url, child, HEALTH_TIMEOUT_MS, signal)
+    // An abort that came while the last probe was out has already begun the stop.
+    signal?.throwIfAborted()
   } catch (err) {
     await stop()
     signal?.throwIfAborted()
@@ -455,13 +457,20 @@ async function runStart(dataDir: string): Promise<number> {
 async function runServe(dataDir: string, keepGroup: boolean): Promise<number> {
   const leaving = new AbortController()
   let srv: RunningServer | undefined
+  // With `keepGroup` the install and the daemon are in our group, and what they started (agent
+  // CLIs, pnpm's own children) may outlive them: the script's last act ends the group, so that
+  // also holds when the parent died and only closed our stdin.
+  const leave = (code: number): never => {
+    if (keepGroup) killOwnGroup()
+    process.exit(code)
+  }
   const shutdown = async (): Promise<void> => {
     if (leaving.signal.aborted) return
     leaving.abort()
     // Still starting: `start` stops what it started and rejects, which ends `runServe`.
     if (!srv) return
     await srv.stop()
-    process.exit(0)
+    leave(0)
   }
   process.on('SIGINT', shutdown)
   process.on('SIGTERM', shutdown)
@@ -477,15 +486,27 @@ async function runServe(dataDir: string, keepGroup: boolean): Promise<number> {
       detached: !keepGroup
     })
   } catch (err) {
-    if (leaving.signal.aborted) return 0
+    if (leaving.signal.aborted) return leave(0)
     process.stdout.write(`${JSON.stringify({ error: errorMessage(err) })}\n`)
-    return 1
+    return leave(1)
   }
   process.stdout.write(
     `${JSON.stringify({ url: srv.url, token: srv.token, logPath: srv.logPath })}\n`
   )
   while (isAlive(srv.pid)) await sleep(SUPERVISE_POLL_MS)
-  return 1
+  return leave(1)
+}
+
+/**
+ * Kills this process's group, this process with it, when this process leads it, as the desktop
+ * app makes it (`process_group(0)`). Otherwise there is no group with our pid: nothing happens.
+ */
+function killOwnGroup(): void {
+  try {
+    process.kill(-process.pid, 'SIGKILL')
+  } catch (err) {
+    if (errorCode(err) !== 'ESRCH') throw err
+  }
 }
 
 async function runStop(dataDir: string): Promise<number> {

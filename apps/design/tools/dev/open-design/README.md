@@ -40,7 +40,7 @@ install writes only `node_modules/` and `dist/`, which the submodule's own
   Upstream skips the token check for loopback peers (`apps/daemon/src/server.ts`), so a tokenless call from this machine still succeeds. The token only protects against non-loopback peers, and nothing listens there.
 - Starts the daemon in its own process group. `stop()`, process exit and Ctrl-C kill the whole group.
 - Can be stopped at any point of its start. `start({ signal })` stops the first-run install or the daemon it started when `signal` aborts, then rejects. `serve` stops the same way when its stdin closes or it gets SIGINT/SIGTERM while starting.
-- `serve --keep-group` is for a parent that made a process group for the script and kills it whole (the desktop app): the install and the daemon stay in that group instead of their own.
+- `serve --keep-group` is for a parent that made a process group for the script and kills it whole (the desktop app): the install and the daemon stay in that group instead of their own, and the script kills the group as its last act, so what they started does not outlive it even when the parent died.
 - Health route: `GET /api/health` (also `/api/ready`, `/api/version`). They stay open even when a token is set.
 - Daemon log: `<dataDir>/../logs/daemon.log` (mode 0600).
 

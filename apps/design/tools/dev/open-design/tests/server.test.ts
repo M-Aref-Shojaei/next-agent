@@ -302,8 +302,9 @@ setInterval(() => {}, 1000)
   it('stdin closing while the daemon is not yet healthy stops the daemon and its children', () =>
     stopsCleanly(true, ['daemon', 'daemon-child'], (child) => child.stdin?.end()))
 
-  it('--keep-group keeps the install in the parent-made group, which a parent can kill whole', async () => {
+  it('--keep-group keeps the install in the parent-made group, and ends the group on leaving', async () => {
     const fake = fakeCheckout(false)
+    // Like the desktop app: the script leads a process group of its own.
     const child = serve(fake, ['--keep-group'])
     try {
       const pids = await pidsOf(fake.pids, ['install', 'install-child'])
@@ -311,13 +312,14 @@ setInterval(() => {}, 1000)
         Number(execFileSync('ps', ['-o', 'pgid=', '-p', String(pid)], { encoding: 'utf8' }).trim())
       )
       assert.deepEqual(groups, [child.pid, child.pid])
-      // What the desktop app does when the script does not leave in time.
+      // The parent died: only stdin closes. The install's own child must not outlive the script.
       const exited = exitOf(child)
-      process.kill(-(child.pid ?? 0), 'SIGKILL')
+      child.stdin?.end()
       await exited
       for (const pid of pids) assert.ok(await gone(pid), `pid ${pid} is gone`)
     } finally {
-      if (child.exitCode === null) child.kill('SIGKILL')
+      if (child.exitCode === null && child.signalCode === null && child.pid)
+        process.kill(-child.pid, 'SIGKILL')
       rmSync(fake.root, { recursive: true, force: true })
     }
   })

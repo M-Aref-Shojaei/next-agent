@@ -280,11 +280,17 @@ export function createOpenDesignClient(
    * closes early is reopened from the last event id it gave, as `Last-Event-ID`; after a few
    * connections in a row that brought no event, the run's status decides. A connection that
    * brought events starts the count again, so a long run whose stream drops now and then is
-   * followed to its end.
+   * followed to its end, up to `RUN_TIMEOUT_MS`.
    */
   async function followRun(runId: string, follow: FollowRunOptions = {}): Promise<RunStatus> {
     const parser = createSSEParser()
-    for (let empty = 0, first = true; empty <= STREAM_RECONNECTS; first = false) {
+    // However the connections go, following ends with the run's own time limit.
+    const until = Date.now() + RUN_TIMEOUT_MS
+    for (
+      let empty = 0, first = true;
+      empty <= STREAM_RECONNECTS && Date.now() < until;
+      first = false
+    ) {
       if (!first) {
         await sleep(reconnectMs, follow.signal)
         parser.reset()

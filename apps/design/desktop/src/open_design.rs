@@ -11,7 +11,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, Command, Stdio};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -128,13 +128,13 @@ impl Running {
     fn stop(mut self, grace: Duration, terminate: bool) {
         drop(self.stdin.take());
         if terminate {
-            signal_group(&self.child, Signal::Terminate);
+            signal_group(self.child.id(), Signal::Terminate);
         }
         let deadline = Instant::now() + grace;
         while Instant::now() < deadline && matches!(self.child.try_wait(), Ok(None)) {
             std::thread::sleep(POLL);
         }
-        signal_group(&self.child, Signal::Kill);
+        signal_group(self.child.id(), Signal::Kill);
         let _ = self.child.kill();
         let _ = self.child.wait();
     }
@@ -147,8 +147,8 @@ enum Signal {
 
 /// Signals the script's process group, which `launch` made with the script as its leader.
 #[cfg(unix)]
-fn signal_group(child: &Child, signal: Signal) {
-    let Ok(pgid) = libc::pid_t::try_from(child.id()) else {
+fn signal_group(leader: u32, signal: Signal) {
+    let Ok(pgid) = libc::pid_t::try_from(leader) else {
         return;
     };
     let signal = match signal {
@@ -162,7 +162,7 @@ fn signal_group(child: &Child, signal: Signal) {
 }
 
 #[cfg(not(unix))]
-fn signal_group(_child: &Child, _signal: Signal) {}
+fn signal_group(_leader: u32, _signal: Signal) {}
 
 /// The status and the launch it belongs to: only the current launch's reader may change it.
 #[derive(Default)]
@@ -176,6 +176,8 @@ struct Current {
 struct Shared {
     current: Mutex<Current>,
     running: Mutex<Option<Running>>,
+    /// The group of a script a stop is waiting for (a Retry), so quitting can kill it at once.
+    stopping: AtomicU32,
 }
 
 impl Shared {
@@ -315,8 +317,12 @@ impl OpenDesignServer {
     /// short wait, so the quit does not hang on the daemon.
     pub fn stop_for_exit(&self) {
         self.closed.store(true, Ordering::SeqCst);
-        // A Retry in progress sees `closed` before it starts again; it is not waited for long.
-        let _turn = self.lifecycle.try_lock_for(EXIT_GRACE);
+        // A Retry still waiting for the old script: kill that group now rather than wait for the
+        // Retry, which then sees `closed` and starts nothing.
+        let stopping = self.shared.stopping.load(Ordering::SeqCst);
+        if stopping != 0 {
+            signal_group(stopping, Signal::Kill);
+        }
         self.stop_within(EXIT_GRACE, true);
     }
 
@@ -324,22 +330,34 @@ impl OpenDesignServer {
         self.set(ServerStatus::Off);
         let running = self.shared.running.lock().take();
         if let Some(running) = running {
+            let leader = running.child.id();
+            self.shared.stopping.store(leader, Ordering::SeqCst);
             running.stop(grace, terminate);
+            let _ = self.shared.stopping.compare_exchange(
+                leader,
+                0,
+                Ordering::SeqCst,
+                Ordering::SeqCst,
+            );
         }
     }
 
-    /// Starts the server unless it runs, failed, or may not run: the first ask of a panel.
-    pub fn ensure_started<R: Runtime>(&self, app: &AppHandle<R>) {
+    /// The server's status for a panel, which starts it unless it runs, failed, or may not run:
+    /// the first ask of a panel. While a Retry holds the turn to stop the old server, the server
+    /// is starting again, whatever the status says for that moment.
+    pub fn ensure_started<R: Runtime>(&self, app: &AppHandle<R>) -> ServerStatus {
         if !self.enabled.load(Ordering::SeqCst) || self.closed.load(Ordering::SeqCst) {
-            return;
+            return self.status();
         }
-        // A Retry holds the turn while it stops the old server; the panel asks again soon.
         let Some(_turn) = self.lifecycle.try_lock() else {
-            return;
+            return ServerStatus::Starting {
+                log_path: String::new(),
+            };
         };
         if self.status() == ServerStatus::Off && self.shared.running.lock().is_none() {
             start(app);
         }
+        self.status()
     }
 
     /// Stops the server and starts it again. Refused when the app runs no host programs.
@@ -422,8 +440,7 @@ pub fn open_design_server<R: Runtime>(
     if webview.label() != "main" {
         return Err("Only the editor reaches the Open Design server.".to_owned());
     }
-    server.ensure_started(&app);
-    Ok(server.status())
+    Ok(server.ensure_started(&app))
 }
 
 /// Stops the server and starts it again, for the panel's Retry. Refused when the app runs no
@@ -442,7 +459,8 @@ pub async fn restart_open_design_server<R: Runtime>(
         .map_err(|error| error.to_string())?
 }
 
-#[cfg(test)]
+// The tests drive `/bin/sh` scripts and signal process groups.
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
 
@@ -719,6 +737,35 @@ mod tests {
         );
         assert!(server.closed.load(Ordering::SeqCst));
         assert_eq!(server.status(), ServerStatus::Off);
+    }
+
+    #[test]
+    fn quitting_during_a_retry_kills_the_old_script_at_once() {
+        let _serial = serial();
+        let server = Arc::new(server());
+        server.launch(
+            shell(
+                r#"echo '{"url":"http://127.0.0.1:9","token":"t"}'; trap '' TERM; exec sleep 60"#,
+            ),
+            Path::new("/dev/null"),
+        );
+        wait_for(&server, |s| matches!(s, ServerStatus::Ready { .. }));
+        // A Retry's stop waits out the full grace for a script that ignores stdin.
+        let retry = {
+            let server = Arc::clone(&server);
+            std::thread::spawn(move || server.stop())
+        };
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while server.shared.stopping.load(Ordering::SeqCst) == 0 && Instant::now() < deadline {
+            std::thread::sleep(POLL);
+        }
+        let started = Instant::now();
+        server.stop_for_exit();
+        assert!(retry.join().is_ok());
+        assert!(
+            started.elapsed() < Duration::from_secs(2),
+            "the Retry's old script was killed, not waited for"
+        );
     }
 
     #[test]
