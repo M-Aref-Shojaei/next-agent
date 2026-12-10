@@ -108,7 +108,10 @@ const BUSY_ATTEMPTS = 60
 const IDLE_POLL_MS = 3 * SECOND_MS
 /** A local model takes minutes for one design; the daemon may queue a build turn after it. */
 export const RUN_TIMEOUT_MS = 30 * MINUTE_MS
+/** Connections in a row that may close without an event before the run's status decides. */
 const STREAM_RECONNECTS = 5
+/** Open Design's hosted runtime, which needs an account the app does not set up. */
+export const HOSTED_AGENT_ID = 'amr'
 const STREAM_RECONNECT_MS = SECOND_MS
 
 export interface OpenDesignClientOptions {
@@ -201,8 +204,14 @@ export function createOpenDesignClient(
     await call(v.unknown(), '/api/projects', { ...json({ id, name }), signal })
   }
 
-  /** Starts a run and returns its id, waiting out `RUN_IN_PROGRESS` from the turn before. */
+  /**
+   * Starts a run and returns its id, waiting out `RUN_IN_PROGRESS` from the turn before. The
+   * hosted agent is refused here, not only left out of the pickers, since it sends the brief off
+   * this machine to an account the app does not set up.
+   */
   async function startRun(input: StartRunInput): Promise<string> {
+    if (input.agentId === HOSTED_AGENT_ID)
+      throw new Error(`The hosted ${HOSTED_AGENT_ID} agent is not used by this app`)
     const body: Record<string, string> = {
       projectId: input.projectId,
       agentId: input.agentId,
@@ -233,46 +242,50 @@ export function createOpenDesignClient(
 
   /**
    * Reads one connection of a run's event stream: the run's status once its `end` event comes,
-   * or null when the connection closes or breaks first.
+   * or null when the connection closes or breaks first, and how many events it delivered.
    */
   async function readEvents(
     runId: string,
     response: Response,
     parser: ReturnType<typeof createSSEParser>,
     follow: FollowRunOptions
-  ): Promise<RunStatus | null> {
+  ): Promise<{ status: RunStatus | null; delivered: number }> {
+    let delivered = 0
     const reader = response.body?.getReader()
-    if (!reader) return null
+    if (!reader) return { status: null, delivered }
     const decoder = new TextDecoder()
     try {
       for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
         for (const event of parser.push(decoder.decode(chunk.value, { stream: true }))) {
+          delivered += 1
           follow.onEvent?.(event)
           if (event.event !== 'end') continue
           await reader.cancel().catch(() => undefined)
           const end = v.safeParse(v.pipe(v.string(), v.parseJson(), endSchema), event.data)
-          return (
+          const status =
             (end.success ? end.output.status : undefined) ??
             (await runStatus(runId, follow.signal)).status
-          )
+          return { status, delivered }
         }
       }
     } catch (error) {
       // A broken connection is reopened by the caller; the caller's abort is not.
       if (follow.signal?.aborted) throw error
     }
-    return null
+    return { status: null, delivered }
   }
 
   /**
    * Follows a run's event stream until its `end` event and returns how it ended. A stream that
    * closes early is reopened from the last event id it gave, as `Last-Event-ID`; after a few
-   * tries the run's status decides.
+   * connections in a row that brought no event, the run's status decides. A connection that
+   * brought events starts the count again, so a long run whose stream drops now and then is
+   * followed to its end.
    */
   async function followRun(runId: string, follow: FollowRunOptions = {}): Promise<RunStatus> {
     const parser = createSSEParser()
-    for (let attempt = 0; attempt <= STREAM_RECONNECTS; attempt++) {
-      if (attempt > 0) {
+    for (let empty = 0, first = true; empty <= STREAM_RECONNECTS; first = false) {
+      if (!first) {
         await sleep(reconnectMs, follow.signal)
         parser.reset()
       }
@@ -287,11 +300,13 @@ export function createOpenDesignClient(
         })
       } catch (error) {
         if (follow.signal?.aborted || !(error instanceof OpenDesignError)) throw error
+        empty += 1
         continue
       }
       if (!response.ok) throw apiError(response.status, await response.text(), 'run events')
-      const status = await readEvents(runId, response, parser, follow)
+      const { status, delivered } = await readEvents(runId, response, parser, follow)
       if (status) return status
+      empty = delivered > 0 ? 0 : empty + 1
     }
     const status = (await runStatus(runId, follow.signal)).status
     if (ACTIVE_STATUSES.has(status))

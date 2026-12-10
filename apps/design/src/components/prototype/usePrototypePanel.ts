@@ -37,7 +37,8 @@ export function usePrototypePanel(store: EditorStore) {
   const system = selectedDesignSystem(store)
   const form = usePrototypeForm(useMessages('directions'))
   const { server, client, agentOptions, agentsError, retryServer } = useOpenDesignConnection(
-    form.agentId
+    form.agentId,
+    () => void doc.session.value?.cancel()
   )
   const running = computed(() => ACTIVE.has(doc.run.value?.phase ?? 'done'))
 

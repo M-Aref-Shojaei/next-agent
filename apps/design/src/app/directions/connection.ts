@@ -7,7 +7,12 @@ import { SECOND_MS } from '@open-pencil/std/timing'
 import { createTauriFetch } from '@/app/tauri/http'
 import { IS_TAURI } from '@/constants'
 
-import { createOpenDesignClient, type OpenDesignAgent, type OpenDesignClient } from './client'
+import {
+  HOSTED_AGENT_ID,
+  createOpenDesignClient,
+  type OpenDesignAgent,
+  type OpenDesignClient
+} from './client'
 import {
   openDesignServerStatus,
   restartOpenDesignServer,
@@ -18,15 +23,15 @@ import {
 const SERVER_POLL_MS = 2 * SECOND_MS
 /** Open Design's default local runtime on this machine; others fail without their sign-in. */
 const PREFERRED_AGENT = 'hermes'
-/** The hosted runtime, which needs an account the app does not set up. */
-const HOSTED_AGENT = 'amr'
 
 /**
  * The Open Design server a panel works with: its state, a client once it is ready, and the
  * agents it reports. `agentId` holds the agent the panel's form picked; it moves to the default
- * one when the picked agent is not among the available ones.
+ * one when the picked agent is not among the available ones. `onClientGone` runs when the client
+ * runs were started with is replaced or dropped, as Retry restarts the server: those runs are
+ * then lost, so the panel cancels them.
  */
-export function useOpenDesignConnection(agentId: Ref<string>) {
+export function useOpenDesignConnection(agentId: Ref<string>, onClientGone?: () => void) {
   const server = shallowRef<OpenDesignServerStatus>({ state: 'starting', logPath: '' })
   const agents = shallowRef<OpenDesignAgent[]>([])
   const agentsError = shallowRef<string | null>(null)
@@ -45,7 +50,7 @@ export function useOpenDesignConnection(agentId: Ref<string>) {
   })
   const agentOptions = computed(() =>
     agents.value
-      .filter((agent) => agent.available && agent.id !== HOSTED_AGENT)
+      .filter((agent) => agent.available && agent.id !== HOSTED_AGENT_ID)
       .map((agent) => ({ value: agent.id, label: agent.name }))
   )
 
@@ -73,7 +78,8 @@ export function useOpenDesignConnection(agentId: Ref<string>) {
     if (server.value.state === 'starting') poll.resume()
     else poll.pause()
   }
-  watch(client, (next) => {
+  watch(client, (next, previous) => {
+    if (previous && previous !== next) onClientGone?.()
     if (next) void loadAgents()
   })
   async function retryServer() {

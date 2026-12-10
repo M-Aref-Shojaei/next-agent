@@ -38,7 +38,8 @@ export function useDirectionsPanel(store: EditorStore) {
   const system = selectedDesignSystem(store)
   const form = useDirectionsForm(messages)
   const { server, client, agentOptions, agentsError, retryServer } = useOpenDesignConnection(
-    form.agentId
+    form.agentId,
+    () => void doc.session.value?.cancelAll()
   )
   const running = computed(() =>
     doc.directions.value.some(

@@ -132,6 +132,41 @@ describe('Open Design client', () => {
     expect((await caught(client.followRun('r1'))).code).toBe('stream-lost')
   })
 
+  test('a connection that delivered events resets the reconnect budget', async () => {
+    // A long run whose stream drops now and then: every connection brings news, so it never
+    // runs out of reconnects, unlike a stream that keeps closing empty.
+    let opened = 0
+    const { client } = daemon({
+      'GET /api/runs/r1/events': () =>
+        ++opened <= 12
+          ? sseResponse([`id: ${opened}\nevent: agent\ndata: x\n\n`])
+          : sseResponse(['event: end\ndata: {"status":"succeeded"}\n\n']),
+      'GET /api/runs/r1': () => Response.json({ id: 'r1', status: 'running' })
+    })
+    expect(await client.followRun('r1')).toBe('succeeded')
+    expect(opened).toBe(13)
+  })
+
+  test('still gives up after a few empty connections in a row', async () => {
+    let opened = 0
+    const { client } = daemon({
+      'GET /api/runs/r1/events': () =>
+        ++opened === 1 ? sseResponse(['id: 1\nevent: agent\ndata: x\n\n']) : sseResponse([]),
+      'GET /api/runs/r1': () => Response.json({ id: 'r1', status: 'running' })
+    })
+    expect((await caught(client.followRun('r1'))).code).toBe('stream-lost')
+    // The first connection, then the budget of empty ones.
+    expect(opened).toBe(7)
+  })
+
+  test('refuses to start a run on the hosted amr agent', async () => {
+    const { server, client } = daemon({ 'POST /api/runs': () => Response.json({ runId: 'r' }) })
+    await expect(
+      client.startRun({ projectId: 'p1', agentId: 'amr', message: 'm' })
+    ).rejects.toThrow(/amr/)
+    expect(server.received).toHaveLength(0)
+  })
+
   test('takes the run status when a dropping stream belongs to a finished run', async () => {
     const { client } = daemon({
       'GET /api/runs/r1/events': () => sseResponse([]),

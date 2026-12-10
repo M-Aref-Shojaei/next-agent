@@ -1,6 +1,6 @@
-import { shallowRef, type Ref, type ShallowRef } from 'vue'
+import { onScopeDispose, shallowRef, type Ref, type ShallowRef } from 'vue'
 
-import type { EditorStore } from '@/app/editor/active-store'
+import type { ScopedStore } from '@/app/editor/session/scope'
 
 import type { PrototypeRun, PrototypeSession } from './orchestrate'
 import type { Prototype } from './types'
@@ -21,7 +21,8 @@ export type PrototypeImport =
 
 /**
  * A document's prototype, which outlives the panel: closing it leaves the run going, and
- * opening it again shows where it is. Each document keeps its own, as each workspace does.
+ * opening it again shows where it is. Each document keeps its own, as each workspace does,
+ * and closing the document cancels the run.
  */
 export interface DocumentPrototype {
   open: Ref<boolean>
@@ -33,9 +34,9 @@ export interface DocumentPrototype {
   importing: ShallowRef<PrototypeImport>
 }
 
-const documents = new WeakMap<EditorStore, DocumentPrototype>()
+const documents = new WeakMap<ScopedStore, DocumentPrototype>()
 
-export function documentPrototype(store: EditorStore): DocumentPrototype {
+export function documentPrototype(store: ScopedStore): DocumentPrototype {
   let found = documents.get(store)
   if (!found) {
     found = {
@@ -47,11 +48,14 @@ export function documentPrototype(store: EditorStore): DocumentPrototype {
       importing: shallowRef<PrototypeImport>({ state: 'idle' })
     }
     documents.set(store, found)
+    const doc = found
+    // A closed document's run has nobody to show it: stop it on the daemon too.
+    store.runInScope(() => onScopeDispose(() => void doc.session.value?.cancel()))
   }
   return found
 }
 
 /** Whether a document's prototype panel is open. */
-export function prototypePanelOpen(store: EditorStore): Ref<boolean> {
+export function prototypePanelOpen(store: ScopedStore): Ref<boolean> {
   return documentPrototype(store).open
 }
