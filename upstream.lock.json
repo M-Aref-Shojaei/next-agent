@@ -174,7 +174,8 @@
       "adapter": "apps/design/tools/dev/open-design",
       "role": "Design app: AI directions, critique, brand design systems, HTML prototypes (run as a local loopback daemon)",
       "checked": "2026-12-10",
-      "risk": "medium"
+      "risk": "medium",
+      "ported": "main @ 59e4f2a apps/web/src/components/FileViewer.tsx + apps/daemon/src/live-artifacts/http-helpers.ts (via crates/design/src/sandbox.rs) -> apps/design/src/app/directions/preview.ts (TypeScript; scripts allowed in the frame, inline script in the CSP); design-systems/{shadcn,airbnb}/DESIGN.md -> apps/design/tests/fixtures/design-system/ (excerpts, test input; see NOTICE.md there)"
     }
   }
 }
