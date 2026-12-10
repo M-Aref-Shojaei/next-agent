@@ -14,7 +14,7 @@ Next Agent is a fork of Hermes Agent with an add-on marketplace ([ADR-0022](../a
 |---|---|---|---|---|---|
 | DOC-03 | Record the decisions of 2026-12-08 in the docs and tasks | — | In review | Product, capability, architecture, roadmap, tracker, and work-package docs match ADR-0017 and ADR-0019. Checks pass. PR #21. | ☐ |
 | NA-01 | Define the new Next Agent: a Hermes fork with an add-on marketplace | — | Done | ADR-0022 is accepted by the owner, with its open questions answered. | ☐ |
-| NA-02 | Audit the old app and delete what does not fit | NA-01 | Planned | Every part of the old app has a verdict with evidence; the owner approves; rejected parts are deleted and the rest still builds. | ☐ |
+| NA-02 | Audit the old app and delete what does not fit | NA-01 | Paused (owner, 2026-12-10: design app first; parts 1–2 reviewed) | Every part of the old app has a verdict with evidence; the owner approves; rejected parts are deleted and the rest still builds. | ☐ |
 | NA-03 | Create the fork, its marketplace, and its update watcher | NA-02 | Planned | Next Agent runs from the fork, takes a Hermes update by written steps, and installs a sample add-on with one press and no sign-in. | ☐ |
 | HB-01 | Confirm how Hermes is extended and what already works | — | In progress | A record from the Hermes source covers plugin screens, on-demand installs, and project creation. A live test shows the agent changing an OpenPencil design. Hermes's approvals are compared with the safeguards. | ☐ |
 | HB-02 | Build the Next Agent plugin: project definition and on-demand packs | HB-01 | Planned | With no project, Next Agent opens project definition. It proposes packs, installs one on the owner's click, and reopens the project with the same packs. | ☐ |
@@ -29,6 +29,19 @@ Next Agent is a fork of Hermes Agent with an add-on marketplace ([ADR-0022](../a
 | HB-09 | Change the interface | HB-08 | Planned | The UI and UX changes are planned from the working product, by plugin or theme where possible. | ☐ |
 
 Cards are in the [implementation work packages](Implementation%20Work%20Packages.md). The [previous tracker](Previous%20Task%20Tracker.md) holds earlier task IDs.
+
+## Design app (P-001, due 2026-12-11 morning)
+
+The owner paused the Next Agent fork on 2026-12-10 and asked for one design app first. Cards: [Work Packages - Design App](Work%20Packages%20-%20Design%20App.md).
+
+| ID | Task | Depends on | Status | Acceptance evidence | Approved |
+|---|---|---|---|---|---|
+| [DSG-01](Work%20Packages%20-%20Design%20App.md) | Bring OpenPencil into `apps/design` and run it | — | Open | — | ☐ |
+| [DSG-02](Work%20Packages%20-%20Design%20App.md) | Add Open Design as a local server the app starts | — | Open | — | ☐ |
+| [DSG-03](Work%20Packages%20-%20Design%20App.md) | AI directions panel: prompt → 3–5 critiqued designs → editable layers | DSG-01, DSG-02 | Open | — | ☐ |
+| [DSG-04](Work%20Packages%20-%20Design%20App.md) | Design system panel: scan a project or pick a brand → variables | DSG-01, DSG-02 | Open | — | ☐ |
+| [DSG-05](Work%20Packages%20-%20Design%20App.md) | Clickable app prototypes played and imported in the app | DSG-02, DSG-03 | Open | — | ☐ |
+| [DSG-06](Work%20Packages%20-%20Design%20App.md) | One-command start, docs, review, PR | DSG-03, DSG-04, DSG-05 | Open | — | ☐ |
 
 ## Execution queue
 
