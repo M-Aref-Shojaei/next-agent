@@ -4,7 +4,7 @@ import BrandMark from '@/components/brand/BrandMark.vue'
 
 import { siteBrand } from './ui'
 
-/** The site's name with OpenPencil's mark, or with a self-hosted operator's own logo. */
+/** The site's name with Next Agent Design's mark, or with a self-hosted operator's own logo. */
 const site = useSiteIdentity()
 const ui = siteBrand()
 </script>

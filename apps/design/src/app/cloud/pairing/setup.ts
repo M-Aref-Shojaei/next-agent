@@ -12,8 +12,8 @@ export function agentPairingSetup(mcpURL: string, token: string) {
   const header = `Authorization: Bearer ${token}`
   return {
     instructions: [
-      `Connect to OpenPencil: add an MCP server named "${SERVER_NAME}" over Streamable HTTP at ${mcpURL}, sending the header "${header}".`,
-      'Its tools work on the documents open in OpenPencil in my browser, which I am watching. Start with list_documents, and create_document if none is open.'
+      `Connect to Next Agent Design: add an MCP server named "${SERVER_NAME}" over Streamable HTTP at ${mcpURL}, sending the header "${header}".`,
+      'Its tools work on the documents open in Next Agent Design in my browser, which I am watching. Start with list_documents, and create_document if none is open.'
     ].join(' '),
     claudeCode: `claude mcp add --transport http ${SERVER_NAME} ${mcpURL} --header "${header}"`,
     config: JSON.stringify(

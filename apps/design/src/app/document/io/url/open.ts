@@ -60,7 +60,7 @@ function fetchFailure(error: unknown): string {
   return errorMessage(error)
 }
 
-/** What a web address holds that OpenPencil opens: a page, a design document, or a picture. */
+/** What a web address holds that Next Agent Design opens: a page, a design document, or a picture. */
 export type OpenableRemoteFile = RemoteFile & {
   kind: 'html' | 'document' | 'svg' | 'image'
   /**

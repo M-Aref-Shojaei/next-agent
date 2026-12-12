@@ -166,7 +166,7 @@ describe('an ACP turn in the chat', () => {
     expect(parts[0]).toMatchObject({ text: 'Plan the grid' })
   })
 
-  test('OpenPencil’s own tools show as the built-in chat’s, with their arguments and result', async () => {
+  test('Next Agent Design’s own tools show as the built-in chat’s, with their arguments and result', async () => {
     const [call] = await transcript([
       codexCall('open-pencil', 'render', { jsx: '<Frame name="Calendar" />' }),
       codexDone(mcpText({ id: '1:2', name: 'Calendar' }))
@@ -217,7 +217,7 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Claude’s calls to OpenPencil’s tools show the same way, input arriving later', async () => {
+  test('Claude’s calls to Next Agent Design’s tools show the same way, input arriving later', async () => {
     const meta = { claudeCode: { toolName: 'mcp__open-pencil__render' } }
     const [call] = await transcript([
       {
@@ -251,7 +251,7 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Cursor’s calls to OpenPencil’s tools show the same way, named by their first update', async () => {
+  test('Cursor’s calls to Next Agent Design’s tools show the same way, named by their first update', async () => {
     const [call] = await transcript([
       cursorStart('MCP: tool', 'other'),
       cursorUpdate({
@@ -282,7 +282,7 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Grok Build’s calls to OpenPencil’s tools show the same way, with their result or error', async () => {
+  test('Grok Build’s calls to Next Agent Design’s tools show the same way, with their result or error', async () => {
     const [done, failed] = await transcript([
       grokCall('grok-1', 'open-pencil__get_node', { id: '1:2' }),
       grokDone('grok-1', { OkayOutput: JSON.stringify({ id: '1:2', name: 'Card' }) }),
@@ -314,7 +314,7 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Antigravity CLI’s calls to OpenPencil’s tools show by name, without its summary', async () => {
+  test('Antigravity CLI’s calls to Next Agent Design’s tools show by name, without its summary', async () => {
     const [own, other] = await transcript([
       antigravityCall('agy-1', 'mcp_open-pencil_get_node', { id: '1:2' }),
       { sessionUpdate: 'tool_call_update', toolCallId: 'agy-1', status: 'completed' },

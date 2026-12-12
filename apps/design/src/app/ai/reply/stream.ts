@@ -6,7 +6,7 @@ import { appendAll } from '@open-pencil/std/arrays'
 export interface ReplyToolCall {
   id: string
   name: string
-  /** The agent's own title, for its own tools; OpenPencil's are named by `name`. */
+  /** The agent's own title, for its own tools; Next Agent Design's are named by `name`. */
   title?: string
 }
 

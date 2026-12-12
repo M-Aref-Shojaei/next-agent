@@ -114,7 +114,7 @@ export interface CampaignPreferences {
   records: Record<string, CampaignRecordPreferences>
 }
 
-/** Which events send a system notification while OpenPencil is out of view. */
+/** Which events send a system notification while Next Agent Design is out of view. */
 export interface NotificationPreferences {
   /** An agent waits on a permission request. */
   agentNeedsInput: boolean
@@ -134,7 +134,7 @@ export interface NotificationPreferences {
   cloudStorageFull: boolean
 }
 
-/** How the person's Design instructions meet OpenPencil's: added after them, or in their place. */
+/** How the person's Design instructions meet Next Agent Design's: added after them, or in their place. */
 export const DESIGN_PROMPT_MODES = ['add', 'replace'] as const
 export type DesignPromptMode = (typeof DESIGN_PROMPT_MODES)[number]
 

@@ -17,7 +17,7 @@ async function openEditor(page: Page): Promise<CanvasHelper> {
   await canvas.waitForInit()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const pageNode = store.graph.getNode(store.state.currentPageId)
     const childIds = pageNode?.childIds.slice() ?? []
     for (const id of childIds) store.graph.deleteNode(id)
@@ -57,7 +57,7 @@ test('international text is correct on its first visible paint', async ({ page }
   }>(page, '/packages/core/src/text/font/manager.ts')
   const result = await managerModule.evaluate(async ({ fontManager }) => {
     const store = window.openPencil?.getStore?.()
-    if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+    if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
     const pageId = store.state.currentPageId
     const samples = [
       {
@@ -77,7 +77,7 @@ test('international text is correct on its first visible paint', async ({ page }
       { label: 'Arabic', text: 'مرحبا بالعالم', language: 'ar', family: 'Noto Naskh Arabic' },
       {
         label: 'Mixed scripts',
-        text: 'OpenPencil · 你好 · مرحبا',
+        text: 'Next Agent Design · 你好 · مرحبا',
         language: 'en',
         family: 'Noto Sans CJK SC'
       }
@@ -203,7 +203,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
   }>(page, '/packages/core/src/text/font/manager.ts')
   const ids = await managerModule.evaluate(async ({ fontManager }) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const pageId = store.state.currentPageId
 
     const labels = ['Tool-created', 'Interactively typed']
@@ -245,7 +245,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
       name: 'Tool-created mixed script',
       x: 300,
       y: 104,
-      text: 'OpenPencil · 你好 · مرحبا'
+      text: 'Next Agent Design · 你好 · مرحبا'
     })
     const typed = store.graph.createNode('TEXT', pageId, {
       ...common,
@@ -262,10 +262,10 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
     return { nodeIds, toolId: tool.id, typedId: typed.id }
   })
 
-  await page.locator('textarea[aria-hidden="true"]').fill('OpenPencil · 你好 · مرحبا')
+  await page.locator('textarea[aria-hidden="true"]').fill('Next Agent Design · 你好 · مرحبا')
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+    if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
     store.renderer.invalidateAllPictures()
     store.renderer.renderFromEditorState(
       store.state,
@@ -280,7 +280,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
   await canvas.waitForRender()
   const pending = await managerModule.evaluate(async ({ fontManager }, nodeIds) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not found')
+    if (!store) throw new Error('Next Agent Design store not found')
     return nodeIds.every((id) => fontManager.isNodeBlocked(store.graph, id))
   }, ids.nodeIds)
   expect(pending).toBe(true)
@@ -289,7 +289,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
   const resolved = await managerModule.evaluate(
     async ({ fontManager }, { nodeIds, toolId, typedId }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+      if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
       const [cjk, arabic] = await Promise.all([
         fetch('/tests/fixtures/fonts/NotoSansCJK-Test.otf').then((response) =>
           response.arrayBuffer()
@@ -359,7 +359,7 @@ test('substituted fonts still request fallbacks for CJK text', async ({ page }) 
   }>(page, '/packages/core/src/text/font/manager.ts')
   const result = await managerModule.evaluate(async ({ fontManager }) => {
     const store = window.openPencil?.getStore?.()
-    if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+    if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
     const cjk = await fetch('/tests/fixtures/fonts/NotoSansCJK-Test.otf').then((response) =>
       response.arrayBuffer()
     )

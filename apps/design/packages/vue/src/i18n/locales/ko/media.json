@@ -4,7 +4,7 @@
   "vectorizeProvider": "벡터화 서비스",
   "stockPhotos": "스톡 사진",
   "webSearch": "웹 검색",
-  "webSearchDescription": "직접 발급받은 Exa 키를 사용하면 AI 에이전트와 OpenPencil 도구를 쓰는 에이전트가 모든 모델로 웹을 검색할 수 있으며, Cloud 크레딧 대신 Exa에서 직접 과금됩니다.",
+  "webSearchDescription": "직접 발급받은 Exa 키를 사용하면 AI 에이전트와 Next Agent Design 도구를 쓰는 에이전트가 모든 모델로 웹을 검색할 수 있으며, Cloud 크레딧 대신 Exa에서 직접 과금됩니다.",
   "pexelsAPIKey": "Pexels API 키(스톡 사진)",
   "unsplashAccessKey": "Unsplash 액세스 키",
   "stockPhotoToolOptional": "선택 사항 — search_stock_photos 도구용",

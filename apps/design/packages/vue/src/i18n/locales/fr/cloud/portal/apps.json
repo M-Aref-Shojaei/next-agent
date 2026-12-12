@@ -28,9 +28,9 @@
   "allow": "Autoriser",
   "authorizeExpiredTitle": "Cette demande a expiré",
   "authorizeExpiredDescription": "Revenez dans l’app et reconnectez-la.",
-  "pairDescription": "Elle demande à concevoir dans OpenPencil dans ce navigateur, sans compte.",
-  "pairAccess": "Voir et modifier les designs ouverts dans OpenPencil dans ce navigateur",
+  "pairDescription": "Elle demande à concevoir dans Next Agent Design dans ce navigateur, sans compte.",
+  "pairAccess": "Voir et modifier les designs ouverts dans Next Agent Design dans ce navigateur",
   "pairReturns": "Revient à {host}",
   "pairWarning": "Une application choisit son propre nom. Elle peut modifier tout design ouvert jusqu’à ce que vous la déconnectiez dans Réglages → MCP.",
-  "pairBlocked": "Votre navigateur a bloqué la fenêtre d’OpenPencil. Autorisez les fenêtres pop-up pour ce site et réessayez."
+  "pairBlocked": "Votre navigateur a bloqué la fenêtre d’Next Agent Design. Autorisez les fenêtres pop-up pour ce site et réessayez."
 }

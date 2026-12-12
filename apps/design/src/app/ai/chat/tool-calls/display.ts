@@ -114,7 +114,7 @@ export function toolImage(part: ToolCallPart): string | null {
 
 const searchOutputSchema = v.union([
   searchResponseSchema,
-  // Through OpenPencil's MCP server, as an agent such as Claude Code receives it.
+  // Through Next Agent Design's MCP server, as an agent such as Claude Code receives it.
   v.pipe(
     v.object({ content: v.tuple([v.object({ type: v.literal('text'), text: v.string() })]) }),
     v.transform((output) => output.content[0].text),

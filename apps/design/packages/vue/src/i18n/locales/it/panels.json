@@ -447,7 +447,7 @@
   "swapEditedIconDescription": "La sostituzione disegna {name} al posto di questa icona e annulla le modifiche ai suoi tracciati.",
   "iconSetMacAppOnly": "App per Mac",
   "iconSetNeedsNewerMacOS": "macOS 14+",
-  "sfSymbolsNeedMacApp": "I SF Symbols sono disegnati da macOS, quindi sono disponibili nell'app OpenPencil per Mac.",
+  "sfSymbolsNeedMacApp": "I SF Symbols sono disegnati da macOS, quindi sono disponibili nell'app Next Agent Design per Mac.",
   "sfSymbolsNeedNewerMacOS": "I SF Symbols richiedono macOS 14 o successivo, che li disegna come tracciati.",
   "redrawIcon": "Ridisegna l'icona",
   "redrawEditedIconDescription": "Disegnare questa icona con un'altra opzione annulla le modifiche apportate ai suoi tracciati.",

@@ -19,7 +19,7 @@ async function expectCanvas(name: string) {
 async function createOverlayDemo(rotation: number) {
   await editor.page.evaluate((frameRotation) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const pageId = store.state.currentPageId
 
     const frame = store.graph.createNode('FRAME', pageId, {
@@ -105,7 +105,7 @@ test('rotation preview updates frame labels before mouse up', async () => {
 
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const frameId = [...store.state.selectedIds][0]
     store.setRotationPreview({ nodeId: frameId, angle: 28 })
   })
@@ -252,7 +252,7 @@ for (const [name, size] of [
   test(`a selected ${size} px layer ${size < 10 ? 'has no handles or size label' : 'has handles and its size'}`, async () => {
     await editor.page.evaluate((side) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const dot = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
         x: 200,
         y: 200,
@@ -285,7 +285,7 @@ test('a layer selected two frames deep outlines neither frame', async () => {
 test('a fractional layer’s size label shows two decimals', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const layer = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
       x: 200,
       y: 200,

@@ -76,7 +76,7 @@ export async function cloudGenerators(
   try {
     catalog = await services.catalog()
   } catch (error) {
-    console.warn('Could not read the OpenPencil services catalog', error)
+    console.warn('Could not read the Next Agent Design services catalog', error)
     return none
   }
   const imageModel = catalog.images?.models.find(

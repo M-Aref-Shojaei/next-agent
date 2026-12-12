@@ -30,7 +30,7 @@
   "pairAccess": "이 브라우저의 OpenPencil에 열려 있는 디자인 보기 및 변경",
   "pairReturns": "{host}로 돌아갑니다",
   "pairWarning": "앱 이름은 앱이 스스로 정합니다. 설정 → MCP에서 연결을 해제할 때까지 열려 있는 모든 디자인을 변경할 수 있습니다.",
-  "pairBlocked": "브라우저가 OpenPencil 창을 차단했습니다. 이 사이트의 팝업을 허용한 다음 다시 시도하세요.",
+  "pairBlocked": "브라우저가 Next Agent Design 창을 차단했습니다. 이 사이트의 팝업을 허용한 다음 다시 시도하세요.",
   "authorizeExpiredTitle": "이 요청은 만료되었습니다",
   "authorizeExpiredDescription": "앱으로 돌아가서 다시 연결하세요."
 }

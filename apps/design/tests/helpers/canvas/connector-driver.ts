@@ -32,7 +32,7 @@ export function connectorDriver(page: () => Page) {
     return page().evaluate(
       ({ pairs, boxSize, fill }) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const pageId = store.state.currentPageId
         const box = (at: Vector) =>
           store.graph.createNode('RECTANGLE', pageId, { ...at, ...boxSize, fills: [fill] })
@@ -62,7 +62,7 @@ export function connectorDriver(page: () => Page) {
     return page().evaluate(
       ({ specs, fill }) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const ids: Record<string, string> = {}
         for (const spec of specs) {
           const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
@@ -98,7 +98,7 @@ export function connectorDriver(page: () => Page) {
     linePoint(id: string) {
       return page().evaluate((connectorId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const connector = store.graph.getNode(connectorId)
         const line = connector && store.graph.getChildren(connector.id)[0]
         const [a, b] = line?.vectorNetwork?.vertices ?? []
@@ -134,7 +134,7 @@ export function connectorDriver(page: () => Page) {
       await page().evaluate(
         ({ ids, capList, targetId }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           ids.forEach((id, row) => {
             store.setConnectorCap([id], 'start', capList[row])
             store.setConnectorCap([id], 'end', capList[row])
@@ -167,7 +167,7 @@ export function connectorDriver(page: () => Page) {
       await page().evaluate(
         ({ ids, styleList }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           ids.forEach((id, row) => {
             const style = styleList[row]
             store.setConnectorColor([id], style.color)
@@ -188,7 +188,7 @@ export function connectorDriver(page: () => Page) {
     showPinnedEnds() {
       return page().evaluate((fill) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const page = store.state.currentPageId
         const fills = [fill]
         store.graph.createNode('SECTION', page, { x: 400, y: 40, width: 360, height: 320, fills })
@@ -216,7 +216,7 @@ export function connectorDriver(page: () => Page) {
     select(id: string) {
       return page().evaluate((connectorId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.select([connectorId])
       }, id)
     },
@@ -225,7 +225,7 @@ export function connectorDriver(page: () => Page) {
     style(id: string) {
       return page().evaluate((connectorId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const node = store.graph.getNode(connectorId)
         if (!node) throw new Error(`No connector ${connectorId}`)
         return {
@@ -240,7 +240,7 @@ export function connectorDriver(page: () => Page) {
     async lineStroke(id: string) {
       const stroke = await page().evaluate((connectorId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const [line] = store.graph.getChildren(connectorId)
         const stroke = line?.strokes[0]
         if (!stroke) throw new Error(`No line stroke on ${connectorId}`)

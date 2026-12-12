@@ -57,7 +57,7 @@ export function useTemplatePromptSetting(id: TemplatePrompt) {
   }
 }
 
-/** The Design prompt in Settings: the person's instructions, and whether they replace OpenPencil's. */
+/** The Design prompt in Settings: the person's instructions, and whether they replace Next Agent Design's. */
 export function useDesignPromptSetting() {
   const defaults = DEFAULT_APP_PREFERENCES.prompts.design
   const design = computed(() => appPreferences.value.prompts.design)

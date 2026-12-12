@@ -13,7 +13,7 @@ test('Fill instances wrap inside narrower parents after component synchronizatio
   )
   await instanceSizingModule.evaluate(async ({ createInstanceSizingScene }) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const { boardId, componentId } = await createInstanceSizingScene(
       store.graph,
       store.state.currentPageId

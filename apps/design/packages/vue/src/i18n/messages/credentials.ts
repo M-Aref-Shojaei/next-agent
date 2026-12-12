@@ -12,7 +12,7 @@ export const credentialsMessageDefaults = {
   storeLocked:
     'The system credential store is locked. Unlock it, then choose Retry access in General settings.',
   storeUnavailable:
-    'OpenPencil cannot reach the system credential store. On Linux, start a keyring such as GNOME Keyring; for the Snap, run “snap connect openpencil:password-manager-service”. Then choose Retry access in General settings.',
+    'Next Agent Design cannot reach the system credential store. On Linux, start a keyring such as GNOME Keyring; for the Snap, run “snap connect openpencil:password-manager-service”. Then choose Retry access in General settings.',
   storage: params('Credentials: {backend}'),
   backendNative: 'system credential store',
   backendBrowser: 'encrypted browser storage',

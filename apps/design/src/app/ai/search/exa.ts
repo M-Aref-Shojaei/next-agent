@@ -92,7 +92,7 @@ export async function checkExaKey(
 ): Promise<StockPhotoKeyCheck> {
   let response
   try {
-    response = await askExa(fetch, key, 'OpenPencil', 1)
+    response = await askExa(fetch, key, 'Next Agent Design', 1)
   } catch {
     return 'network'
   }

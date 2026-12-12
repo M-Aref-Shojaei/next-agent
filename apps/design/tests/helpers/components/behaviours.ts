@@ -47,7 +47,7 @@ export async function startPreview(page: Page) {
 export async function createSwitch(page: Page, { nested = false } = {}) {
   return page.evaluate((inFrame) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const graph = store.graph
     const pageId = store.state.currentPageId
     const solid = (r: number, g: number, b: number) => [
@@ -129,7 +129,7 @@ export async function addSwitchBehaviour(page: Page) {
 export async function setSwitchBehaviour(page: Page, setId: string) {
   await page.evaluate((setId) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.setBehaviour(setId, {
       kind: 'switch',
       booleans: { value: { propertyId: 'state', on: 'On', off: 'Off' } },
@@ -149,7 +149,7 @@ export async function createAccordion(page: Page) {
   return page.evaluate(
     ({ trigger, content, slots }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const { graph } = store
       const pageId = store.state.currentPageId
       const item = graph.createNode('COMPONENT_SET', pageId, {
@@ -259,7 +259,7 @@ export async function createOverlay(
   return page.evaluate(
     ({ kind, trigger, content, slots, listing, openOnly }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const { graph } = store
       const pageId = store.state.currentPageId
       const set = graph.createNode('COMPONENT_SET', pageId, {
@@ -415,7 +415,7 @@ export async function moveIntoOverlayContent(
   await page.evaluate(
     ({ layerId, overlayFrameId, name }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const { graph } = store
       const mainOf = (id: string) => {
         const layer = graph.getNode(id)
@@ -442,7 +442,7 @@ export async function variantLayerId(page: Page, variant: string, name: string) 
   return page.evaluate(
     ({ variant, name }) => {
       const graph = window.openPencil?.getStore?.()?.graph
-      if (!graph) throw new Error('OpenPencil store not initialized')
+      if (!graph) throw new Error('Next Agent Design store not initialized')
       const layer = [...graph.getAllNodes()].find(
         (node) =>
           node.name === name &&

@@ -6,7 +6,7 @@ const editor = useEditorSetup()
 test('a frame’s theme row shows the inherited mode, sets another for what is in it, and Auto clears it', async () => {
   const ids = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const { graph } = store
     const theme = graph.createCollection('Theme')
     graph.renameMode(theme.id, theme.defaultModeId, 'Light')

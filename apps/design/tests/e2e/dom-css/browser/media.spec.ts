@@ -24,7 +24,7 @@ test.describe('@open-pencil/dom-css browser CSS media and image oracle', () => {
           .panel { width: 30rem; }
         }
       `,
-      '<section class="panel">OpenPencil</section>'
+      '<section class="panel">Next Agent Design</section>'
     )
 
     const widePanel = await computedStyleProperties(page, '.panel', [

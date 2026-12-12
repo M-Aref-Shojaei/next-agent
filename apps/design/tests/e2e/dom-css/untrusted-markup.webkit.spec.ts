@@ -89,7 +89,7 @@ test.describe('@open-pencil/dom-css browser runtime with untrusted markup', () =
             type: 'element',
             tagName: 'p',
             attrs: { class: 'note' },
-            children: [{ type: 'text', text: 'OpenPencil' }]
+            children: [{ type: 'text', text: 'Next Agent Design' }]
           }
         ]
       },

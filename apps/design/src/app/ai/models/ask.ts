@@ -6,7 +6,7 @@ import type { askAgent } from '@/app/ai/agents/acp/oneoff'
 import { reasoningCallSettings, runtimeReasoningSettings } from '@/app/ai/models/reasoning/settings'
 import type { AIModelRuntime, DirectAIModelRuntime } from '@/app/ai/models/runtime'
 
-/** One question for a role's model: text and images in, text out, with none of OpenPencil's tools. */
+/** One question for a role's model: text and images in, text out, with none of Next Agent Design's tools. */
 export interface ModelQuestion {
   text: string
   images?: ReadonlyArray<{ mediaType: string; data: Uint8Array }>

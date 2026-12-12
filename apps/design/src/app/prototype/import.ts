@@ -25,7 +25,7 @@ export function wrapScreenHTML(html: string, width: number | null): string {
   )
 }
 
-/** Calls an OpenPencil tool and returns what it answered. */
+/** Calls an Next Agent Design tool and returns what it answered. */
 export type ToolCaller = (def: ToolDef, args: Record<string, unknown>) => Promise<unknown>
 
 export interface ScreenToImport {

@@ -218,7 +218,7 @@ fn from_editor<R: Runtime>(
     capabilities: &DesktopCapabilities,
 ) -> Result<(), String> {
     if !capabilities.host_processes {
-        return Err("This package of OpenPencil does not start other programs.".to_owned());
+        return Err("This package of Next Agent Design does not start other programs.".to_owned());
     }
     if webview.label() != EDITOR_WINDOW {
         return Err("Only the editor starts programs.".to_owned());

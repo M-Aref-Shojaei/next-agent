@@ -27,7 +27,7 @@ async function showSections(shade: number) {
   await canvas.clearCanvas()
   await page.evaluate((shade) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.setPageColor({ r: shade / 255, g: shade / 255, b: shade / 255, a: 1 })
     const pageId = store.state.currentPageId
     const solid = (v: number) => [
@@ -127,7 +127,7 @@ test('a name above a section sits on the page, and a hidden fill does not count'
   await canvas.clearCanvas()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.setPageColor({ r: 30 / 255, g: 30 / 255, b: 30 / 255, a: 1 })
     const pageId = store.state.currentPageId
     const solid = (v: number, visible = true) => ({

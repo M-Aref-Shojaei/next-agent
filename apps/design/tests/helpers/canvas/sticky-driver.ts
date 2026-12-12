@@ -36,7 +36,7 @@ export function stickyDriver(page: () => Page) {
     add(notes: StickyNoteSetup[]) {
       return page().evaluate((specs) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         for (const spec of specs) {
           const note = store.createStickyNote(store.state.currentPageId, spec)
           const [body, author] = store.graph.getChildren(note.id)

@@ -102,7 +102,7 @@ function semanticDiagnostics(view: EditorView): Diagnostic[] {
           from: node.from,
           to: node.to,
           severity: 'warning',
-          message: `Unknown OpenPencil property “${name}”.`
+          message: `Unknown Next Agent Design property “${name}”.`
         })
         return
       }

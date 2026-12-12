@@ -130,3 +130,8 @@ DSG-07 also serves previews from an origin of their own in the desktop app. A `s
 DSG-03 adds the AI directions panel: `src/app/directions/`, `src/components/directions/`, `desktop/src/open_design.rs`, the `directions` message namespace, a mount and toggle in `src/components/editor/EditorWorkspace.vue`, the core tool `import_html` (`packages/core/src/tools/create/html.ts`, registered with the other import tools), the `serve` command of `tools/dev/open-design/src/server.ts`, and the `/open-design` dev proxy in `vite/server.ts`. The server and smoke script live in `tools/dev/open-design/` (a tool workspace: `src/`, `tests/`), covered by lint, format and `check:arch`.
 
 DSG-04 adds the Design system panel: `src/app/design-system/`, `src/components/design-system/`, `desktop/src/design_system/`, the `design-system` message namespace, and a mount and toggle in `src/components/editor/EditorWorkspace.vue`. No other OpenPencil source changes. Outside `apps/design`, the repo-root checks skip this folder: `scripts/check-rust-structure.mjs`, `scripts/check-boundaries.mjs` (log folder rule), `scripts/check-log-fields.mjs` and `scripts/test.mjs` (the node test runner would otherwise pick up its Bun tests).
+
+## Name
+
+The app calls itself **Next Agent Design** everywhere it shows its own name: window title, menus, dialogs, setup and messages, in every language. Upstream's own services keep their names, because they are upstream's: OpenPencil Cloud, the OpenPencil team (diagnostics), its GitHub, docs and credits, and the `© OpenPencil` copyright line. Code names, file paths and protocol names are unchanged.
+

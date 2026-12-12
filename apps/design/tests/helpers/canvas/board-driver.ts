@@ -9,7 +9,7 @@ export function boardDriver(page: () => Page) {
     async open() {
       await page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.setDocumentKind('board')
         store.state.pageColor = { r: 245 / 255, g: 245 / 255, b: 245 / 255, a: 1 }
         store.requestRender()
@@ -27,7 +27,7 @@ export function boardDriver(page: () => Page) {
     async showAt(zoom: number) {
       await page().evaluate((zoom) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.state.zoom = zoom
         store.state.panX = 0
         store.state.panY = 0
@@ -40,7 +40,7 @@ export function boardDriver(page: () => Page) {
       return page().evaluate(
         ({ x, y, hanging }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const text = store.graph.createNode('TEXT', store.state.currentPageId, {
             x,
             y,
@@ -65,7 +65,7 @@ export function boardDriver(page: () => Page) {
     async pan(): Promise<Vector> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         return { x: store.state.panX, y: store.state.panY }
       })
     },
@@ -111,7 +111,7 @@ export function boardDriver(page: () => Page) {
       await page().evaluate(
         ({ type, x, y, width, height }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const id = store.createShape(type, x, y, width, height)
           if (type === 'TEXT') store.graph.updateNode(id, { text: 'Board text' })
           store.select([id])
@@ -125,7 +125,7 @@ export function boardDriver(page: () => Page) {
     async selectAll() {
       await page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.select(store.graph.getChildren(store.state.currentPageId).map((node) => node.id))
       })
     },

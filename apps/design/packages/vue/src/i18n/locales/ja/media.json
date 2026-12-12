@@ -4,7 +4,7 @@
   "vectorizeProvider": "ベクター化サービス",
   "stockPhotos": "ストックフォト",
   "webSearch": "ウェブ検索",
-  "webSearchDescription": "自分の Exa キーを使うと、AI エージェントと OpenPencil のツールを使うエージェントは、どのモデルでもウェブを検索でき、Cloud クレジットの代わりに Exa から直接請求されます。",
+  "webSearchDescription": "自分の Exa キーを使うと、AI エージェントと Next Agent Design のツールを使うエージェントは、どのモデルでもウェブを検索でき、Cloud クレジットの代わりに Exa から直接請求されます。",
   "pexelsAPIKey": "PexelsのAPIキー (ストックフォト)",
   "unsplashAccessKey": "Unsplashのアクセスキー",
   "stockPhotoToolOptional": "任意 — search_stock_photosツール用",

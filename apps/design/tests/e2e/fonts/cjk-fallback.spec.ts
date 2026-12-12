@@ -18,7 +18,7 @@ test('tool-created CJK text requests fallback through app font loading', async (
   const result = await fontsModule.evaluate(
     async ({ ensureGraphFonts, loadFont }, { managerModule: { fontManager } }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
 
       await loadFont('Inter', 'Regular')
       const originalEnsureFallbackPack = fontManager.ensureFallbackPack.bind(fontManager)
@@ -76,7 +76,7 @@ test('CJK text waits for fallback fonts and repaints after they load', async ({ 
   }>(page, '/packages/core/src/text/font/manager.ts')
   const result = await managerModule.evaluate(async ({ fontManager }) => {
     const store = window.openPencil?.getStore?.()
-    if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+    if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
     const renderer = store.renderer
     const response = await fetch('/tests/fixtures/fonts/NotoSansCJK-Test.otf')
     const fallbackData = await response.arrayBuffer()

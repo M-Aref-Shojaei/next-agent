@@ -46,7 +46,7 @@ test('a transition follows its variables in the mode the instance is in', async 
   await editor.canvas.waitForRender()
   await editor.page.evaluate((setId) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const motion = store.graph.createCollection('Motion')
     const reduced = store.graph.createMode(motion.id, 'Reduced') ?? ''
     const fast = store.graph.createVariable('Duration/Fast', 'TIMING', motion.id, 0.15)

@@ -29,7 +29,7 @@ export async function exportedPNG(page: Page, nodeIds: string[], scale: number):
     async ({ ids, exportScale }) => {
       const store = window.openPencil?.getStore?.()
       if (!store) {
-        throw new Error('OpenPencil store not initialized')
+        throw new Error('Next Agent Design store not initialized')
       }
       const png = await store.renderExportImage(ids, exportScale, 'PNG')
       if (!png) {

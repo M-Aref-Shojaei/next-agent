@@ -11,7 +11,7 @@ export const fontsMessageDefaults = {
   collapseIssues: 'Hide font issues',
   noSubstitute: 'no substitute available',
   unsupportedFormatShort: 'unsupported format',
-  unsupportedFormat: 'Installed, but in a format OpenPencil can’t draw yet',
+  unsupportedFormat: 'Installed, but in a format Next Agent Design can’t draw yet',
   affectedLayer: '1 affected layer',
   affectedLayerCount: params('{count} affected layers'),
   settingsDesktopDescription:

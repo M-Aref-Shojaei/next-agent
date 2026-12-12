@@ -20,7 +20,7 @@ export function layerDriver(page: () => Page) {
   function addFrame(setup: FrameSetup): Promise<{ frame: string; children: string[] }> {
     return page().evaluate(({ children, ...frameProps }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const frame = store.graph.createNode('FRAME', store.state.currentPageId, frameProps)
       const ids = children.map((child) => store.graph.createNode('RECTANGLE', frame.id, child).id)
       store.requestRender()
@@ -32,7 +32,7 @@ export function layerDriver(page: () => Page) {
   function select(ids: readonly string[]): Promise<void> {
     return page().evaluate((layerIds) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       store.select([...layerIds])
     }, ids)
   }
@@ -41,7 +41,7 @@ export function layerDriver(page: () => Page) {
   function layerOnPage(name: string) {
     return page().evaluate((layerName) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const layer = store.graph
         .getChildren(store.state.currentPageId)
         .find((node) => node.name === layerName)
@@ -76,7 +76,7 @@ export function layerDriver(page: () => Page) {
         ({ collectionId, collectionName }) => {
           const store = window.openPencil?.getStore?.()
           if (!store) {
-            throw new Error('OpenPencil store not initialized')
+            throw new Error('Next Agent Design store not initialized')
           }
           store.renameCollection(collectionId, collectionName)
         },
@@ -106,7 +106,7 @@ export function layerDriver(page: () => Page) {
     selectedCorner(): Promise<Vector> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const [id] = store.state.selectedIds
         const layer = id ? store.graph.getNode(id) : undefined
         if (!layer) throw new Error('No layer selected')
@@ -156,7 +156,7 @@ export function layerDriver(page: () => Page) {
     clearSelection(): Promise<void> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.clearSelection()
       })
     }

@@ -129,7 +129,7 @@ export const OpenRouterWaiting: Story = {
 }
 export const OpenRouterVerifying: Story = { args: { signInStatus: 'verifying' } }
 export const OpenRouterSignedIn: Story = {
-  args: { account: { label: 'OpenPencil', freeTier: false } },
+  args: { account: { label: 'Next Agent Design', freeTier: false } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('status')).toHaveTextContent('Signed in to OpenRouter')
@@ -138,7 +138,7 @@ export const OpenRouterSignedIn: Story = {
   }
 }
 export const OpenRouterSignedInWithoutCredits: Story = {
-  args: { account: { label: 'OpenPencil', freeTier: true } }
+  args: { account: { label: 'Next Agent Design', freeTier: true } }
 }
 export const OpenRouterPopupBlocked: Story = { args: { signInStatus: 'blocked' } }
 export const OpenRouterFailed: Story = { args: { signInStatus: 'failed' } }
@@ -268,7 +268,7 @@ export const CodingAgentToolsUnreachableOutdatedMCP: Story = {
         tools: {
           connected: false,
           reason:
-            'OpenPencil desktop v0.18.0 requires @open-pencil/mcp v0.18.x (major.minor compatibility), but the running MCP server is v0.17.0. Run: npm i -g @open-pencil/mcp@0.18.0, then restart the MCP server.'
+            'Next Agent Design desktop v0.18.0 requires @open-pencil/mcp v0.18.x (major.minor compatibility), but the running MCP server is v0.17.0. Run: npm i -g @open-pencil/mcp@0.18.0, then restart the MCP server.'
         }
       })
     })
@@ -278,7 +278,7 @@ export const CodingAgentToolsUnreachableOutdatedMCP: Story = {
     await expect(canvas.getByText(/OpenPencil MCP server · update needed/)).toBeVisible()
     // The server's row offers the fix, so the warning points at it instead of repeating the error.
     await expect(
-      canvas.getByText('Update OpenPencil’s MCP server, then press Check again.')
+      canvas.getByText('Update Next Agent Design’s MCP server, then press Check again.')
     ).toBeVisible()
     await expect(canvas.queryByText(/major\.minor compatibility/)).toBeNull()
     await expect(canvas.queryByRole('button', { name: 'Details' })).toBeNull()

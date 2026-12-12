@@ -23,7 +23,7 @@ test('first edit replaces baked missing-font glyphs with visible live substituti
   )
   const textId = await resolverModule.evaluate(({ fontFaceDemand, fontResolver }) => {
     const store = window.openPencil?.getStore?.()
-    if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+    if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
     const pageId = store.state.currentPageId
     const node = store.graph.createNode('TEXT', pageId, {
       name: 'Missing font text',

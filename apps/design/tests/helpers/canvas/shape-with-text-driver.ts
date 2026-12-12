@@ -51,7 +51,7 @@ export function shapeWithTextDriver(page: () => Page) {
     place(shapes: readonly ShapeWithTextSetup[]) {
       return page().evaluate((setups) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const solid = ([r, g, b]: readonly [number, number, number]) => ({
           type: 'SOLID' as const,
           color: { r, g, b, a: 1 },

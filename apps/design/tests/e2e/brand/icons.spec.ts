@@ -11,7 +11,7 @@ for (const deviceScaleFactor of [1, 2]) {
       await page.goto('/?test')
       await new CanvasHelper(page).waitForInit()
       const logo = page.getByTestId('app-logo')
-      await expect(logo).toHaveAttribute('alt', 'OpenPencil')
+      await expect(logo).toHaveAttribute('alt', 'Next Agent Design')
       for (const appearance of ['light', 'dark'] as const) {
         const themeModule = await pageModule<typeof ThemeModule>(page, '/src/app/shell/theme.ts')
         await themeModule.evaluate(async (module, appearance) => {
@@ -36,8 +36,8 @@ for (const deviceScaleFactor of [1, 2]) {
       baseURL
     }) => {
       const src = new URL('/brand/favicon.svg', baseURL).href
-      await page.setContent(`<img src="${src}" alt="OpenPencil favicon" width="16" height="16">`)
-      const icon = page.getByRole('img', { name: 'OpenPencil favicon' })
+      await page.setContent(`<img src="${src}" alt="Next Agent Design favicon" width="16" height="16">`)
+      const icon = page.getByRole('img', { name: 'Next Agent Design favicon' })
       await icon.evaluate((image: HTMLImageElement) => image.decode())
       for (const colorScheme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme })

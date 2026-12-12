@@ -201,7 +201,7 @@ export async function pasteHTMLAsLayers(
 }
 
 /**
- * Pastes a copy from outside OpenPencil as text, as Figma does. When its HTML lays boxes out, a
+ * Pastes a copy from outside Next Agent Design as text, as Figma does. When its HTML lays boxes out, a
  * notice offers to paste it as layers instead, taking the text back first.
  */
 export async function pasteWebClipboard(

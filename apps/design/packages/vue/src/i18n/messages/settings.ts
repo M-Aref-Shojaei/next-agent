@@ -12,7 +12,7 @@ export const settingsMessageDefaults = {
   animationsOff: 'Off',
   windowFrame: 'Title bar',
   windowFrameDescription:
-    'Compact puts the tabs in the title bar, with OpenPencil’s own window buttons.',
+    'Compact puts the tabs in the title bar, with Next Agent Design’s own window buttons.',
   windowFrameCompact: 'Compact',
   windowFrameSystem: 'System',
   accentColor: 'Accent color',

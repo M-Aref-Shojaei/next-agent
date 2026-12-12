@@ -18,7 +18,7 @@ export function autoLayoutValuesDriver(page: () => Page) {
       const row = await scenes.build('createAutoLayoutValueScene', variant)
       await page().evaluate((id) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.runLayoutForNode(id)
         store.select([id])
       }, row)

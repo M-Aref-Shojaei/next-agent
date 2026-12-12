@@ -241,7 +241,7 @@ test('variable bind badge appears on fill', async () => {
 
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const col = store.graph.createCollection('Colors')
     const v = store.graph.createVariable('brand-red', 'COLOR', col.id, { r: 1, g: 0, b: 0, a: 1 })
     const id = [...store.state.selectedIds][0]
@@ -261,7 +261,7 @@ test('fill color can bind an existing variable', async () => {
 
   const variableId = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const col = store.graph.createCollection('Colors')
     const variable = store.graph.createVariable('test-brand-red', 'COLOR', col.id, {
       r: 1,
@@ -298,13 +298,13 @@ test('fill color can bind an existing variable', async () => {
   await expect(fillItem.getByText('test-brand-red')).toHaveCount(0)
   const undoLabel = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return store.undo.undoLabel
   })
   expect(undoLabel).toBe('Change fill color')
   const boundVariableId = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const id = [...store.state.selectedIds][0]
     return id ? (store.getNode(id)?.boundVariables['fills/0/color'] ?? null) : null
   })
@@ -314,13 +314,13 @@ test('fill color can bind an existing variable', async () => {
   await editor.canvas.waitForRender()
   const undoLabelAfter = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return store.undo.undoLabel
   })
   expect(undoLabelAfter).toBe('Bind variable')
   const restoredBinding = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const id = [...store.state.selectedIds][0]
     return id ? store.getNode(id)?.boundVariables['fills/0/color'] : undefined
   })
@@ -337,7 +337,7 @@ test('bound fill picker opens non-destructively, and Escape keeps a detaching co
 
   const before = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const collection = store.graph.createCollection('Colors')
     const variable = store.graph.createVariable('rollback-brand', 'COLOR', collection.id, {
       r: 1,
@@ -393,7 +393,7 @@ test('fill color can create and bind a variable', async () => {
   await expect(fillItem.getByText('Surface/default')).toBeVisible()
   const boundVariable = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const id = [...store.state.selectedIds][0]
     if (!id) return null
     const node = store.getNode(id)
@@ -418,7 +418,7 @@ test('width can create, bind, and detach a number variable', async () => {
   await expect(widthField).toHaveAttribute('data-bound')
   const boundVariable = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const id = [...store.state.selectedIds][0]
     if (!id) return null
     const node = store.getNode(id)
@@ -436,7 +436,7 @@ test('width can create, bind, and detach a number variable', async () => {
   await expect(widthField).not.toHaveAttribute('data-bound')
   const directWidth = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const id = [...store.state.selectedIds][0]
     const node = id ? store.getNode(id) : null
     return node ? { width: node.width, binding: node.boundVariables.width ?? null } : null
@@ -460,7 +460,7 @@ test('bound NumberField detach edit is one undo step', async () => {
   const readState = () =>
     editor.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const id = [...store.state.selectedIds][0]
       const node = id ? store.getNode(id) : null
       const variableId = node?.boundVariables.cornerRadius

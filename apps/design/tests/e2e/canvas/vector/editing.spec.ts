@@ -8,7 +8,7 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 test('vector edit overlay follows nested transforms and live path fills', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const pageId = store.state.currentPageId
     const rectBlob = (x: number, y: number, width: number, height: number) => {
       const blob = new Uint8Array(38)
@@ -109,7 +109,7 @@ test('vector edit overlay follows nested transforms and live path fills', async 
 test('vector edit mode draws handles above the points', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const stroke = {
       type: 'SOLID' as const,
       color: { r: 0, g: 0, b: 0, a: 1 },
@@ -164,7 +164,7 @@ test('vector edit mode draws handles above the points', async () => {
 test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.exitNodeEditMode(true)
     store.setTool('PEN')
   })
@@ -190,14 +190,14 @@ test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
   expect(penBeforeCommit.vertices).toBeGreaterThanOrEqual(2)
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.penCommit(false)
   })
   await editor.canvas.waitForRender()
 
   const vectorId = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const page = store.graph.getNode(store.state.currentPageId)
     const vector = page?.childIds
       .map((id: string) => store.graph.getNode(id))
@@ -208,7 +208,7 @@ test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
 
   await editor.page.evaluate((id) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.enterNodeEditMode(id)
   }, vectorId)
   await editor.canvas.waitForRender()
@@ -243,7 +243,7 @@ test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
 test('dragging a vector point snaps to sibling bounds and clears guides on release', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const pageId = store.state.currentPageId
     const vector = store.graph.createNode('VECTOR', pageId, {
       name: 'Snap source',
@@ -345,7 +345,7 @@ test('dragging a vector point snaps to sibling bounds and clears guides on relea
 test('dragging a straight segment bends it at a new point', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const zero = { x: 0, y: 0 }
     const vector = store.graph.createNode('VECTOR', store.state.currentPageId, {
       name: 'Line',
@@ -439,7 +439,7 @@ test('Enter opens a selected vector’s path, but not one an instance draws from
 test('undo after leaving vector edit mode opens the path again and steps back through it', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const zero = { x: 0, y: 0 }
     const vector = store.graph.createNode('VECTOR', store.state.currentPageId, {
       name: 'Line',

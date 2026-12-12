@@ -38,8 +38,8 @@ export const filesMessageDefaults = {
     'The site refused the app’s request for this page. The desktop app may open it by loading the page with its scripts running.',
   openURLRenderRefused:
     'The site refused the app’s request for this page, and loading it in the app’s browser failed too.',
-  openURLPDF: 'This address holds a PDF, which OpenPencil cannot open yet.',
-  openURLUnsupported: 'This address holds a file OpenPencil cannot open.',
+  openURLPDF: 'This address holds a PDF, which Next Agent Design cannot open yet.',
+  openURLUnsupported: 'This address holds a file Next Agent Design cannot open.',
   newTab: 'New tab',
   home: 'Home',
   closeTab: params('Close {name}'),

@@ -33,7 +33,7 @@ export async function openTour(page: Page, tour: readonly number[]) {
   const documentModule = await pageModule<typeof DemoDocument>(page, '/src/app/demo/document.ts')
   await documentModule.evaluate(async ({ openDemoDocument }, bytes) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const opened = await openDemoDocument(store, () => Promise.resolve(Uint8Array.from(bytes)))
     if (!opened) throw new Error('The tour did not open')
   }, tour)

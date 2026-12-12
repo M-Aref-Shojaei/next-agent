@@ -144,7 +144,7 @@ async function importedFirstLayer(page: Page, source: BrowserImportSource, cssTe
           : await browserJSXToSceneGraph(
               jsx('article', {
                 class: from.classes.join(' '),
-                children: jsx('h1', { children: 'OpenPencil' })
+                children: jsx('h1', { children: 'Next Agent Design' })
               }),
               { cssText: css }
             )

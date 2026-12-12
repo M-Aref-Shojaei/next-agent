@@ -82,7 +82,7 @@ export type MCPServerSetupState = Pick<
   | 'error'
 >
 
-/** An OpenPencil companion as setup presents it, with the one-click fix that applies. */
+/** An Next Agent Design companion as setup presents it, with the one-click fix that applies. */
 export interface CompanionCheck {
   /** Installed and matching this app. */
   ready: boolean
@@ -173,7 +173,7 @@ export interface AgentAccountView {
   tools: AgentToolsView | null
 }
 
-/** A signed-in agent's connection to OpenPencil's tools. */
+/** A signed-in agent's connection to Next Agent Design's tools. */
 export interface AgentToolsView {
   state: 'checking' | 'connected' | 'unreachable'
   /** The MCP server's row fixes an unreachable connection: install or update the server. */

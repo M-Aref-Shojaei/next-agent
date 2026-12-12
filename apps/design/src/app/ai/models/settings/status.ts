@@ -23,7 +23,7 @@ export type ModelConnectionState =
   /** Installed, for an agent that reports no login to check. */
   | 'installed'
   | 'signed-out'
-  /** Signed in, but a session did not reach OpenPencil's tools. */
+  /** Signed in, but a session did not reach Next Agent Design's tools. */
   | 'tools-unreachable'
   /** An agent seen outside the desktop app, where it cannot run. */
   | 'agent'

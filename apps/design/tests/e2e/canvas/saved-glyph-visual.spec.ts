@@ -322,7 +322,7 @@ test('saved emoji glyphs draw the emoji, not their placeholder, in their own col
 })
 
 /**
- * Emoji typed in OpenPencil have no saved glyphs: the layout gives each Figma's 1 em square
+ * Emoji typed in Next Agent Design have no saved glyphs: the layout gives each Figma's 1 em square
  * through the emoji metrics font, and the emoji's image is drawn there in its own colours.
  * A character a text font has, such as ©, stays text.
  */

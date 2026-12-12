@@ -519,7 +519,7 @@ impl AcpGate {
             });
             if impostor {
                 return Err(format!(
-                    "Only OpenPencil's own MCP server can be named {OWN_SERVER}."
+                    "Only Next Agent Design's own MCP server can be named {OWN_SERVER}."
                 ));
             }
         }

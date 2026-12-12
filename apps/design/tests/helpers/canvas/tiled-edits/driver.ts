@@ -35,7 +35,7 @@ export function tiledEditsDriver(page: () => Page) {
     startEditing: (id: string) =>
       page().evaluate((nodeId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.select([nodeId])
         store.startTextEditing(nodeId)
       }, id),
@@ -58,7 +58,7 @@ export function tiledEditsDriver(page: () => Page) {
     recolour: (id: string) =>
       page().evaluate((nodeId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.updateNodeWithUndo(
           nodeId,
           {

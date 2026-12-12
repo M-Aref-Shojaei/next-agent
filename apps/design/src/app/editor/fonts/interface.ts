@@ -6,7 +6,7 @@ import interVariable from '@open-pencil/core/assets/InterVariable.ttf?url'
  * document's Inter drawn by the page, in islands and fields over the canvas, is the face the
  * canvas draws, an installed Inter where there is one.
  */
-const INTERFACE_FONT_FAMILY = 'OpenPencil Interface'
+const INTERFACE_FONT_FAMILY = 'Next Agent Design Interface'
 const INTERFACE_FONT_WEIGHTS = '100 900'
 
 /**

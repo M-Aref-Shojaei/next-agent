@@ -15,7 +15,7 @@ test.describe('Render performance', () => {
 
     await page.evaluate((count: number) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const arr = new Uint8Array(count * 3)
       crypto.getRandomValues(arr)
       const cols = Math.ceil(Math.sqrt(count))
@@ -87,9 +87,9 @@ test.describe('Render performance', () => {
   test('benchmark: synchronous render throughput', async () => {
     const results = await helper.page.evaluate((iterations: number) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const renderer = store.renderer
-      if (!renderer) throw new Error('OpenPencil renderer not initialized')
+      if (!renderer) throw new Error('Next Agent Design renderer not initialized')
 
       const setupRenderer = () => {
         renderer.dpr = window.devicePixelRatio || 1
@@ -180,9 +180,9 @@ test.describe('Render performance', () => {
     const results = await helper.page.evaluate(
       ({ count, iterations }) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const renderer = store.renderer
-        if (!renderer) throw new Error('OpenPencil renderer not initialized')
+        if (!renderer) throw new Error('Next Agent Design renderer not initialized')
         const graph = store.graph
         const pageId = store.state.currentPageId
 
@@ -265,7 +265,7 @@ test.describe('Render performance', () => {
 
     const results = await helper.page.evaluate((iterations: number) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
 
       // Reset viewport
       store.state.panX = 0

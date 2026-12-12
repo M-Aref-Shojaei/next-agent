@@ -17,7 +17,7 @@ async function runAsNativeMenu(id: EditorCommandId): Promise<string[]> {
   )
   return focusedModule.evaluate(async (commands, id) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const ran: string[] = []
     commands.runFocusedCommand(store, (command) => ran.push(command), id)
     return ran

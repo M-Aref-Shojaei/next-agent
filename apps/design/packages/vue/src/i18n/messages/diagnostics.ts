@@ -59,7 +59,7 @@ export const diagnosticsMessageDefaults = {
   retentionRange: params('Enter a whole number from {min} to {max}.'),
   retentionDescription: 'Keep up to this many recent events locally.',
   description:
-    'Store technical events locally to help troubleshoot OpenPencil. Prompts, design content, credentials, and API keys are excluded.',
+    'Store technical events locally to help troubleshoot Next Agent Design. Prompts, design content, credentials, and API keys are excluded.',
   localDiagnostics: 'Local diagnostics',
   localDiagnosticsDescription: 'Keep recent technical events on this device.',
   usageHistory: 'Usage history',
@@ -72,7 +72,7 @@ export const diagnosticsMessageDefaults = {
   cleared: 'Diagnostics cleared.',
   copyFailed: 'Could not copy diagnostics to the clipboard.',
   saveFailed: 'Could not save diagnostics.',
-  sharingTitle: 'Sharing with OpenPencil',
+  sharingTitle: 'Sharing with Next Agent Design',
   sharingDescription:
     'What this app sends to the OpenPencil team. Your designs, file names, prompts, and keys are never sent.',
   sharingPing: 'Daily anonymous ping',
@@ -86,16 +86,16 @@ export const diagnosticsMessageDefaults = {
     'This build sends nothing. Only official OpenPencil releases send pings or usage stats.',
   sharingDisabledByEnvironment:
     'Turned off by OPENPENCIL_TELEMETRY or DO_NOT_TRACK in your environment.',
-  sharingQuestionTitle: 'Help improve OpenPencil?',
+  sharingQuestionTitle: 'Help improve Next Agent Design?',
   sharingQuestionDescription:
-    'Share anonymous usage stats: app launches, file formats, and features used. Never your designs, file names, or prompts. They show us what to build next and that OpenPencil is used, which keeps it funded.',
+    'Share anonymous usage stats: app launches, file formats, and features used. Never your designs, file names, or prompts. They show us what to build next and that Next Agent Design is used, which keeps it funded.',
   sharingQuestionDecline: 'No thanks',
   sharingQuestionAccept: 'Share stats',
   sharingQuestionAccepted: 'Thank you. You can change this in Privacy settings.',
   sharingQuestionDeclined: 'Usage stats stay off. You can change this in Privacy settings.',
   supportTitle: 'Support OpenPencil',
   supportDescription:
-    'Enjoying OpenPencil? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
+    'Enjoying Next Agent Design? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
   supportNotNow: 'Not now',
   supportDonate: 'Donate',
   /** Puts off a message from OpenPencil, such as an offer or a donation ask, until later. */
@@ -127,7 +127,7 @@ export const diagnosticsMessageDefaults = {
   reportFailed: 'Could not send the report. Check your connection and try again.',
   reportFilesFailed: 'The report was sent, but the document could not be uploaded.',
   reportDocumentFailed: 'The document could not be attached. You can send the report without it.',
-  reportPanic: 'OpenPencil hit an internal error the last time it ran.',
-  reportCrashed: 'OpenPencil closed unexpectedly after an error.',
-  reportUnexpectedError: 'Something went wrong in OpenPencil.'
+  reportPanic: 'Next Agent Design hit an internal error the last time it ran.',
+  reportCrashed: 'Next Agent Design closed unexpectedly after an error.',
+  reportUnexpectedError: 'Something went wrong in Next Agent Design.'
 } as const

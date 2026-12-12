@@ -12,7 +12,7 @@ test.describe('Zoom and pan', () => {
   const viewport = () =>
     helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       return { panX: store.state.panX, panY: store.state.panY, zoom: store.state.zoom }
     })
 
@@ -24,7 +24,7 @@ test.describe('Zoom and pan', () => {
 
     await page.evaluate((count: number) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const cols = Math.ceil(Math.sqrt(count))
       for (let i = 0; i < count; i++) {
         store.graph.createNode('RECTANGLE', store.state.currentPageId, {
@@ -49,7 +49,7 @@ test.describe('Zoom and pan', () => {
   test('wheel zoom updates viewport correctly', async () => {
     const before = await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       return { panX: store.state.panX, panY: store.state.panY, zoom: store.state.zoom }
     })
 
@@ -67,7 +67,7 @@ test.describe('Zoom and pan', () => {
   test('wheel pan updates viewport correctly', async () => {
     const before = await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       return { panX: store.state.panX, panY: store.state.panY }
     })
 
@@ -109,7 +109,7 @@ test.describe('Zoom and pan', () => {
   test('shallowReactive: selection replace triggers UI update', async () => {
     const result = await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const pageNode = store.graph.getNode(store.state.currentPageId)
       if (!pageNode) throw new Error(`Page ${store.state.currentPageId} not found`)
       const firstId = pageNode.childIds[0]
@@ -134,7 +134,7 @@ test.describe('Zoom and pan', () => {
     // Ensure clean state, wait for any pending renders
     await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       store.state.panX = 0
       store.state.panY = 0
       store.state.zoom = 1
@@ -147,7 +147,7 @@ test.describe('Zoom and pan', () => {
     // Change fill color — always visible
     await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const pageNode = store.graph.getNode(store.state.currentPageId)
       if (!pageNode) throw new Error(`Page ${store.state.currentPageId} not found`)
       const firstId = pageNode.childIds[0]
@@ -165,7 +165,7 @@ test.describe('Zoom and pan', () => {
     // Restore
     await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const pageNode = store.graph.getNode(store.state.currentPageId)
       if (!pageNode) throw new Error(`Page ${store.state.currentPageId} not found`)
       const firstId = pageNode.childIds[0]
@@ -185,7 +185,7 @@ test.describe('Zoom and pan', () => {
 
     await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const pageNode = store.graph.getNode(store.state.currentPageId)
       if (!pageNode) throw new Error(`Page ${store.state.currentPageId} not found`)
       const firstId = pageNode.childIds[0]
@@ -200,7 +200,7 @@ test.describe('Zoom and pan', () => {
 
     await helper.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       store.clearSelection()
     })
     await helper.waitForRender()
