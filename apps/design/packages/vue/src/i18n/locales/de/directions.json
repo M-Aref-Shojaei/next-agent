@@ -7,6 +7,7 @@
   "briefPlaceholder": "Für wen die Seite ist und was sie sagen muss",
   "briefRequired": "Beschreibe, was gestaltet werden soll.",
   "countLabel": "Richtungen",
+  "slowHint": "Jedes Design kann mit einem lokalen Modell mehrere Minuten dauern. Weniger Richtungen sind schneller fertig.",
   "agentLabel": "Agent",
   "noAgents": "Auf diesem Computer ist kein Agent verfügbar.",
   "scoreLabel": "Jede Richtung bewerten",

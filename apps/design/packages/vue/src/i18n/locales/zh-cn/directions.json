@@ -7,6 +7,7 @@
   "briefPlaceholder": "页面面向谁、需要传达什么",
   "briefRequired": "请描述要设计的内容。",
   "countLabel": "方向数量",
+  "slowHint": "使用本地模型时，每个设计可能需要几分钟。方向越少，完成越快。",
   "agentLabel": "智能体",
   "noAgents": "这台电脑上没有可用的智能体。",
   "scoreLabel": "为每个方向评分",

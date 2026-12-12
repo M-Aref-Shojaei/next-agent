@@ -5,6 +5,7 @@ import { useMessages } from '@open-pencil/vue/i18n'
 
 import type { DirectionErrorCode, DirectionState } from '@/app/directions/orchestrate'
 import { PREVIEW_SANDBOX, previewDocument } from '@/app/directions/preview'
+import { usePreviewSource } from '@/app/directions/frame-source'
 import { CRITIQUE_DIMENSIONS, type CritiqueDimension, type Posture } from '@/app/directions/prompts'
 import type { DirectionImport } from '@/app/directions/state'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -59,7 +60,7 @@ function text(key: keyof typeof messages.value): string {
 const postureLabel = computed(() => text(POSTURE_LABELS[direction.posture]))
 const title = computed(() => messages.value.previewTitle({ posture: postureLabel.value }))
 const active = computed(() => ['starting', 'running', 'finishing'].includes(direction.phase))
-const srcdoc = computed(() => (direction.html ? previewDocument(direction.html) : ''))
+const preview = usePreviewSource(() => (direction.html ? previewDocument(direction.html) : ''))
 
 const phaseText = computed(() => {
   switch (direction.phase) {
@@ -116,7 +117,8 @@ const scores = computed(() => {
       <iframe
         v-if="direction.html"
         aria-hidden="true"
-        :srcdoc="srcdoc"
+        :src="preview.src"
+        :srcdoc="preview.srcdoc"
         :sandbox="PREVIEW_SANDBOX"
         referrerpolicy="no-referrer"
         loading="lazy"
@@ -222,7 +224,8 @@ const scores = computed(() => {
     >
       <iframe
         :aria-label="title"
-        :srcdoc="srcdoc"
+        :src="preview.src"
+        :srcdoc="preview.srcdoc"
         :sandbox="PREVIEW_SANDBOX"
         referrerpolicy="no-referrer"
         class="size-full min-h-[60vh] rounded border-0 bg-white"

@@ -91,6 +91,9 @@ const ready = computed(() => server.value.state === 'ready')
             />
           </AppFormField>
         </div>
+        <p class="text-2xs text-muted" data-test-id="directions-slow-hint">
+          {{ messages.slowHint }}
+        </p>
         <label class="flex items-center gap-1.5 text-xs text-surface">
           <AppCheckbox v-model="critique" :ariaLabelledby="scoreLabelId" />
           <span :id="scoreLabelId">{{ messages.scoreLabel }}</span>

@@ -1,7 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
 import { PREVIEW_CSP, PREVIEW_SANDBOX } from '@/app/directions/preview'
-import { bundlePrototype, orderScreens, resolveLink } from '@/app/prototype/bundle'
+import {
+  bundlePrototype,
+  orderScreens,
+  resolveLink,
+  rewriteNavigation
+} from '@/app/prototype/bundle'
 import type { Prototype } from '@/app/prototype/types'
 
 const SCRIPT_URL = ['javascript', 'alert(1)'].join(':')
@@ -143,5 +148,100 @@ describe('resolving a link', () => {
     ['index.html', 'nope.html', { kind: 'blocked' }]
   ] as const)('%s -> %s', (from, href, expected) => {
     expect(resolve(from, href)).toEqual(expected)
+  })
+})
+
+describe('navigation a screen’s script starts', () => {
+  test.each([
+    ["location.href = 'b.html'", "__odLoc.href = 'b.html'"],
+    ["window.location.href='b.html'", "__odLoc.href='b.html'"],
+    ["document.location.href = 'b.html'", "__odLoc.href = 'b.html'"],
+    ["self.location = 'b.html'", "__odLoc.href = 'b.html'"],
+    ["location = 'b.html'", "__odLoc.href = 'b.html'"],
+    ["location.assign('b.html')", "__odLoc.assign('b.html')"],
+    ["window.location . replace ( 'b.html' )", "__odLoc.replace ( 'b.html' )"],
+    ['go(); location.href = next', 'go(); __odLoc.href = next']
+  ])('hands %s to the player', (before, after) => {
+    expect(rewriteNavigation(before)).toBe(after)
+  })
+
+  test.each([
+    'const here = location.href',
+    'if (location.href == "x") {}',
+    'if (location.pathname === "/") {}',
+    'foo.location = 1',
+    'el.location.href = 1',
+    'mylocation = 1',
+    'let location = 1',
+    'const location = here',
+    'var  location = here',
+    'for (let location = 0; ; ) {}',
+    'history.back()'
+  ])('leaves %s alone', (code) => {
+    expect(rewriteNavigation(code)).toBe(code)
+  })
+
+  const page = (body: string, name = 'index.html') =>
+    bundlePrototype({
+      title: 'T',
+      platform: 'web',
+      entry: 'index.html',
+      files: [
+        { name: 'index.html', content: `<html><body>${body}</body></html>` },
+        { name: 'b.html', content: '<html><body>B</body></html>' }
+      ]
+    }).screens.find((screen) => screen.name === name)?.srcdoc ?? ''
+
+  test('is rewritten in inline scripts, project scripts and event attributes', () => {
+    const doc = page(
+      `<button onclick="location.href='b.html'">Go</button>` +
+        `<button onclick='window.location.assign("b.html")'>Go</button>` +
+        `<script>document.querySelector('button').onclick = () => { location.href = 'b.html' }</script>`
+    )
+    expect(doc).toContain(`onclick="__odLoc.href='b.html'"`)
+    expect(doc).toContain(`__odLoc.assign("b.html")`)
+    expect(doc).toContain(`{ __odLoc.href = 'b.html' }`)
+    expect(doc).not.toMatch(/(^|[^\w$.])location\s*(\.\s*href)?\s*=[^=]/)
+  })
+
+  test('is rewritten in a script file the page loads, and the canvas import keeps the original', () => {
+    const prototype = {
+      title: 'T',
+      platform: 'web' as const,
+      entry: 'index.html',
+      files: [
+        { name: 'index.html', content: '<html><body><script src="app.js"></script></body></html>' },
+        { name: 'app.js', content: "location.href = 'b.html'" },
+        { name: 'b.html', content: '<html><body>B</body></html>' }
+      ]
+    }
+    const screen = bundlePrototype(prototype).screens[0]
+    expect(screen.srcdoc).toContain("__odLoc.href = 'b.html'")
+    expect(screen.html).toContain("location.href = 'b.html'")
+    expect(screen.html).not.toContain('__odLoc')
+  })
+
+  test('defines the stand-in before any script of the page runs', () => {
+    const doc = page(`<script>location.href = 'b.html'</script>`)
+    expect(doc.indexOf('var __odLoc')).toBeGreaterThan(0)
+    expect(doc.indexOf('var __odLoc')).toBeLessThan(doc.indexOf("__odLoc.href = 'b.html'"))
+    expect(doc.indexOf(PREVIEW_CSP)).toBeLessThan(doc.indexOf('var __odLoc'))
+  })
+
+  test('asks the player, and nothing else, when the stand-in is used', () => {
+    const doc = page(`<script>location.href = 'b.html'</script>`)
+    const shim = /<script>([\s\S]*?)<\/script>/.exec(doc)?.[1] ?? ''
+    const sent: unknown[] = []
+    const run = new Function(
+      'parent',
+      'addEventListener',
+      `${shim}\n__odLoc.href = 'b.html'; __odLoc.assign('c.html'); __odLoc.replace('d.html'); return __odLoc`
+    )
+    run({ postMessage: (data: unknown) => sent.push(data) }, () => undefined)
+    expect(sent).toEqual([
+      { source: 'od-prototype', type: 'navigate', href: 'b.html' },
+      { source: 'od-prototype', type: 'navigate', href: 'c.html' },
+      { source: 'od-prototype', type: 'navigate', href: 'd.html' }
+    ])
   })
 })

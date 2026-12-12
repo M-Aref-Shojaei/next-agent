@@ -42,14 +42,23 @@ export function restart(nav: Navigation): Navigation {
 const messageSchema = v.object({
   source: v.literal(PLAYER_MESSAGE_SOURCE),
   type: v.literal('navigate'),
-  screen: v.string()
+  screen: v.optional(v.string()),
+  href: v.optional(v.string())
 })
 
 /**
- * The screen a frame asked for in a message, or null. Anything but a screen of this prototype is
+ * The screen a frame asked for in a message, or null. A link names its screen; a script gives an
+ * address, which `resolve` turns into a screen. Anything but a screen of this prototype is
  * dropped: the frame runs the agent's code, so its message is a request, never a command.
  */
-export function screenFromMessage(data: unknown, known: ReadonlySet<string>): string | null {
+export function screenFromMessage(
+  data: unknown,
+  known: ReadonlySet<string>,
+  resolve?: (href: string) => string | null
+): string | null {
   const parsed = v.safeParse(messageSchema, data)
-  return parsed.success && known.has(parsed.output.screen) ? parsed.output.screen : null
+  if (!parsed.success) return null
+  const { screen, href } = parsed.output
+  const target = screen ?? (href === undefined ? null : (resolve?.(href) ?? null))
+  return target !== null && known.has(target) ? target : null
 }
