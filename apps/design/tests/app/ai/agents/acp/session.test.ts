@@ -152,7 +152,7 @@ test('a chat without a saved session starts a new one', async () => {
   expect(fake.resumed).toEqual([])
 })
 
-test('a saved session resumes with the same folder and OpenPencil tools', async () => {
+test('a saved session resumes with the same folder and Next Agent Design tools', async () => {
   const fake = connection()
   const opened = await openAgentSession(fake, resuming, resumes, { ...request, resume: 'saved' })
   expect(opened).toEqual({ sessionId: 'saved', model: 'sonnet', choices: {}, resumed: true })
@@ -300,7 +300,7 @@ test('an agent that offers no modes refuses a chat that names one', async () => 
     choices: { mode: 'plan' },
     resume: null
   })
-  expect(opening).rejects.toThrow(`${claude.name} does not let OpenPencil choose its mode.`)
+  expect(opening).rejects.toThrow(`${claude.name} does not let Next Agent Design choose its mode.`)
   await opening.catch(() => undefined)
   expect(fake.configured).toEqual([])
 })

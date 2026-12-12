@@ -120,7 +120,7 @@
   "swapEditedIconDescription": "يرسم التبديل {name} مكان هذه الأيقونة ويتجاهل التغييرات التي أُجريت على مساراتها.",
   "iconSetMacAppOnly": "تطبيق Mac",
   "iconSetNeedsNewerMacOS": "macOS 14+",
-  "sfSymbolsNeedMacApp": "يرسم macOS رموز SF Symbols، لذا تتوفر في تطبيق OpenPencil لنظام Mac.",
+  "sfSymbolsNeedMacApp": "يرسم macOS رموز SF Symbols، لذا تتوفر في تطبيق Next Agent Design لنظام Mac.",
   "sfSymbolsNeedNewerMacOS": "تحتاج رموز SF Symbols إلى macOS 14 أو أحدث، الذي يرسمها كمسارات.",
   "redrawIcon": "إعادة رسم الأيقونة",
   "redrawEditedIconDescription": "رسم هذه الأيقونة بخيار آخر يتجاهل التغييرات التي أُجريت على مساراتها.",

@@ -134,7 +134,7 @@
   "formulaIf": "조건, 참일 때, 거짓일 때",
   "formulaText": "숫자를 텍스트로",
   "formulaTruthy": "값을 참 또는 거짓으로",
-  "unsupportedExpression": "OpenPencil은 아직 {name} 수식을 계산할 수 없습니다. 저장 시 원래대로 유지됩니다.",
+  "unsupportedExpression": "Next Agent Design은 아직 {name} 수식을 계산할 수 없습니다. 저장 시 원래대로 유지됩니다.",
   "numberedCollection": "{name} ({number})",
   "appliedMode": "{collection}: {mode}"
 }

@@ -189,7 +189,7 @@ export class AgentImageInputError extends Error {
 }
 
 /**
- * What an agent answers to one question, from a session of its own that has none of OpenPencil's
+ * What an agent answers to one question, from a session of its own that has none of Next Agent Design's
  * tools. The agent is stopped once it answered, and also when it exits, `signal` stops it, or it
  * does not answer in time, so nothing is left waiting on it.
  */

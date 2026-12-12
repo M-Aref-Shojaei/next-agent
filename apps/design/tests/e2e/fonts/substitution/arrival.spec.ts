@@ -27,7 +27,7 @@ test('text measured in a substitute takes its own face’s size once that face a
   )
   const ids = await resolverModule.evaluate(async ({ fontFaceDemand, fontResolver }, family) => {
     const store = window.openPencil?.getStore?.()
-    if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+    if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
     const text = 'Arriving label'
     // The face is found nowhere, so the text measures in the substitute it draws in.
     fontResolver.exhaust(fontFaceDemand(family, 'Regular', text))

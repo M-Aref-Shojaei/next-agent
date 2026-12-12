@@ -30,7 +30,7 @@ test('K scales text and its stroke from a corner handle', async () => {
   await canvas.clearCanvas()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const id = store.graph.createNode('TEXT', store.state.currentPageId, {
       x: 100,
       y: 100,
@@ -72,7 +72,7 @@ test('scales a card and the text and stroke inside it', async () => {
   await canvas.clearCanvas()
   const ids = await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const frame = store.graph.createNode('FRAME', store.state.currentPageId, {
       x: 100,
       y: 100,

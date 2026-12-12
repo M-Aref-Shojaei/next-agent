@@ -186,7 +186,7 @@ export function assertCompatibleMCPVersion(
     if (health.clientTokens) return
     throw new MCPStartupError(
       `The running MCP server (v${health.version ?? 'unknown'}) predates the client tokens ` +
-        `OpenPencil desktop v${APP_VERSION} gives its agents. ` +
+        `Next Agent Design desktop v${APP_VERSION} gives its agents. ` +
         `Run: ${installCommand}, then restart the MCP server.`,
       mcpFailure('outdated', health.version)
     )
@@ -195,7 +195,7 @@ export function assertCompatibleMCPVersion(
   // The running server's own install command names its own version, so the fix always
   // comes from this app's version.
   throw new MCPStartupError(
-    `OpenPencil desktop v${APP_VERSION} requires ${MCP_PACKAGE_NAME} v${oursMajorMinor}.x ` +
+    `Next Agent Design desktop v${APP_VERSION} requires ${MCP_PACKAGE_NAME} v${oursMajorMinor}.x ` +
       `(major.minor compatibility), but the running MCP server is ${runningVersion}. ` +
       `Run: ${installCommand}, then restart the MCP server.`,
     mcpFailure('outdated', health.version)

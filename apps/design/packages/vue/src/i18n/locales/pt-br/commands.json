@@ -68,7 +68,7 @@
   "paletteSearchPlaceholder": "Digite um comando ou pesquise…",
   "paletteAriaLabel": "Paleta de comandos",
   "paletteSearchAriaLabel": "Pesquisar comandos",
-  "paletteDescription": "Pesquise e execute comandos do OpenPencil.",
+  "paletteDescription": "Pesquise e execute comandos do Next Agent Design.",
   "paletteNoCommands": "Nenhum comando encontrado.",
   "paletteBack": "Voltar"
 }

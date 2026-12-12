@@ -9,7 +9,7 @@
   "collapseIssues": "글꼴 문제 숨기기",
   "noSubstitute": "사용 가능한 대체 글꼴 없음",
   "unsupportedFormatShort": "지원되지 않는 형식",
-  "unsupportedFormat": "설치되어 있지만 OpenPencil에서 아직 렌더링할 수 없는 형식입니다",
+  "unsupportedFormat": "설치되어 있지만 Next Agent Design에서 아직 렌더링할 수 없는 형식입니다",
   "affectedLayer": "영향받는 레이어 1개",
   "affectedLayerCount": "영향받는 레이어 {count}개",
   "settingsDesktopDescription": "시스템 글꼴, 온라인 제공업체, 대체 글꼴 팩 및 캐시된 다운로드에 접근합니다.",

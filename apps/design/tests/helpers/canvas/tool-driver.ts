@@ -59,7 +59,7 @@ export function toolDriver(page: () => Page, tool: GeneratedFrameTool, switchNam
     layers(): Promise<ToolLayer[]> {
       return page().evaluate((type) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         return store.graph
           .getChildren(store.state.currentPageId)
           .filter((node) => node.type === type)
@@ -71,7 +71,7 @@ export function toolDriver(page: () => Page, tool: GeneratedFrameTool, switchNam
     focus(): Promise<ToolFocus> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         return {
           tool: store.state.activeTool,
           selected: [...store.state.selectedIds],

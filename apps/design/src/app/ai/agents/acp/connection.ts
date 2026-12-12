@@ -171,7 +171,7 @@ export async function connectAgent(
   const { child, input, output } = process
   onProcess?.(child)
 
-  const connection = client({ name: 'OpenPencil' })
+  const connection = client({ name: 'Next Agent Design' })
     .onNotification(methods.client.session.update, ({ params }) => onSessionUpdate?.(params))
     .onNotification(AUTH_STATUS_UPDATE_METHOD, parseAuthStatusUpdate, ({ params }) => {
       if (params) onAuthStatus?.(params)

@@ -46,7 +46,7 @@ async function exportLines(
   return managerModule.evaluate(
     async ({ fontManager }, { lines, font }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+      if (!store?.renderer) throw new Error('Next Agent Design renderer not initialized')
       const pageId = store.state.currentPageId
       for (const id of store.graph.getNode(pageId)?.childIds.slice() ?? []) {
         store.graph.deleteNode(id)

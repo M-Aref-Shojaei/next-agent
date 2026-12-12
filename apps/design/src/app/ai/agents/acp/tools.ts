@@ -7,13 +7,13 @@ import { linkChatAgent } from '@/app/integrations/mcp/link'
 
 import { textFromContent } from './events'
 
-/** Whether an agent's session reached OpenPencil's tools; null when the server cannot tell. */
+/** Whether an agent's session reached Next Agent Design's tools; null when the server cannot tell. */
 export type OwnToolsOutcome =
   | { connected: true }
   | { connected: false; reason: string | null }
   | { connected: null }
 
-/** What an ACP agent's new session needs to reach OpenPencil's tools, and how to tell it did. */
+/** What an ACP agent's new session needs to reach Next Agent Design's tools, and how to tell it did. */
 export interface OwnToolsLink {
   /** The id the agent's MCP session and tool calls carry, which ties them to this chat. */
   chat: string
@@ -26,7 +26,7 @@ export interface OwnToolsLink {
 }
 
 /**
- * Links a new ACP session to OpenPencil's MCP server. Codex reports a server it could not start
+ * Links a new ACP session to Next Agent Design's MCP server. Codex reports a server it could not start
  * as a failed tool call before any prompt, which gives the reason when the agent never connects.
  */
 export async function linkOwnTools(
@@ -57,7 +57,7 @@ export async function linkOwnTools(
 /** The agent never opened its session with OpenPencil's MCP server, so it has no design tools. */
 export function toolsUnreachableError(agentDef: ACPAgentDef, reason: string | null): Error {
   return new Error(
-    `${agentDef.name} couldn't reach OpenPencil's tools, so your message wasn't sent.` +
+    `${agentDef.name} couldn't reach Next Agent Design's tools, so your message wasn't sent.` +
       (reason ? ` ${agentDef.name} reported: ${reason}` : '')
   )
 }

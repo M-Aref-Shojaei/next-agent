@@ -15,7 +15,7 @@ const cloudOffer: CampaignContent = {
 
 const donationAsk: CampaignContent = {
   title: 'Support OpenPencil',
-  body: 'Enjoying OpenPencil? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
+  body: 'Enjoying Next Agent Design? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
   action: { label: 'Donate', url: 'https://openpencil.dev/donate' }
 }
 
@@ -70,8 +70,8 @@ export const DonationAsk: Story = {
 export const WithoutAction: Story = {
   args: {
     content: {
-      title: 'OpenPencil 2.0 is out',
-      body: 'Variables, *auto layout* everywhere, and a faster canvas. Thanks for using OpenPencil.'
+      title: 'Next Agent Design 2.0 is out',
+      body: 'Variables, *auto layout* everywhere, and a faster canvas. Thanks for using Next Agent Design.'
     },
     kind: 'release'
   }

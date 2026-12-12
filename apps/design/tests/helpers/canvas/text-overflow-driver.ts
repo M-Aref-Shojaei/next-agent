@@ -21,7 +21,7 @@ export function textOverflowDriver(page: () => Page) {
       return page().evaluate(
         ({ align, top }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const pageId = store.state.currentPageId
           const boxFill = [
             {

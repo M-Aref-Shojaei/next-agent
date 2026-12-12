@@ -17,7 +17,7 @@ export function effectDriver(page: () => Page) {
       id = await themeModule.evaluate(async (module) => {
         module.useAppTheme().setTheme('light')
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const rectangle = store.createShape('RECTANGLE', 100, 100, 180, 120)
         store.updateNode(rectangle, {
           effects: [

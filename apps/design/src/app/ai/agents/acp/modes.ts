@@ -9,7 +9,7 @@ import type { AgentChoiceCategory } from './options'
 export type AgentModeKind = 'asks' | 'edits' | 'plan' | 'reads' | 'never-asks'
 
 /**
- * The modes OpenPencil knows, by each agent's own IDs. A mode left out has no kind, so a mode an
+ * The modes Next Agent Design knows, by each agent's own IDs. A mode left out has no kind, so a mode an
  * agent adds is shown by its name alone, never by a guess from it. The `never-asks` modes are the
  * ones the desktop app asks the person about before an agent enters them (`never_asks` in
  * `desktop/src/host/acp.rs`).

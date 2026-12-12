@@ -25,7 +25,7 @@ type Layer = { type: string; text: string; links: string[]; children: Layer[] }
 function pageLayers() {
   return editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const describe = (id: string): Layer => {
       const node = store.graph.getNode(id)
       if (!node) throw new Error(`Missing layer ${id}`)
@@ -105,7 +105,7 @@ test('a sentence copied from a page pastes as text without offering layers', asy
 function linkRuns() {
   return editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return store.graph
       .getChildren(store.state.currentPageId)
       .flatMap((node) =>

@@ -23,7 +23,7 @@ export function clickDepthDriver(page: () => Page) {
       await page().evaluate(
         (leaves) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           store.select(leaves)
           store.clearSelection()
         },
@@ -42,7 +42,7 @@ export function clickDepthDriver(page: () => Page) {
       return page().evaluate(
         ({ id, dx, dy }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const abs = store.graph.getAbsolutePosition(id)
           const { zoom, panX, panY } = store.state
           return { x: (abs.x + dx) * zoom + panX, y: (abs.y + dy) * zoom + panY }
@@ -54,7 +54,7 @@ export function clickDepthDriver(page: () => Page) {
     state() {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         return {
           selected: [...store.state.selectedIds],
           hovered: store.state.hoveredNodeId,

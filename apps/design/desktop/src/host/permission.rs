@@ -185,7 +185,7 @@ fn show<R: Runtime>(app: &AppHandle<R>) {
     // At its smallest the answers stay in view and the rest scrolls.
     let built =
         WebviewWindowBuilder::new(app, WINDOW, WebviewUrl::App("pages/permission.html".into()))
-            .title("OpenPencil")
+            .title("Next Agent Design")
             .inner_size(460.0, 240.0)
             .min_inner_size(380.0, 160.0)
             .always_on_top(true)

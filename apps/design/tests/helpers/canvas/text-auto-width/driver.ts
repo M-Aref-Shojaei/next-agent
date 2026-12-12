@@ -13,7 +13,7 @@ export function textAutoWidthDriver(page: () => Page) {
       return sceneModule.evaluate(async (scenes) => {
         const store = window.openPencil?.getStore?.()
         if (!store) {
-          throw new Error('OpenPencil store not initialized')
+          throw new Error('Next Agent Design store not initialized')
         }
         scenes.createTextAutoWidthScene(store.graph, store.state.currentPageId)
         // Layers built on the graph skip the editor's text sizing; apply it as an edit would.

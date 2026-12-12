@@ -30,7 +30,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         async ({ markdown, x, y }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           await store.placeSpecMarkdown(store.state.currentPageId, { x, y }, markdown)
           store.clearSelection()
         },
@@ -43,7 +43,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         ({ name, width, height }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           store.graph.createNode('COMPONENT', store.state.currentPageId, {
             name,
             x: 900,
@@ -61,7 +61,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         ({ collection, name, color }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const owner =
             store.graph.getLiveCollections().find((item) => item.name === collection) ??
             store.graph.createCollection(collection)
@@ -76,7 +76,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         ({ id, color }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const variable = store.graph.variables.get(id)
           const collection = variable && store.graph.variableCollections.get(variable.collectionId)
           if (!collection) throw new Error(`Missing variable ${id}`)
@@ -91,7 +91,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         async ({ text, at, select }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const spec = await store.placeSpecMarkdown(store.state.currentPageId, at, text)
           store.select(select ? [spec.id] : [])
           return spec.id
@@ -104,7 +104,7 @@ export function specDriver(page: () => Page) {
     select(specId: string): Promise<void> {
       return page().evaluate((id) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.select([id])
       }, specId)
     },
@@ -114,7 +114,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         async ({ specId, markdown }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           await store.setSpecMarkdown(specId, markdown)
         },
         { specId, markdown }
@@ -125,7 +125,7 @@ export function specDriver(page: () => Page) {
     undo(): Promise<void> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.undoAction()
       })
     },
@@ -134,7 +134,7 @@ export function specDriver(page: () => Page) {
     blocks(specId: string): Promise<{ id: string; text: string }[]> {
       return page().evaluate((id) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         return store.graph.getChildren(id).map((layer) => ({ id: layer.id, text: layer.text }))
       }, specId)
     },
@@ -143,7 +143,7 @@ export function specDriver(page: () => Page) {
     codeFocus(): Promise<string | null> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         return store.state.codeFocusNodeId
       })
     },
@@ -152,7 +152,7 @@ export function specDriver(page: () => Page) {
     blockSizes(): Promise<[string, number][] | null> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const spec = store.graph
           .getChildren(store.state.currentPageId)
           .find((node) => node.type === 'SPEC')
@@ -179,7 +179,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         ({ specId, index, x }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const block = store.graph.getChildren(specId).at(index)
           if (!block) throw new Error(`Spec ${specId} has no block ${index}`)
           const at = store.graph.getAbsolutePosition(block.id)
@@ -193,7 +193,7 @@ export function specDriver(page: () => Page) {
     async specs(): Promise<SpecState[]> {
       const stored = await page().evaluate((pluginId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const entry = (
           node: { pluginData: { pluginId: string; key: string; value: string }[] },
           key: string

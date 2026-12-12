@@ -6,6 +6,6 @@ export const cloudWidgetMessageDefaults = {
   exitFullScreen: 'Exit full screen',
   copyLink: 'Copy link',
   copied: 'Copied',
-  openInEditor: 'Open in OpenPencil',
+  openInEditor: 'Open in Next Agent Design',
   linkFailed: 'The link didn’t open here. Copy it instead.'
 }

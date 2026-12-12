@@ -50,12 +50,12 @@ export const cloudMessageDefaults = {
   errorServerOutdatedHeading: 'This server needs an update',
   errorServerOutdatedDescription:
     'It runs an older version of OpenPencil Cloud than this app supports.',
-  errorEditorOutdatedHeading: 'Update OpenPencil to use this server',
-  errorEditorOutdatedDescription: 'This server needs a newer version of OpenPencil than this one.',
+  errorEditorOutdatedHeading: 'Update Next Agent Design to use this server',
+  errorEditorOutdatedDescription: 'This server needs a newer version of Next Agent Design than this one.',
   editorOutdatedBanner: params(
-    '{host} needs a newer version of OpenPencil. Update to keep working with your files there.'
+    '{host} needs a newer version of Next Agent Design. Update to keep working with your files there.'
   ),
-  updateOpenPencil: 'Update OpenPencil',
+  updateOpenPencil: 'Update Next Agent Design',
   movingBanner: params(
     'OpenPencil is moving to {host} on {date}. Files kept in this browser stay here: save them to Cloud or download them first.'
   ),

@@ -20,7 +20,7 @@ export interface AuthSessionOptions {
   statusTimeoutMs?: number
   /** How long an agent may take to answer `initialize` before it counts as stuck. */
   initializeTimeoutMs?: number
-  /** Also checks, for a signed-in agent, that a session reaches OpenPencil's tools. */
+  /** Also checks, for a signed-in agent, that a session reaches Next Agent Design's tools. */
   tools?: ToolsProbe
 }
 
@@ -41,7 +41,7 @@ export interface AgentAuthCheck {
   methods: AgentAuthMethod[]
   /** The ACP program that answered, to tell a supported adapter from another with its name. */
   adapter: { name: string; version: string } | null
-  /** Whether a session reached OpenPencil's tools; null when not checked or not signed in. */
+  /** Whether a session reached Next Agent Design's tools; null when not checked or not signed in. */
   tools: OwnToolsOutcome | null
 }
 

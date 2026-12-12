@@ -42,9 +42,9 @@ test.describe.serial('large-document performance', () => {
 
       const result = await page.evaluate((profile): TimingSummary => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const renderer = store.renderer
-        if (!renderer) throw new Error('OpenPencil renderer not initialized')
+        if (!renderer) throw new Error('Next Agent Design renderer not initialized')
         const graph = store.graph
         const iterations = 50
 

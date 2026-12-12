@@ -70,7 +70,7 @@ test('/ inserts a token or a table of a collection, and a table follows its vari
   const table = () =>
     editor.page.evaluate((id) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const frame = store.graph.getChildren(id).find((layer) => layer.type === 'FRAME')
       if (!frame) return []
       return store.graph
@@ -103,7 +103,7 @@ test('the Export section saves a spec as a bundle of its Markdown, token values,
   const placed = await lastSpec()
   await editor.page.evaluate((id) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     window.showSaveFilePicker = undefined
     store.graph.updateNode(id, { exportSettings: [{ scale: 1, format: 'spec' }] })
     store.select([id])

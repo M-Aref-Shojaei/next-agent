@@ -113,7 +113,7 @@ export function reportExceptions(error: unknown, source: ReportErrorSource): Rep
   })
 }
 
-/** Whether a frame of the error ran in OpenPencil's own code rather than an extension or a page script. */
+/** Whether a frame of the error ran in Next Agent Design's own code rather than an extension or a page script. */
 export function isOwnError(exceptions: ReportException[], origin: string): boolean {
   return exceptions.some((exception) =>
     exception.stacktrace?.frames.some((frame) => frame.filename?.startsWith(`${origin}/`))

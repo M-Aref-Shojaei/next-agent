@@ -107,7 +107,7 @@ export async function serveCommunityLibrary(page: Page): Promise<{ unanswered: s
 export function instanceComponentNames(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return [...store.graph.getAllNodes()].flatMap((node) => {
       if (node.type !== 'INSTANCE' || !node.componentId) return []
       return [store.graph.getNode(node.componentId)?.name ?? '']

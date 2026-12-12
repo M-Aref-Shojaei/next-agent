@@ -84,7 +84,7 @@ export class CanvasHelper extends CanvasPointer {
     return this.page.evaluate(
       async ({ markup, x, y }) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const pasted = await store.pasteSVG(markup, x, y)
         store.clearSelection()
         store.requestRender()
@@ -98,7 +98,7 @@ export class CanvasHelper extends CanvasPointer {
     await this.page.evaluate((next) => {
       const store = window.openPencil?.getStore?.()
       if (!store) {
-        throw new Error('OpenPencil store not initialized')
+        throw new Error('Next Agent Design store not initialized')
       }
       Object.assign(store.state, next)
       store.requestRepaint()
@@ -110,7 +110,7 @@ export class CanvasHelper extends CanvasPointer {
     return this.page.evaluate((scenePoint) => {
       const store = window.openPencil?.getStore?.()
       if (!store) {
-        throw new Error('OpenPencil store not initialized')
+        throw new Error('Next Agent Design store not initialized')
       }
       const canvas = document.querySelector('[data-test-id="scene-canvas-element"]')
       if (!canvas) {

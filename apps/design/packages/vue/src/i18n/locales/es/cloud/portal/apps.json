@@ -28,9 +28,9 @@
   "allow": "Permitir",
   "authorizeExpiredTitle": "Esta solicitud ha caducado",
   "authorizeExpiredDescription": "Vuelve a la app y conéctala de nuevo.",
-  "pairDescription": "Pide diseñar en OpenPencil en este navegador, sin cuenta.",
-  "pairAccess": "Ver y cambiar los diseños abiertos en OpenPencil en este navegador",
+  "pairDescription": "Pide diseñar en Next Agent Design en este navegador, sin cuenta.",
+  "pairAccess": "Ver y cambiar los diseños abiertos en Next Agent Design en este navegador",
   "pairReturns": "Vuelve a {host}",
   "pairWarning": "Una aplicación elige su propio nombre. Puede cambiar cualquier diseño abierto hasta que la desconectes en Ajustes → MCP.",
-  "pairBlocked": "Tu navegador bloqueó la ventana de OpenPencil. Permite las ventanas emergentes para este sitio e inténtalo de nuevo."
+  "pairBlocked": "Tu navegador bloqueó la ventana de Next Agent Design. Permite las ventanas emergentes para este sitio e inténtalo de nuevo."
 }

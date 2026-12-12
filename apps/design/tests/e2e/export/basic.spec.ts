@@ -39,7 +39,7 @@ async function createRectangles(count: number, settings: ExportSetting[][] = [])
   const ids = await page.evaluate(
     ({ count: nodeCount, settingsByNode }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       for (const node of store.graph.getChildren(store.state.currentPageId)) {
         store.graph.deleteNode(node.id)
       }
@@ -68,7 +68,7 @@ async function createRectangles(count: number, settings: ExportSetting[][] = [])
 async function selectedExportSettings() {
   return page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return [...store.state.selectedIds].map((id) => store.graph.getNode(id)?.exportSettings ?? [])
   })
 }
@@ -189,7 +189,7 @@ async function forceBlobDownload() {
 async function createExportableRect(settings: ExportSetting[]) {
   await page.evaluate((nodeSettings) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     for (const node of store.graph.getChildren(store.state.currentPageId)) {
       store.graph.deleteNode(node.id)
     }
@@ -240,7 +240,7 @@ test('a PDF export setting downloads a PDF the canvas renderer drew', async () =
   expect(download.suggestedFilename()).toBe('Export rect 1.pdf')
   const pdf = new TextDecoder('latin1').decode(await readFile(await download.path()))
   expect(pdf.startsWith('%PDF-')).toBe(true)
-  expect(pdf).toContain('/Creator (OpenPencil)')
+  expect(pdf).toContain('/Creator (Next Agent Design)')
   canvas.assertNoErrors()
 })
 

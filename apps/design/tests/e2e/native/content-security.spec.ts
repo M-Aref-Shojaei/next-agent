@@ -7,7 +7,7 @@ describe('editor content security policy', () => {
   it('starts the editor with its scripts, WebAssembly, and eval allowed', async () => {
     await browser.waitUntil(
       async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
-      { timeout: 30_000, timeoutMsg: 'OpenPencil store did not initialize' }
+      { timeout: 30_000, timeoutMsg: 'Next Agent Design store did not initialize' }
     )
     const evaluated = await browser.execute(() => {
       try {

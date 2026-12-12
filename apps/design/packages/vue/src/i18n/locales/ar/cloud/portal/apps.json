@@ -28,9 +28,9 @@
   "allow": "سماح",
   "authorizeExpiredTitle": "انتهت صلاحية هذا الطلب",
   "authorizeExpiredDescription": "ارجع إلى التطبيق ووصّله مجددًا.",
-  "pairDescription": "يطلب التصميم في OpenPencil في هذا المتصفح، دون حساب.",
-  "pairAccess": "عرض وتغيير التصاميم المفتوحة في OpenPencil في هذا المتصفح",
+  "pairDescription": "يطلب التصميم في Next Agent Design في هذا المتصفح، دون حساب.",
+  "pairAccess": "عرض وتغيير التصاميم المفتوحة في Next Agent Design في هذا المتصفح",
   "pairReturns": "يعود إلى {host}",
   "pairWarning": "يختار التطبيق اسمه بنفسه. يمكنه تغيير أي تصميم مفتوح حتى تفصله من الإعدادات ← MCP.",
-  "pairBlocked": "حظر متصفحك نافذة OpenPencil. اسمح بالنوافذ المنبثقة لهذا الموقع وحاول مرة أخرى."
+  "pairBlocked": "حظر متصفحك نافذة Next Agent Design. اسمح بالنوافذ المنبثقة لهذا الموقع وحاول مرة أخرى."
 }

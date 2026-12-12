@@ -79,7 +79,7 @@ function sessionModel(response: OfferedSessionOptions): string | null {
 /** The agent offers no choice of model, so a session cannot run the one a profile names. */
 export class AgentModelChoiceError extends Error {
   constructor(agentDef: ACPAgentDef) {
-    super(`${agentDef.name} does not let OpenPencil choose its model.`)
+    super(`${agentDef.name} does not let Next Agent Design choose its model.`)
     this.name = 'AgentModelChoiceError'
   }
 }
@@ -93,7 +93,7 @@ const CHOICE_NAMES: Record<AgentChoiceCategory, string> = {
 /** The session offers no option of a category, so it cannot run the value a profile names. */
 export class AgentOptionChoiceError extends Error {
   constructor(agentDef: ACPAgentDef, category: AgentChoiceCategory) {
-    super(`${agentDef.name} does not let OpenPencil choose ${CHOICE_NAMES[category]}.`)
+    super(`${agentDef.name} does not let Next Agent Design choose ${CHOICE_NAMES[category]}.`)
     this.name = 'AgentOptionChoiceError'
   }
 }
@@ -176,7 +176,7 @@ export function isMissingCommandError(message: string): boolean {
 function missingCommandMessage(agentDef?: ACPAgentDef): string {
   if (!agentDef) return 'ACP agent CLI is not installed.'
   if (!agentDef.installCommand) {
-    return `"${agentDef.command}" is not installed. Install it and restart OpenPencil.`
+    return `"${agentDef.command}" is not installed. Install it and restart Next Agent Design.`
   }
   return `"${agentDef.command}" is not installed. Install it with: ${agentDef.installCommand}`
 }
@@ -202,7 +202,7 @@ export function formatConnectionError(e: unknown, agentDef?: ACPAgentDef): strin
   return msg
 }
 
-/** The ACP agent a provider runs, when OpenPencil continues that agent's saved sessions. */
+/** The ACP agent a provider runs, when Next Agent Design continues that agent's saved sessions. */
 export function resumingAgent(providerID: AIProviderID): ACPAgentID | null {
   const agent = acpAgentFor(providerID)
   return agent?.resumesSessions ? agent.id : null

@@ -10,7 +10,7 @@ async function selectLayer(box: Rect, rotation = 0) {
   await editor.page.evaluate(
     ({ box, rotation }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const layer = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
         ...box,
         rotation,

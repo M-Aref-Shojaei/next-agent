@@ -37,7 +37,7 @@ describe('reading what an agent offers', () => {
     expect(fake.kills()).toBe(1)
   })
 
-  test('opens its session in the workspace, refusing tools, with no OpenPencil tools', async () => {
+  test('opens its session in the workspace, refusing tools, with no Next Agent Design tools', async () => {
     const fake = fakeOneOffAgent()
     await readAgentOffer(agent, fake.startup)
     expect(fake.refusals).toEqual([true])

@@ -15,14 +15,14 @@ const pins = () => editor.page.locator('[data-slot="comment-pin"]:not([data-draf
 async function selectedIds() {
   return editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return [...store.state.selectedIds]
   })
 }
 async function selectedGuide() {
   return editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return store.state.guides.selected
   })
 }
@@ -141,7 +141,7 @@ async function addRect(x: number, y: number) {
   return editor.page.evaluate(
     ({ x, y }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
         x,
         y,
@@ -160,7 +160,7 @@ async function addRect(x: number, y: number) {
 async function pagePoints(center: Vector, points: Vector[]) {
   const view = await editor.page.evaluate((center) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.centerOn(center.x, center.y)
     return { panX: store.state.panX, panY: store.state.panY, zoom: store.state.zoom }
   }, center)
@@ -175,7 +175,7 @@ async function pagePoints(center: Vector, points: Vector[]) {
 async function select(ids: string[]) {
   await editor.page.evaluate((ids) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.select(ids)
   }, ids)
 }
@@ -235,7 +235,7 @@ test('presses on a guide in the Comment tool keep it selected and place a commen
 test('double-clicking text does not start editing in the Comment tool', async () => {
   const textPosition = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const node = store.graph.createNode('TEXT', store.state.currentPageId, {
       x: 100,
       y: 100,
@@ -262,7 +262,7 @@ test('double-clicking text does not start editing in the Comment tool', async ()
 
   const editingTextId = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return store.state.editingTextId
   })
   expect(editingTextId).toBeNull()
@@ -298,7 +298,7 @@ test('crowded pins gather into a count bubble that zooms in when clicked', async
   const view = (zoom: number) =>
     editor.page.evaluate((zoom) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       store.centerOn(9000, 9000, zoom)
       return store.state.zoom
     }, zoom)
@@ -330,7 +330,7 @@ test('crowded pins gather into a count bubble that zooms in when clicked', async
   await expect(pins()).toHaveCount(before)
   const zoom = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     return store.state.zoom
   })
   expect(zoom).toBeGreaterThan(0.5)
@@ -349,7 +349,7 @@ test('crowded pins gather into a count bubble that zooms in when clicked', async
 test('a pin dragged among others drops on release', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     store.centerOn(9000, 9000, 1)
   })
   // Pins follow the drawn frame, so measure after it.

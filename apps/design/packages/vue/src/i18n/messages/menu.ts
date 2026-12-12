@@ -17,7 +17,7 @@ export const menuMessageDefaults = {
   diagnostics: 'Diagnostics…',
   reportProblem: 'Report a problem…',
   supportOpenPencil: 'Support OpenPencil…',
-  documentation: 'OpenPencil documentation',
+  documentation: 'Next Agent Design documentation',
   keyboardShortcuts: 'Keyboard shortcuts',
   whatsNew: 'What’s new',
   community: 'Community on Discord',

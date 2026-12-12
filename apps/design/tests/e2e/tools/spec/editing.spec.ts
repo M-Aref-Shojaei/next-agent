@@ -82,7 +82,7 @@ test('a block is typed into where it is double-clicked, and only its Markdown ch
 test("a spec's instance is drilled into and edited as any instance, its Markdown following", async () => {
   const pill = await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const component = store.graph.createNode('COMPONENT', store.state.currentPageId, {
       name: 'Pill',
       x: 900,
@@ -108,7 +108,7 @@ test("a spec's instance is drilled into and edited as any instance, its Markdown
   const label = await editor.page.evaluate(
     ({ instanceId }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Next Agent Design store not initialized')
       const text = store.graph.getChildren(instanceId)[0]
       const at = store.graph.getAbsolutePosition(text.id)
       return { id: text.id, x: at.x + 10, y: at.y + text.height / 2 }

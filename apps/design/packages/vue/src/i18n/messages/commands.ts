@@ -68,7 +68,7 @@ export const commandMessageDefaults = {
   paletteSearchPlaceholder: 'Type a command or search…',
   paletteAriaLabel: 'Command palette',
   paletteSearchAriaLabel: 'Search commands',
-  paletteDescription: 'Search and run OpenPencil commands.',
+  paletteDescription: 'Search and run Next Agent Design commands.',
   paletteNoCommands: 'No commands found.',
   paletteBack: 'Back'
 } as const

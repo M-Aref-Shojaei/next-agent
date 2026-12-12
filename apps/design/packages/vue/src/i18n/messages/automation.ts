@@ -9,17 +9,17 @@ export const automationMessageDefaults = {
     'Changes apply to your next message. Tool switches are not a sandbox: enabled script tools can still perform other design operations.',
   mcpFailureNotInstalled: 'MCP server is not installed',
   mcpFailureNotInstalledHint:
-    'To keep the OpenPencil download small, the MCP server is installed separately.',
-  mcpFailureOutdated: 'MCP server does not match this version of OpenPencil',
+    'To keep the Next Agent Design download small, the MCP server is installed separately.',
+  mcpFailureOutdated: 'MCP server does not match this version of Next Agent Design',
   mcpFailureOutdatedHint: params(
-    'The installed MCP server is {running}, and this version of OpenPencil needs {version}. The server is installed separately to keep the download small, so it does not update with the app.'
+    'The installed MCP server is {running}, and this version of Next Agent Design needs {version}. The server is installed separately to keep the download small, so it does not update with the app.'
   ),
   mcpInstallByHand: 'Install it from a terminal, or copy a prompt that asks your agent to do it.',
   mcpCopyAgentPrompt: 'Copy prompt for your agent',
   mcpUpdating: 'Updating…',
-  mcpFailurePermission: 'OpenPencil cannot start the MCP server',
+  mcpFailurePermission: 'Next Agent Design cannot start the MCP server',
   mcpFailurePermissionHint:
-    'The system denied the command. Reinstall OpenPencil with its shell permissions, or start the server manually.',
+    'The system denied the command. Reinstall Next Agent Design with its shell permissions, or start the server manually.',
   mcpFailureExited: 'MCP server stopped during startup',
   mcpFailureExitedHint: 'The process exited before it became ready.',
   mcpFailureTimeout: 'MCP server did not respond in time',
@@ -42,10 +42,10 @@ export const automationMessageDefaults = {
   mcpFailureCopy: 'Copy details',
   localServer: 'Local server',
   localServerDesktopOnly:
-    'The local MCP server runs with the OpenPencil desktop app. In the browser, use WebMCP below.',
+    'The local MCP server runs with the Next Agent Design desktop app. In the browser, use WebMCP below.',
   agentPairing: 'Agent in this browser',
   agentPairingDescription:
-    'Let a coding agent such as Claude Code, Codex, or Cursor design in OpenPencil in this browser, without an account. It works on the documents you have open, and you watch it work.',
+    'Let a coding agent such as Claude Code, Codex, or Cursor design in Next Agent Design in this browser, without an account. It works on the documents you have open, and you watch it work.',
   agentPairingConnect: 'Connect an agent',
   agentPairingDisconnect: 'Disconnect',
   agentPairingConnecting: 'Connecting…',
@@ -56,7 +56,7 @@ export const automationMessageDefaults = {
   agentPairingClaudeCode: 'Or run in a terminal, for Claude Code',
   agentPairingConfig: 'Or add to an MCP configuration, as in Cursor',
   agentPairingNote:
-    'Anyone with this connection can change the designs open in this browser. It pauses while OpenPencil is closed and ends when you disconnect. Changes to local designs stay on this device until you save them; changes to Cloud documents reach everyone in them at once.',
+    'Anyone with this connection can change the designs open in this browser. It pauses while Next Agent Design is closed and ends when you disconnect. Changes to local designs stay on this device until you save them; changes to Cloud documents reach everyone in them at once.',
   agentPairingSignIn:
     'Add to your agent, for Claude Code, then sign in from it and choose Use without an account',
   webmcpDescription:

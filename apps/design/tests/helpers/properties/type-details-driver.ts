@@ -19,7 +19,7 @@ export function typeDetailsDriver(page: Page) {
       await new CanvasHelper(page).waitForInit()
       id = await page.evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const text = store.createShape('TEXT', 120, 120, 300, 40)
         store.updateNode(text, { text: 'Hello world 0123', fontSize: 24 })
         store.select([text])
@@ -32,7 +32,7 @@ export function typeDetailsDriver(page: Page) {
       return page.evaluate(
         ({ nodeId, fontFeatures }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           const second = store.createShape('TEXT', 120, 220, 300, 40)
           store.updateNode(second, { text: 'Second 0123', fontSize: 24, fontFeatures })
           store.select([nodeId, second])
@@ -46,7 +46,7 @@ export function typeDetailsDriver(page: Page) {
       return page.evaluate(
         ({ nodeId, from, to }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Next Agent Design store not initialized')
           store.startTextEditing(nodeId)
           const state = store.textEditor?.state
           if (!state) throw new Error('Text is not being edited')

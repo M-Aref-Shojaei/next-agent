@@ -68,7 +68,7 @@
   "paletteSearchPlaceholder": "명령 입력 또는 검색…",
   "paletteAriaLabel": "명령 팔레트",
   "paletteSearchAriaLabel": "명령 검색",
-  "paletteDescription": "OpenPencil 명령을 검색하고 실행합니다.",
+  "paletteDescription": "Next Agent Design 명령을 검색하고 실행합니다.",
   "paletteNoCommands": "명령을 찾을 수 없습니다.",
   "paletteBack": "뒤로"
 }

@@ -21,7 +21,7 @@ export function minimapDriver(page: () => Page) {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
         const area = document.querySelector('[data-test-id="canvas-area"]')
-        if (!store || !area) throw new Error('OpenPencil canvas not initialized')
+        if (!store || !area) throw new Error('Next Agent Design canvas not initialized')
         const { panX, panY, zoom } = store.state
         return {
           x: (area.clientWidth / 2 - panX) / zoom,

@@ -8,7 +8,7 @@ export const mediaMessageDefaults = {
   stockPhotos: 'Stock photos',
   webSearch: 'Web search',
   webSearchDescription:
-    'With your own Exa key, the AI agent and agents using OpenPencil’s tools can search the web with any model, and Exa bills you instead of using Cloud credits.',
+    'With your own Exa key, the AI agent and agents using Next Agent Design’s tools can search the web with any model, and Exa bills you instead of using Cloud credits.',
   pexelsAPIKey: 'Pexels API Key (stock photos)',
   unsplashAccessKey: 'Unsplash Access Key',
   stockPhotoToolOptional: 'Optional — for search_stock_photos tool',

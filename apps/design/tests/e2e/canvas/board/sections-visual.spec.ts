@@ -12,7 +12,7 @@ test('a board titles its sections in their outline colours, as FigJam does', asy
   await board.open()
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const sections = [
       { name: 'Red', color: 'red', x: 32 },
       { name: 'Yellow', color: 'yellow', x: 224 },

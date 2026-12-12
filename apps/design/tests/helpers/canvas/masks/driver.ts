@@ -19,7 +19,7 @@ export function maskSceneDriver(page: () => Page) {
       )
       await sceneModule.evaluate(async (scenes, name) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         await scenes.MASK_SCENES[name](store.graph, store.state.currentPageId, (bytes) =>
           store.storeImage(bytes)
         )

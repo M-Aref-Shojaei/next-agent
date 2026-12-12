@@ -136,7 +136,7 @@ export const panelMessageDefaults = {
   iconSetMacAppOnly: 'Mac app',
   iconSetNeedsNewerMacOS: 'macOS 14+',
   sfSymbolsNeedMacApp:
-    'SF Symbols are drawn by macOS, so they are offered in the OpenPencil app for Mac.',
+    'SF Symbols are drawn by macOS, so they are offered in the Next Agent Design app for Mac.',
   sfSymbolsNeedNewerMacOS: 'SF Symbols need macOS 14 or later, which draws them as outlines.',
   redrawIcon: 'Redraw icon',
   redrawEditedIconDescription:

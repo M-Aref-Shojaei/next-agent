@@ -41,7 +41,7 @@ export type SkillUploadFailure =
 
 export type SkillUpload = { ok: true; skill: StoredSkill } | ({ ok: false } & SkillUploadFailure)
 
-/** A path OpenPencil keeps: no hidden or packaging folders, which skills never refer to. */
+/** A path Next Agent Design keeps: no hidden or packaging folders, which skills never refer to. */
 function isKeptPath(path: string): boolean {
   return path
     .split('/')

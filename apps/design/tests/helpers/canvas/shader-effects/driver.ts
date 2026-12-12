@@ -12,7 +12,7 @@ export function shaderEffectsDriver(page: () => Page) {
     drawSolidFrames(color: string) {
       return page().evaluate((fill) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         store.setShaderRasterizer({
           render: async (_preset, size) => {
             const canvas = new OffscreenCanvas(size.width, size.height)
@@ -30,7 +30,7 @@ export function shaderEffectsDriver(page: () => Page) {
     selectNewLayer(effects: Effect[]) {
       return page().evaluate((list) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
           name: 'Card',
           width: 120,
@@ -45,7 +45,7 @@ export function shaderEffectsDriver(page: () => Page) {
     selectedEffectTypes() {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         const [id] = store.state.selectedIds
         const node = id ? store.graph.getNode(id) : undefined
         return (node?.effects ?? []).map((effect) => effect.type)
@@ -56,7 +56,7 @@ export function shaderEffectsDriver(page: () => Page) {
     settle() {
       return page().evaluate(async () => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Next Agent Design store not initialized')
         await store.settleShaderFrames()
       })
     }

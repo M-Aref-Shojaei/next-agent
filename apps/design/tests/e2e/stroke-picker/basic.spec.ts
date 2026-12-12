@@ -37,7 +37,7 @@ async function chooseFormat(page: Page, label: 'RGB' | 'HSL' | 'HSB' | 'OkHCL') 
 async function getSelectedStroke(page: Page) {
   return page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const id = [...store.state.selectedIds][0]
     const node = store.graph.getNode(id)
     return node?.strokes?.[0] ?? null
@@ -95,7 +95,7 @@ test('stroke picker hsb saturation and brightness sliders update stroke color on
 
   await page.evaluate(async () => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const nodes = Array.from(store.graph.nodes.values())
     // The Lint chapter's button keeps a hard-coded fill on purpose, for the rules to find.
     const card = nodes.find((node) => node.name === 'Frame 3' && node.type === 'FRAME')
@@ -155,7 +155,7 @@ test('bound stroke picker is non-destructive, keeps a detaching edit on Escape, 
 
   const before = await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Next Agent Design store not initialized')
     const collection = store.graph.createCollection('Colors')
     const variable = store.graph.createVariable('stroke-brand', 'COLOR', collection.id, {
       r: 0.9,
