@@ -5,7 +5,7 @@ import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { PREVIEW_SANDBOX } from '@/app/directions/preview'
-import { bundlePrototype } from '@/app/prototype/bundle'
+import { bundlePrototype, resolveFileName } from '@/app/prototype/bundle'
 import {
   back,
   canBack,
@@ -54,7 +54,9 @@ const frame = useTemplateRef<HTMLIFrameElement>('frame')
 useEventListener(window, 'message', (event: MessageEvent) => {
   // Only the player's own frame; what it sends is a request for one of the prototype's screens.
   if (event.source !== frame.value?.contentWindow) return
-  const next = screenFromMessage(event.data, known.value)
+  const next = screenFromMessage(event.data, known.value, (href) =>
+    resolveFileName(currentScreen(nav.value), href, known.value)
+  )
   if (next) nav.value = visit(nav.value, next)
 })
 

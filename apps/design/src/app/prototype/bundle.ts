@@ -115,7 +115,11 @@ function rawTextEnd(lower: string, name: string, from: number): number {
  * Walks the tags of `html`, never its comments or the code inside `script` and `style`, and
  * replaces each tag with what `replace` returns for it (or keeps it when that is null).
  */
-function mapTags(html: string, replace: (tag: string, name: string) => string | null): string {
+function mapTags(
+  html: string,
+  replace: (tag: string, name: string) => string | null,
+  rewriteScript?: (code: string) => string
+): string {
   const lower = html.toLowerCase()
   let out = ''
   let i = 0
@@ -134,11 +138,48 @@ function mapTags(html: string, replace: (tag: string, name: string) => string | 
     i = end
     if (name === 'script' || name === 'style') {
       const rawEnd = rawTextEnd(lower, name, i)
-      out += html.slice(i, rawEnd)
+      const code = html.slice(i, rawEnd)
+      out += name === 'script' && rewriteScript && isJavaScript(tag) ? rewriteScript(code) : code
       i = rawEnd
     }
   }
   return out + html.slice(i)
+}
+
+function isJavaScript(tag: string): boolean {
+  const type = attribute(tag, 'type')
+  return type === null || type === '' || /javascript|ecmascript|module/i.test(type)
+}
+
+const LOCATION_OWNER = String.raw`(?:(?:window|self|top|parent|document)\s*\.\s*)?`
+const LOCATION_ASSIGN = new RegExp(
+  String.raw`(?<![\w$.])${LOCATION_OWNER}location(?:\s*\.\s*href)?(\s*)=(?!=)`,
+  'g'
+)
+const LOCATION_CALL = new RegExp(
+  String.raw`(?<![\w$.])${LOCATION_OWNER}location\s*\.\s*(assign|replace)(?=\s*\()`,
+  'g'
+)
+
+/**
+ * Sends the navigation a script starts (`location.href = x`, `location = x`, `location.assign(x)`,
+ * `location.replace(x)`, on `window`, `self`, `top`, `parent` or `document` too) to `__odLoc`, which
+ * asks the player. A browser cannot be made to report these, so the code is rewritten. Not
+ * covered: a `location` held in another variable, `location['href']`, `location.href += x`,
+ * computed names, `eval`, and text in a string or comment that looks like an assignment.
+ */
+export function rewriteNavigation(code: string): string {
+  return code.replace(LOCATION_ASSIGN, '__odLoc.href$1=').replace(LOCATION_CALL, '__odLoc.$1')
+}
+
+const EVENT_ATTRIBUTE = /(\son[a-z]+\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi
+
+function rewriteEventAttributes(tag: string): string {
+  return tag.replace(EVENT_ATTRIBUTE, (_match, head: string, double?: string, single?: string) =>
+    double === undefined
+      ? `${head}'${rewriteNavigation(single ?? '')}'`
+      : `${head}"${rewriteNavigation(double)}"`
+  )
 }
 
 /** Text that goes inside a `script` or `style` element, which it cannot close. */
@@ -168,20 +209,25 @@ function inlineResources(file: PrototypeFile, files: ReadonlyMap<string, Prototy
 }
 
 function rewriteLinks(html: string, from: string, screens: ReadonlySet<string>): string {
-  return mapTags(html, (tag, name) => {
-    if (name !== 'a' && name !== 'area') return null
-    const href = attribute(tag, 'href')
-    if (href === null) return null
-    const link = resolveLink(from, href, screens)
-    if (link.kind === 'anchor') return withoutAttributes(tag, ['target', 'ping', 'download'])
-    const open = `<${name}`
-    const rest = withoutAttributes(tag, ['href', 'target', 'ping', 'download']).slice(open.length)
-    const marker =
-      link.kind === 'screen'
-        ? `href="#" data-od-screen="${escapeAttribute(link.name)}"`
-        : 'href="#" data-od-blocked'
-    return `${open} ${marker}${rest}`
-  })
+  return mapTags(
+    html,
+    (tag, name) => {
+      if (name !== 'a' && name !== 'area') return rewriteEventAttributes(tag)
+      const href = attribute(tag, 'href')
+      if (href === null) return rewriteEventAttributes(tag)
+      const link = resolveLink(from, href, screens)
+      if (link.kind === 'anchor')
+        return rewriteEventAttributes(withoutAttributes(tag, ['target', 'ping', 'download']))
+      const open = `<${name}`
+      const rest = withoutAttributes(tag, ['href', 'target', 'ping', 'download']).slice(open.length)
+      const marker =
+        link.kind === 'screen'
+          ? `href="#" data-od-screen="${escapeAttribute(link.name)}"`
+          : 'href="#" data-od-blocked'
+      return rewriteEventAttributes(`${open} ${marker}${rest}`)
+    },
+    rewriteNavigation
+  )
 }
 
 /** The links a page has that go to other screens, in the order they appear. */
@@ -238,10 +284,16 @@ function screenTitle(name: string, html: string): string {
 }
 
 /**
- * Runs in every screen. A link to another screen asks the player to show it; any other link,
- * and a form, does nothing. The player checks the name, so this is a request, not a command.
+ * Runs first in every screen. A link to another screen, or a script that sets the location (see
+ * `rewriteNavigation`), asks the player to show it; any other link, and a form, does nothing. The player checks the name, so this is a request, not a command.
  */
 const NAVIGATION_SCRIPT = `<script>
+var __odLoc = (function () {
+  function go(href) {
+    parent.postMessage({ source: '${PLAYER_MESSAGE_SOURCE}', type: 'navigate', href: String(href) }, '*');
+  }
+  return { assign: go, replace: go, set href(href) { go(href); }, get href() { return ''; } };
+})();
 addEventListener('click', function (event) {
   var target = event.target;
   var link = target && target.closest ? target.closest('a,area') : null;
@@ -283,7 +335,7 @@ function buildBundle(prototype: Prototype): PlayerBundle {
         name,
         title: screenTitle(name, html),
         html,
-        srcdoc: previewDocument(rewriteLinks(html, name, known) + NAVIGATION_SCRIPT)
+        srcdoc: previewDocument(NAVIGATION_SCRIPT + rewriteLinks(html, name, known))
       }
     ]
   })

@@ -7,6 +7,7 @@
   "briefPlaceholder": "Para quem é a página e o que ela precisa dizer",
   "briefRequired": "Descreva o que criar.",
   "countLabel": "Direções",
+  "slowHint": "Cada design pode levar vários minutos com um modelo local. Menos direções terminam mais rápido.",
   "agentLabel": "Agente",
   "noAgents": "Nenhum agente está disponível neste computador.",
   "scoreLabel": "Pontuar cada direção",

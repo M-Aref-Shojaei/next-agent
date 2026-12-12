@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
+import { resolveFileName } from '@/app/prototype/bundle'
 import {
   PLAYER_MESSAGE_SOURCE,
   back,
@@ -57,5 +58,17 @@ describe('prototype navigation', () => {
     expect(screenFromMessage({ type: 'navigate', screen: 'a.html' }, known)).toBeNull()
     expect(screenFromMessage('a.html', known)).toBeNull()
     expect(screenFromMessage(null, known)).toBeNull()
+  })
+
+  test('resolves an address a frame’s script asked for against the screen it shows', () => {
+    const known = new Set(['index.html', 'sub/a.html', 'b.html'])
+    const resolve = (href: string) => resolveFileName('sub/a.html', href, known)
+    const message = (href: unknown) => ({ source: PLAYER_MESSAGE_SOURCE, type: 'navigate', href })
+    expect(screenFromMessage(message('../b.html?x=1'), known, resolve)).toBe('b.html')
+    expect(screenFromMessage(message('/index'), known, resolve)).toBe('index.html')
+    expect(screenFromMessage(message('https://evil.test/'), known, resolve)).toBeNull()
+    expect(screenFromMessage(message('missing.html'), known, resolve)).toBeNull()
+    expect(screenFromMessage(message(1), known, resolve)).toBeNull()
+    expect(screenFromMessage(message('b.html'), known)).toBeNull()
   })
 })

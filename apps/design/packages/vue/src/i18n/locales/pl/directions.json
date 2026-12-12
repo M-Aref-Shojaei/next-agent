@@ -7,6 +7,7 @@
   "briefPlaceholder": "Dla kogo jest strona i co ma przekazać",
   "briefRequired": "Opisz, co zaprojektować.",
   "countLabel": "Kierunki",
+  "slowHint": "Każdy projekt może trwać kilka minut na modelu lokalnym. Mniej kierunków kończy się szybciej.",
   "agentLabel": "Agent",
   "noAgents": "Na tym komputerze nie ma dostępnego agenta.",
   "scoreLabel": "Oceń każdy kierunek",

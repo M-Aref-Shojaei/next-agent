@@ -7,6 +7,7 @@
   "briefPlaceholder": "페이지의 대상과 전해야 할 내용",
   "briefRequired": "무엇을 디자인할지 설명하세요.",
   "countLabel": "디렉션 수",
+  "slowHint": "로컬 모델에서는 디자인 하나에 몇 분이 걸릴 수 있습니다. 디렉션 수를 줄이면 더 빨리 끝납니다.",
   "agentLabel": "에이전트",
   "noAgents": "이 컴퓨터에서 사용할 수 있는 에이전트가 없습니다.",
   "scoreLabel": "각 디렉션 채점",

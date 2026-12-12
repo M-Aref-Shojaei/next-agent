@@ -10,6 +10,7 @@ export const directionsMessageDefaults = {
   briefPlaceholder: 'Who the page is for and what it must say',
   briefRequired: 'Describe what to design.',
   countLabel: 'Directions',
+  slowHint: 'Each design can take several minutes on a local model. Fewer directions finish sooner.',
   agentLabel: 'Agent',
   noAgents: 'No agent is available on this computer.',
   scoreLabel: 'Score each direction',

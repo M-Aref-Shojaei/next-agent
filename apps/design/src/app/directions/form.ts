@@ -5,7 +5,7 @@ import { computed, type Ref } from 'vue'
 import { validateAfterFirstError } from '@/app/settings/validation/use'
 
 /** How many directions a request may ask for, as the count control offers them. */
-export const DIRECTION_COUNTS = ['3', '4', '5'] as const
+export const DIRECTION_COUNTS = ['1', '2', '3', '4', '5'] as const
 
 interface DirectionsFormMessages {
   briefRequired: string
@@ -23,7 +23,7 @@ export function useDirectionsForm(messages: Readonly<Ref<DirectionsFormMessages>
     })
   )
   const form = useForm({
-    initialValues: { brief: '', count: '3', agentId: '', critique: true },
+    initialValues: { brief: '', count: '2', agentId: '', critique: true },
     validationSchema: schema
   })
   const [brief] = form.defineField('brief', validateAfterFirstError)
