@@ -230,7 +230,7 @@
   "chatInsufficientCredit": "プロバイダーのアカウントに十分なクレジットまたは割り当てがありません。チャージして再試行してください。",
   "chatOutputLimit": "推論中にモデルの出力トークンが上限に達しました。最大出力トークンを増やすか、推論の強度を下げてください。",
   "chatModelNotFound": "選択したモデルは利用できません。設定で別のモデルを選択してください。",
-  "chatNetworkFailed": "OpenPencilからプロバイダーに接続できませんでした。接続とエンドポイントを確認してください。",
+  "chatNetworkFailed": "Next Agent Designからプロバイダーに接続できませんでした。接続とエンドポイントを確認してください。",
   "chatRateLimited": "プロバイダーのリクエスト制限に達しました。少し待ってから再試行してください。",
   "chatRequestFailed": "モデルへのリクエストに失敗しました。プロバイダー設定を確認して再試行してください。",
   "openProviderSettingsAction": "設定を開く",
