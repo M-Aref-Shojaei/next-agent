@@ -195,22 +195,39 @@ async function desktop() {
   say(`starting the desktop app (${IDENTIFIER}); the app starts the Open Design server`);
   return runForeground(
     "bun",
-    ["run", "tauri", "dev", "--config", JSON.stringify({ identifier: IDENTIFIER })],
+    ["run", "tauri", "dev", "--config", JSON.stringify(devAppConfig())],
     { cwd: APP, env: desktopEnv() },
   );
 }
 
 /**
- * The configuration a local build overrides: our identifier and name (beside an installed
- * OpenPencil), an ad-hoc signature instead of upstream's Developer ID, no updater artifacts
- * (they need upstream's signing key), and only the .app bundle.
+ * The configuration a local build overrides: our identifier, name and Next Agent icons (beside
+ * an installed OpenPencil), an ad-hoc signature instead of upstream's Developer ID, no updater
+ * artifacts (they need upstream's signing key), and only the .app bundle.
  */
-export function localAppConfig() {
+export function localAppConfig(root = ROOT) {
   return {
     identifier: IDENTIFIER,
     productName: APP_NAME,
-    bundle: { targets: ["app"], createUpdaterArtifacts: false, macOS: { signingIdentity: "-" } },
+    bundle: {
+      targets: ["app"],
+      createUpdaterArtifacts: false,
+      macOS: { signingIdentity: "-" },
+      icon: nextAgentIcons(root),
+    },
   };
+}
+
+/** The Next Agent app's icon set (apps/desktop), so the design app is not mistaken for OpenPencil. */
+export const NEXT_AGENT_ICON_FILES = ["32x32.png", "128x128.png", "128x128@2x.png", "icon.icns", "icon.ico"];
+
+export function nextAgentIcons(root = ROOT) {
+  return NEXT_AGENT_ICON_FILES.map((name) => join(root, "apps", "desktop", "src-tauri", "icons", name));
+}
+
+/** The configuration `make design` overrides: our identifier and the Next Agent icons. */
+export function devAppConfig(root = ROOT) {
+  return { identifier: IDENTIFIER, bundle: { icon: nextAgentIcons(root) } };
 }
 
 /** Where the app is installed: /Applications when writable, else ~/Applications. */
