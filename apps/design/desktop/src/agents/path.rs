@@ -19,6 +19,8 @@ pub fn candidate_dirs() -> Vec<PathBuf> {
         dirs.push(home.join(".volta/bin"));
         dirs.push(home.join("n/bin"));
         dirs.push(home.join(".local/share/mise/shims"));
+        // Cargo, for the Design Studio's builder that a folder scan runs.
+        dirs.push(home.join(".cargo/bin"));
     }
     #[cfg(target_os = "macos")]
     {

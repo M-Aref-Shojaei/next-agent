@@ -18,15 +18,26 @@ const BIN_ENV: &str = "NEXT_AGENT_DESIGN_BIN";
 const BUILD_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 const POLL: Duration = Duration::from_millis(50);
 
+/// The checkout a local build was made for (`make design-app` sets it while building), so an app
+/// installed on this Mac finds the Open Design server and the Design Studio crate. Unset in a
+/// release build, which another machine runs.
+const LOCAL_ROOT: Option<&str> = option_env!("NEXT_AGENT_LOCAL_REPO_ROOT");
+
 /// The repository root, found when the app runs: `NEXT_AGENT_REPO_ROOT`, else the checkout the app
-/// runs from (`make design` runs the binary from `target/` inside it), else none, as for an app
-/// installed on its own. Never the folder the binary was built in, which another machine lacks.
+/// runs from (`make design` runs the binary from `target/` inside it), else the checkout a local
+/// build named, when it still exists, else none, as for an app installed on its own.
 pub fn repo_root() -> Option<PathBuf> {
     if let Some(root) = std::env::var_os(ROOT_ENV).filter(|value| !value.is_empty()) {
         return Some(PathBuf::from(root));
     }
     let starts = [std::env::current_exe().ok(), std::env::current_dir().ok()];
-    find_checkout(starts.iter().flatten())
+    find_checkout(starts.iter().flatten()).or_else(|| local_checkout(LOCAL_ROOT))
+}
+
+/// `root` when it names a checkout of this repository.
+fn local_checkout(root: Option<&str>) -> Option<PathBuf> {
+    let root = PathBuf::from(root.filter(|root| !root.is_empty())?);
+    root.join(CHECKOUT_MARKER).is_file().then_some(root)
 }
 
 /// The nearest folder at or above one of `starts` that holds a checkout of this repository.
@@ -241,6 +252,21 @@ mod tests {
             .join("Applications/OpenPencil.app/Contents/MacOS/OpenPencil");
         assert_eq!(find_checkout([&elsewhere, &binary]), Some(root.clone()));
         assert_eq!(find_checkout([&elsewhere]), None);
+    }
+
+    #[test]
+    fn a_local_build_finds_the_checkout_it_names_while_it_exists() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path().join("repo");
+        let marker = root.join(CHECKOUT_MARKER);
+        std::fs::create_dir_all(marker.parent().expect("parent")).expect("mkdir");
+        std::fs::write(&marker, "").expect("marker");
+        let named = root.display().to_string();
+        assert_eq!(local_checkout(Some(&named)), Some(root.clone()));
+        assert_eq!(local_checkout(Some("")), None);
+        assert_eq!(local_checkout(None), None);
+        std::fs::remove_file(&marker).expect("rm");
+        assert_eq!(local_checkout(Some(&named)), None);
     }
 
     #[cfg(unix)]

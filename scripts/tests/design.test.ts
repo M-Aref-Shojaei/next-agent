@@ -1,11 +1,19 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync, cpSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import {
   BUN_INSTALL,
   BUN_VERSION,
+  IDENTIFIER,
   NODE_INSTALL,
+  installDir,
   isStale,
+  localAppConfig,
+  replaceApp,
+  withoutAppleSigning,
   swiftNeedsShim,
   toolchainProblems,
 } from "../design.mjs";
@@ -42,5 +50,72 @@ describe("isStale", () => {
     assert.equal(isStale(null, "a"), true);
     assert.equal(isStale("a", "b"), true);
     assert.equal(isStale("a", "a"), false);
+  });
+});
+
+describe("localAppConfig", () => {
+  it("builds our app beside an installed OpenPencil, without upstream's signing", () => {
+    const config = localAppConfig();
+    assert.equal(config.identifier, IDENTIFIER);
+    assert.equal(config.productName, "Next Agent Design");
+    assert.deepEqual(config.bundle, {
+      targets: ["app"],
+      createUpdaterArtifacts: false,
+      macOS: { signingIdentity: "-" },
+    });
+  });
+});
+
+describe("installDir", () => {
+  it("prefers /Applications and falls back to ~/Applications", () => {
+    assert.equal(installDir(() => true), "/Applications");
+    assert.equal(installDir(() => false), join(homedir(), "Applications"));
+  });
+});
+
+describe("withoutAppleSigning", () => {
+  it("drops Apple signing and notarization settings and keeps the rest", () => {
+    assert.deepEqual(
+      withoutAppleSigning({ APPLE_ID: "x", APPLE_SIGNING_IDENTITY: "y", PATH: "/bin", HOME: "/h" }),
+      { PATH: "/bin", HOME: "/h" },
+    );
+  });
+});
+
+describe("replaceApp", () => {
+  const copy = (from: string, to: string) => cpSync(from, to, { recursive: true, verbatimSymlinks: true });
+
+  function bundle(dir: string, text: string) {
+    mkdirSync(join(dir, "Contents"), { recursive: true });
+    writeFileSync(join(dir, "Contents", "file"), text);
+    symlinkSync("file", join(dir, "Contents", "link"));
+  }
+
+  it("swaps in the new bundle and keeps its symlinks", () => {
+    const root = mkdtempSync(join(tmpdir(), "design-app-"));
+    try {
+      bundle(join(root, "built.app"), "new");
+      bundle(join(root, "App.app"), "old");
+      replaceApp(join(root, "built.app"), join(root, "App.app"), copy);
+      assert.equal(readFileSync(join(root, "App.app", "Contents", "file"), "utf8"), "new");
+      assert.equal(readlinkSync(join(root, "App.app", "Contents", "link")), "file");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("leaves the old app in place when the copy fails", () => {
+    const root = mkdtempSync(join(tmpdir(), "design-app-"));
+    try {
+      bundle(join(root, "App.app"), "old");
+      assert.throws(() =>
+        replaceApp(join(root, "built.app"), join(root, "App.app"), () => {
+          throw new Error("disk full");
+        }),
+      );
+      assert.equal(readFileSync(join(root, "App.app", "Contents", "file"), "utf8"), "old");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
