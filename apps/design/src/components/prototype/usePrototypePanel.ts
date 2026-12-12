@@ -108,7 +108,7 @@ export function usePrototypePanel(store: EditorStore) {
   const screensLoading = shallowRef(false)
   // A new selection is a new try, so an earlier refusal no longer applies.
   watch(
-    () => store.state.selectedIds.size,
+    () => [...store.state.selectedIds].join(','),
     () => (screensError.value = null)
   )
 
