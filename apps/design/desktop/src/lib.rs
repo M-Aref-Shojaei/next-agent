@@ -21,6 +21,7 @@ mod network;
 mod open_design;
 #[cfg(target_os = "linux")]
 mod pinch;
+mod preview;
 mod system;
 mod updates;
 
@@ -140,15 +141,21 @@ pub fn run() {
         .manage(launch::PendingCloudLinks::default())
         .manage(host::HostProcesses::default())
         .manage(open_design::OpenDesignServer::default())
+        .manage(preview::PreviewStore::default())
+        .register_uri_scheme_protocol(preview::SCHEME, |ctx, request| {
+            preview::respond(&ctx.app_handle().state::<preview::PreviewStore>(), &request)
+        })
         .manage(files::grants::FileGrants::default())
         .manage(host::permission::Permissions::default())
-        // A reload starts the editor afresh: the programs the old page started go with it.
+        // A reload starts the editor afresh: the programs the old page started, and the previews
+        // it handed over, go with it.
         .on_page_load(|webview, payload| {
             if webview.label() == "main"
                 && payload.event() == tauri::webview::PageLoadEvent::Started
             {
                 let app = webview.app_handle();
                 app.state::<host::HostProcesses>().stop_all(app, true);
+                app.state::<preview::PreviewStore>().clear();
             }
         })
         .invoke_handler(tauri::generate_handler![
@@ -158,6 +165,8 @@ pub fn run() {
             design_system::design_system_brand,
             open_design::open_design_server,
             open_design::restart_open_design_server,
+            preview::preview_put,
+            preview::preview_drop,
             agents::lookup::agent_workspace,
             host::host_start,
             host::host_write,

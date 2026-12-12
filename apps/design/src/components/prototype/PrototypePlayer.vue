@@ -5,6 +5,7 @@ import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { PREVIEW_SANDBOX } from '@/app/directions/preview'
+import { usePreviewSource } from '@/app/directions/frame-source'
 import { bundlePrototype, resolveFileName } from '@/app/prototype/bundle'
 import {
   back,
@@ -46,6 +47,7 @@ watch(bundle, (next) => {
 const screen = computed(() =>
   bundle.value.screens.find((candidate) => candidate.name === currentScreen(nav.value))
 )
+const preview = usePreviewSource(() => screen.value?.srcdoc ?? '')
 const screenOptions = computed(() =>
   bundle.value.screens.map((candidate) => ({ value: candidate.name, label: candidate.title }))
 )
@@ -138,7 +140,8 @@ const scale = computed(() => {
           <iframe
             ref="frame"
             :aria-label="screen?.title ?? prototype.title"
-            :srcdoc="screen?.srcdoc ?? ''"
+            :src="preview.src"
+            :srcdoc="preview.srcdoc"
             :sandbox="PREVIEW_SANDBOX"
             referrerpolicy="no-referrer"
             class="size-full border-0 bg-white"
