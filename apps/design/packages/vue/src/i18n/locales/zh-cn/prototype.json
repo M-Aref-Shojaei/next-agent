@@ -37,5 +37,13 @@
   "importFailed": "无法导入屏幕。",
   "save": "保存",
   "saved": "已保存。",
-  "saveFailed": "无法保存原型。"
+  "saveFailed": "无法保存原型。",
+  "screensUse": "使用所选画面",
+  "screensHint": "将画布上所选的框架按原样连接到此原型中。",
+  "screensChosen": "连接画布上的 {count} 个画面。",
+  "screensBrief": "像应用那样连接这些画面：{names}。",
+  "screensNone": "请先在画布上选择要连接的框架。",
+  "screensTooMany": "最多选择 8 个画面。",
+  "screensEmpty": "所选内容中没有可导出的画面。",
+  "screensTooLarge": "这些画面太大，无法一次发送。请少选一些。"
 }

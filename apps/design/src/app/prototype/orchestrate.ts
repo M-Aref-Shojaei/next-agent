@@ -13,6 +13,7 @@ import { RunFailureError, appendAgentNote, failedRuns, runAgentTurn } from '@/ap
 import { MAX_FILES, MAX_FILE_BYTES, isPrototypeTextFile, safeFileName } from './archive'
 import { htmlTitle } from './bundle'
 import { PROTOTYPE_SKILL, prototypeMessage } from './prompts'
+import { restoreImages, type ScreenSeed } from './screens'
 import type { Prototype, PrototypeFile, PrototypePlatform } from './types'
 
 /**
@@ -43,6 +44,8 @@ export interface PrototypeRequest {
   designMd: string | null
   /** A direction's page the screens take their look from. */
   seedHtml: string | null
+  /** The canvas's own screens to link, and the images their pages name. */
+  screens?: ScreenSeed | null
 }
 
 export interface PrototypeSession {
@@ -141,7 +144,7 @@ export function startPrototype(
       const runs = await runAgentTurn(client, {
         projectId,
         agentId: request.agentId,
-        message: prototypeMessage(request),
+        message: prototypeMessage({ ...request, screens: request.screens?.screens ?? null }),
         skillId: PROTOTYPE_SKILL[request.platform],
         signal,
         onEvent: (event) => {
@@ -156,7 +159,10 @@ export function startPrototype(
       const main = mainHTMLFile(wanted.map(({ source, name }) => ({ name: source, path: name })))
       // The agent's own words say why, such as a question it asked or a runtime that is paused.
       if (!main) throw new RunFailureError('no-html', note || 'No HTML page')
-      const files = await readFiles(client, projectId, wanted, signal)
+      const files = restoreImages(
+        await readFiles(client, projectId, wanted, signal),
+        request.screens?.images ?? {}
+      )
       const entry = files.find((file) => file.name === main.path)
       update({
         phase: 'done',

@@ -37,5 +37,13 @@
   "importFailed": "Não foi possível importar as telas.",
   "save": "Salvar",
   "saved": "Salvo.",
-  "saveFailed": "Não foi possível salvar o protótipo."
+  "saveFailed": "Não foi possível salvar o protótipo.",
+  "screensUse": "Usar as telas selecionadas",
+  "screensHint": "Ligar neste protótipo os frames selecionados na tela de desenho, como estão.",
+  "screensChosen": "Liga {count} telas da área de desenho.",
+  "screensBrief": "Ligue estas telas como o app faria: {names}.",
+  "screensNone": "Primeiro selecione na área de desenho os frames a ligar.",
+  "screensTooMany": "Selecione no máximo 8 telas.",
+  "screensEmpty": "A seleção não tem telas para exportar.",
+  "screensTooLarge": "Estas telas são grandes demais para enviar de uma vez. Selecione menos."
 }

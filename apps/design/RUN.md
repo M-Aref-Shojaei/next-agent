@@ -135,3 +135,7 @@ DSG-04 adds the Design system panel: `src/app/design-system/`, `src/components/d
 
 The app calls itself **Next Agent Design** everywhere it shows its own name: window title, menus, dialogs, setup and messages, in every language. Upstream's own services keep their names, because they are upstream's: OpenPencil Cloud, the OpenPencil team (diagnostics), its GitHub, docs and credits, and the `© OpenPencil` copyright line. Code names, file paths and protocol names are unchanged.
 
+## Prototype from your own screens
+
+Select up to 8 frames on the canvas (shift-click them in order; the first is where the prototype starts), open **Prototype**, press **Use selected screens**, say how they link (for example "Log in goes to Home"), then **Make prototype**. The app exports each frame with the Code panel's HTML export, the agent turns buttons into links without redesigning, and the player clicks through your screens. Images come back into the pages as data URLs. Links are set by what you write, not by drawing arrows.
+

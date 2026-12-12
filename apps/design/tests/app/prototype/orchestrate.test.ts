@@ -123,6 +123,40 @@ describe('making a prototype', () => {
     expect(received.find((r) => r.path === '/api/runs')?.body).not.toHaveProperty('skillId')
   })
 
+  test('links the canvas’s own screens and puts their images back as data URLs', async () => {
+    const { client, received } = daemon({
+      'index.html': '<a href="home.html">Log in</a>',
+      'home.html': '<img src="assets/photo.png"><a href="index.html">Back</a>'
+    })
+    const session = startPrototype(
+      client,
+      {
+        brief: 'Log in goes to Home',
+        platform: 'mobile',
+        agentId: 'hermes',
+        designMd: null,
+        seedHtml: null,
+        screens: {
+          screens: [
+            { file: 'index.html', name: 'Log in', html: '<div>Log in</div>' },
+            { file: 'home.html', name: 'Home', html: '<img src="assets/photo.png">' }
+          ],
+          images: { 'assets/photo.png': 'data:image/png;base64,AAAA' }
+        }
+      },
+      () => undefined
+    )
+    await session.settled
+    const body = received.find((r) => r.path === '/api/runs')?.body as { message: string }
+    expect(body.message).toContain('Turn these existing screens into a clickable prototype')
+    expect(body.message).toContain('<div>Log in</div>')
+    expect(body.message).not.toContain('data:image')
+    const home = session.state.prototype?.files.find((file) => file.name === 'home.html')
+    expect(home?.content).toBe(
+      '<img src="data:image/png;base64,AAAA"><a href="index.html">Back</a>'
+    )
+  })
+
   test('says so when the agent wrote no page', async () => {
     const { client } = daemon({ 'style.css': 'p{}' })
     const session = startPrototype(

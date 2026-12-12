@@ -37,5 +37,13 @@
   "importFailed": "Les écrans n’ont pas pu être importés.",
   "save": "Enregistrer",
   "saved": "Enregistré.",
-  "saveFailed": "Le prototype n’a pas pu être enregistré."
+  "saveFailed": "Le prototype n’a pas pu être enregistré.",
+  "screensUse": "Utiliser les écrans sélectionnés",
+  "screensHint": "Relier dans ce prototype les cadres sélectionnés sur le canevas, tels qu’ils sont.",
+  "screensChosen": "Relie {count} écrans du canevas.",
+  "screensBrief": "Relie ces écrans comme le ferait l’app : {names}.",
+  "screensNone": "Sélectionne d’abord sur le canevas les cadres à relier.",
+  "screensTooMany": "Sélectionne 8 écrans au maximum.",
+  "screensEmpty": "La sélection ne contient aucun écran à exporter.",
+  "screensTooLarge": "Ces écrans sont trop volumineux pour être envoyés ensemble. Sélectionnes-en moins."
 }

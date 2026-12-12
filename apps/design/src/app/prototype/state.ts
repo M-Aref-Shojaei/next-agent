@@ -3,6 +3,7 @@ import { onScopeDispose, shallowRef, type Ref, type ShallowRef } from 'vue'
 import type { ScopedStore } from '@/app/editor/session/scope'
 
 import type { PrototypeRun, PrototypeSession } from './orchestrate'
+import type { ScreenSeed } from './screens'
 import type { Prototype } from './types'
 
 /** A page a prototype takes its look from: where it came from, and its HTML. */
@@ -27,6 +28,8 @@ export type PrototypeImport =
 export interface DocumentPrototype {
   open: Ref<boolean>
   seed: ShallowRef<PrototypeSeed | null>
+  /** The canvas's own screens the prototype links, in place of screens the agent designs. */
+  screens: ShallowRef<ScreenSeed | null>
   run: ShallowRef<PrototypeRun | null>
   session: ShallowRef<PrototypeSession | null>
   /** What the player shows: the finished run's prototype, or one opened from a file. */
@@ -42,6 +45,7 @@ export function documentPrototype(store: ScopedStore): DocumentPrototype {
     found = {
       open: shallowRef(false),
       seed: shallowRef<PrototypeSeed | null>(null),
+      screens: shallowRef<ScreenSeed | null>(null),
       run: shallowRef<PrototypeRun | null>(null),
       session: shallowRef<PrototypeSession | null>(null),
       prototype: shallowRef<Prototype | null>(null),

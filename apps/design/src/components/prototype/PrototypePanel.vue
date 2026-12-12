@@ -23,7 +23,7 @@ import { usePrototypePanel } from './usePrototypePanel'
 const store = useEditorStore()
 const open = prototypePanelOpen(store)
 const panel = usePrototypePanel(store)
-const { messages, server, form, system, seed, run, prototype, importing, running } = panel
+const { messages, server, form, system, seed, screens, run, prototype, importing, running } = panel
 const { brief, platform, agentId, errors } = form
 const directions = useMessages('directions')
 
@@ -153,8 +153,48 @@ function pickFile(event: Event) {
         <p class="text-2xs text-muted" data-test-id="prototype-system">
           {{ system ? messages.usesSystem({ name: system.name }) : messages.noSystem }}
         </p>
+        <div class="flex flex-col gap-1" data-test-id="prototype-screens">
+          <p v-if="screens" class="flex items-center gap-1 text-2xs text-muted">
+            <span class="min-w-0 flex-1 truncate">
+              {{ messages.screensChosen({ count: screens.screens.length }) }}
+            </span>
+            <AppButton
+              size="xs"
+              variant="outline"
+              data-test-id="prototype-screens-clear"
+              @click="screens = null"
+            >
+              {{ messages.seedClear }}
+            </AppButton>
+          </p>
+          <AppButton
+            v-else
+            size="xs"
+            variant="outline"
+            class="self-start"
+            :disabled="!panel.hasSelection.value"
+            :loading="panel.screensLoading.value"
+            aria-describedby="prototype-screens-hint"
+            data-test-id="prototype-screens-use"
+            @click="panel.useSelectedScreens()"
+          >
+            <icon-lucide-layers class="size-3" />
+            {{ messages.screensUse }}
+          </AppButton>
+          <p v-if="!screens" id="prototype-screens-hint" class="text-2xs text-muted">
+            {{ panel.hasSelection.value ? messages.screensHint : messages.screensNone }}
+          </p>
+          <p
+            v-if="panel.screensError.value"
+            class="text-2xs text-error"
+            role="alert"
+            data-test-id="prototype-screens-error"
+          >
+            {{ panel.screensError.value }}
+          </p>
+        </div>
         <p
-          v-if="seed"
+          v-if="seed && !screens"
           class="flex items-center gap-1 text-2xs text-muted"
           data-test-id="prototype-seed"
         >

@@ -37,5 +37,13 @@
   "importFailed": "No se pudieron importar las pantallas.",
   "save": "Guardar",
   "saved": "Guardado.",
-  "saveFailed": "No se pudo guardar el prototipo."
+  "saveFailed": "No se pudo guardar el prototipo.",
+  "screensUse": "Usar las pantallas seleccionadas",
+  "screensHint": "Enlazar en este prototipo los marcos seleccionados en el lienzo, tal como se ven.",
+  "screensChosen": "Enlaza {count} pantallas del lienzo.",
+  "screensBrief": "Enlaza estas pantallas como lo haría la app: {names}.",
+  "screensNone": "Primero selecciona en el lienzo los marcos que quieres enlazar.",
+  "screensTooMany": "Selecciona 8 pantallas o menos.",
+  "screensEmpty": "La selección no tiene pantallas que exportar.",
+  "screensTooLarge": "Estas pantallas son demasiado grandes para enviarlas juntas. Selecciona menos."
 }

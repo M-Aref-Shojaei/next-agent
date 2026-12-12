@@ -37,5 +37,13 @@
   "importFailed": "화면을 가져오지 못했습니다.",
   "save": "저장",
   "saved": "저장했습니다.",
-  "saveFailed": "프로토타입을 저장하지 못했습니다."
+  "saveFailed": "프로토타입을 저장하지 못했습니다.",
+  "screensUse": "선택한 화면 사용",
+  "screensHint": "캔버스에서 선택한 프레임을 보이는 그대로 이 프로토타입에 연결합니다.",
+  "screensChosen": "캔버스의 화면 {count}개를 연결합니다.",
+  "screensBrief": "앱처럼 이 화면들을 연결하세요: {names}.",
+  "screensNone": "먼저 캔버스에서 연결할 프레임을 선택하세요.",
+  "screensTooMany": "화면은 8개 이하로 선택하세요.",
+  "screensEmpty": "선택 항목에 내보낼 화면이 없습니다.",
+  "screensTooLarge": "화면이 너무 커서 한 번에 보낼 수 없습니다. 더 적게 선택하세요."
 }

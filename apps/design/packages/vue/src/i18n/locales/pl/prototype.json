@@ -37,5 +37,13 @@
   "importFailed": "Nie udało się zaimportować ekranów.",
   "save": "Zapisz",
   "saved": "Zapisano.",
-  "saveFailed": "Nie udało się zapisać prototypu."
+  "saveFailed": "Nie udało się zapisać prototypu.",
+  "screensUse": "Użyj zaznaczonych ekranów",
+  "screensHint": "Połącz w tym prototypie ramki zaznaczone na płótnie, tak jak wyglądają.",
+  "screensChosen": "Łączy ekrany z płótna: {count}.",
+  "screensBrief": "Połącz te ekrany tak, jak zrobiłaby to aplikacja: {names}.",
+  "screensNone": "Najpierw zaznacz na płótnie ramki do połączenia.",
+  "screensTooMany": "Zaznacz najwyżej 8 ekranów.",
+  "screensEmpty": "Zaznaczenie nie zawiera ekranów do wyeksportowania.",
+  "screensTooLarge": "Te ekrany są zbyt duże, by wysłać je naraz. Zaznacz mniej."
 }
