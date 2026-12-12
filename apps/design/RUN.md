@@ -10,12 +10,14 @@ From the repository root of a fresh clone:
 ```sh
 make design        # the desktop app (Tauri dev, identifier dev.nextagent.design)
 make design-web    # the browser build at http://localhost:1420, with the Open Design server
+make design-app    # build "Next Agent Design.app" for this Mac and install it in /Applications
 ```
 
 `scripts/design.mjs` does the rest. It checks that Node 24 and Bun 1.4.4 are installed and, if not, prints the install command (it never installs them). It then initialises the `vendor/open-design` submodule, runs `bun install` and `bun run build:packages` only when `bun.lock`, `package.json` or `packages/` changed (stamps in `node_modules/.next-agent/`; `DESIGN_FORCE=1 make design` redoes both), builds the Open Design daemon on its first run, and on macOS puts the Swift workaround below on `PATH` when the compiler is 6.4 or later. Rust installs itself on first use through `rust-toolchain.toml`; the first Rust build takes about 5 minutes.
 
 - `make design` starts `bun run tauri dev` with `NEXT_AGENT_REPO_ROOT` set; the app starts the Open Design server when the AI directions or Prototype panel first needs it, and stops it on quit. Ctrl-C closes the app and the Vite server.
 - `make design-web` starts the Open Design server (`serve`, with `OD_ALLOWED_ORIGINS=http://localhost:1420`) and `bun run dev` with `VITE_OPEN_DESIGN_URL` and `OPEN_DESIGN_TOKEN` set, so the AI directions and Prototype panels work. Ctrl-C stops both. Its data lives in `node_modules/.next-agent/open-design-web/`, apart from the desktop app's.
+- `make design-app` (macOS) does the same setup, then `bun run tauri build` with a local configuration: identifier `dev.nextagent.design`, name "Next Agent Design" (beside an installed OpenPencil), an ad-hoc signature instead of upstream's Developer ID, no updater artifacts, and only the `.app` bundle. It copies the app to `/Applications` (`~/Applications` when that is not writable), replacing an older copy. The build sets `NEXT_AGENT_LOCAL_REPO_ROOT` to the checkout, which the app compiles in and uses at run time, while that checkout exists, to find the Open Design server and the Design Studio builder. So keep the checkout where it is (the command warns when it is a git worktree, which a cleanup could delete), and run `make design-app` again after pulling changes. A local build turns the built-in updater off, so it never installs upstream OpenPencil over itself, and drops `APPLE_*` signing variables from the build. The new copy goes in beside the old one with `ditto` and then replaces it. A release build takes about 10 minutes the first time.
 
 The sections below are the same steps by hand.
 
@@ -118,6 +120,8 @@ A phone toggle in the right panel's header opens the Prototype panel, beside the
 DSG-05 adds `src/app/prototype/`, `src/components/prototype/`, the `prototype` message namespace, a mount and toggle in `src/components/editor/EditorWorkspace.vue`, "Make prototype from this" on `DirectionCard.vue`, and shared pieces taken out of the directions code: `src/app/directions/turn.ts` (one agent turn), `src/app/directions/connection.ts` (server, client, agents), and `OpenDesignServerNotice.vue`. `startRun` takes an optional `skillId`.
 
 ## Local changes to the copy
+
+The installed app (`make design-app`) finds the checkout it was built from: `desktop/src/design_system/builder.rs` (`NEXT_AGENT_LOCAL_REPO_ROOT`, read at compile time, used only while that checkout exists), and a Finder-started app finds Cargo for a folder scan: `desktop/src/agents/path.rs` adds `~/.cargo/bin` to the folders it puts on `PATH`.
 
 DSG-07 makes script-driven prototype navigation work (`src/app/prototype/bundle.ts`, `navigation.ts`, `PrototypePlayer.vue`) and defaults AI directions to 2 with a slow-run hint (`src/app/directions/form.ts`, `DirectionsPanel.vue`, the `directions` messages). No upstream files change.
 

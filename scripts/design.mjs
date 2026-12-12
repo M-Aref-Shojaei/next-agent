@@ -3,6 +3,8 @@
 //
 //   node scripts/design.mjs desktop   # make design: the Tauri app in dev
 //   node scripts/design.mjs web       # make design-web: Vite + the Open Design server
+//   node scripts/design.mjs app       # make design-app: build "Next Agent Design.app" for this
+//                                     # Mac and install it in /Applications
 //
 // Checks the toolchain (prints the install command, never installs), inits the
 // vendor/open-design submodule, runs `bun install` and `bun run build:packages`
@@ -12,7 +14,7 @@
 // DESIGN_FORCE=1 redoes the install and package build.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +23,7 @@ export const NODE_MAJOR = 24;
 export const BUN_VERSION = "1.4.4";
 export const IDENTIFIER = "dev.nextagent.design";
 export const VITE_ORIGIN = "http://localhost:1420";
+export const APP_NAME = "Next Agent Design";
 // Swift 6.4 and later puts the library where swift-rs does not look (apps/design/RUN.md).
 const SWIFT_NEEDS_SHIM_FROM = [6, 4];
 const SERVER_START_TIMEOUT_MS = 15 * 60_000;
@@ -197,6 +200,82 @@ async function desktop() {
   );
 }
 
+/**
+ * The configuration a local build overrides: our identifier and name (beside an installed
+ * OpenPencil), an ad-hoc signature instead of upstream's Developer ID, no updater artifacts
+ * (they need upstream's signing key), and only the .app bundle.
+ */
+export function localAppConfig() {
+  return {
+    identifier: IDENTIFIER,
+    productName: APP_NAME,
+    bundle: { targets: ["app"], createUpdaterArtifacts: false, macOS: { signingIdentity: "-" } },
+  };
+}
+
+/** Where the app is installed: /Applications when writable, else ~/Applications. */
+export function installDir(writable = (dir) => {
+  const probe = spawnSync("test", ["-w", dir]);
+  return probe.status === 0;
+}) {
+  return writable("/Applications") ? "/Applications" : join(homedir(), "Applications");
+}
+
+/** The build environment without Apple signing and notarization settings, so the ad-hoc signature holds. */
+export function withoutAppleSigning(env) {
+  return Object.fromEntries(Object.entries(env).filter(([name]) => !name.startsWith("APPLE_")));
+}
+
+/**
+ * Replaces `target` with the bundle at `built`: copies beside it with `ditto` (keeps the bundle's
+ * symlinks, signature, and attributes), then swaps, so a failed copy leaves the old app in place.
+ */
+export function replaceApp(built, target, copy = (from, to) => run("ditto", [from, to])) {
+  const next = `${target}.new`;
+  rmSync(next, { recursive: true, force: true });
+  copy(built, next);
+  rmSync(target, { recursive: true, force: true });
+  renameSync(next, target);
+}
+
+/** True when this checkout is a linked git worktree, which a cleanup may delete. */
+function isLinkedWorktree() {
+  const dir = output("git", ["-C", ROOT, "rev-parse", "--path-format=absolute", "--git-dir"]);
+  const common = output("git", ["-C", ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir"]);
+  return Boolean(dir && common && dir !== common);
+}
+
+async function app() {
+  if (process.platform !== "darwin") fail("design-app builds the macOS app; use make design elsewhere");
+  if (isLinkedWorktree()) {
+    say(`note: ${ROOT} is a git worktree. The installed app uses it, so keep it; if it is removed, the AI, prototype and scan panels stop working until you run make design-app from another checkout.`);
+  }
+  ensureOpenDesignBuilt();
+  say(`building ${APP_NAME}.app (a release build: about 10 minutes the first time)`);
+  // The app finds this checkout at run time for the Open Design server and the Design Studio.
+  const env = withoutAppleSigning({ ...desktopEnv(), NEXT_AGENT_LOCAL_REPO_ROOT: ROOT });
+  const code = await runForeground(
+    "bun",
+    ["run", "tauri", "build", "--config", JSON.stringify(localAppConfig())],
+    { cwd: APP, env },
+  );
+  if (code !== 0) return code;
+  const built = join(APP, "target", "release", "bundle", "macos", `${APP_NAME}.app`);
+  if (!existsSync(built)) fail(`the build did not produce ${built}`);
+  const dir = installDir();
+  mkdirSync(dir, { recursive: true });
+  const target = join(dir, `${APP_NAME}.app`);
+  try {
+    replaceApp(built, target);
+  } catch (err) {
+    fail(`could not install ${target}: ${err.message}. Quit the app if it is open and try again.`);
+  }
+  say(`installed ${target}; it uses this checkout: ${ROOT}`);
+  say(`open it from Launchpad, Spotlight, or: open -a "${APP_NAME}"`);
+  say("macOS may ask again for permissions it gave the previous copy, as each build has a new signature.");
+  return 0;
+}
+
 /** Starts the Open Design server in `serve` mode; resolves with its hand-off line and the child. */
 function startServer() {
   const child = spawn(
@@ -257,10 +336,11 @@ async function web() {
 }
 
 async function main(mode) {
-  if (mode !== "desktop" && mode !== "web") fail("usage: node scripts/design.mjs desktop|web");
+  if (!["desktop", "web", "app"].includes(mode)) fail("usage: node scripts/design.mjs desktop|web|app");
   checkToolchain();
   ensureSubmodule();
   ensureInstalled();
+  if (mode === "app") return app();
   const code = mode === "desktop" ? await desktop() : await web();
   say(code === 0 ? "stopped" : `stopped (exit ${code})`);
   return code;

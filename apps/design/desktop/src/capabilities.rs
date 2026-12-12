@@ -11,6 +11,9 @@ const SELF_UPDATE_ENV: &str = "OPENPENCIL_SELF_UPDATE";
 /// Starting host programs: ACP agents, `npm` installs, the MCP server, and the Pi harness
 /// (`crate::host`).
 const HOST_PROCESSES_ENV: &str = "OPENPENCIL_HOST_PROCESSES";
+/// A local build for this machine (`make design-app` sets the checkout it was built from). It
+/// must not update itself from upstream OpenPencil's release feed, so the updater starts off.
+const LOCAL_BUILD: bool = option_env!("NEXT_AGENT_LOCAL_REPO_ROOT").is_some();
 
 /// The main window's capability, for tests that check what it allows.
 #[cfg(test)]
@@ -26,7 +29,7 @@ pub struct DesktopCapabilities {
 impl DesktopCapabilities {
     pub fn from_env() -> Self {
         Self {
-            self_update: env_flag(SELF_UPDATE_ENV),
+            self_update: !LOCAL_BUILD && env_flag(SELF_UPDATE_ENV),
             host_processes: env_flag(HOST_PROCESSES_ENV),
         }
     }

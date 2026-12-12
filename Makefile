@@ -1,4 +1,4 @@
-.PHONY: design design-web test test-ts check-workspace check-rust-structure check-boundaries fmt lint topology
+.PHONY: design design-web design-app test test-ts check-workspace check-rust-structure check-boundaries fmt lint topology
 
 test: test-ts check
 
@@ -43,3 +43,9 @@ design:
 design-web:
 	@command -v node >/dev/null 2>&1 || { echo "design: Node 24 is required. Install it with: brew install node@24 && brew link --overwrite node@24"; exit 1; }
 	@node scripts/design.mjs web
+
+# Build the design app as "Next Agent Design.app" for this Mac and install it in /Applications.
+# The app keeps using this checkout for the Open Design server and the Design Studio builder.
+design-app:
+	@command -v node >/dev/null 2>&1 || { echo "design: Node 24 is required. Install it with: brew install node@24 && brew link --overwrite node@24"; exit 1; }
+	@node scripts/design.mjs app
