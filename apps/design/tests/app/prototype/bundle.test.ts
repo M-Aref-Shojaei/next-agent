@@ -172,6 +172,10 @@ describe('navigation a screen’s script starts', () => {
     'foo.location = 1',
     'el.location.href = 1',
     'mylocation = 1',
+    'let location = 1',
+    'const location = here',
+    'var  location = here',
+    'for (let location = 0; ; ) {}',
     'history.back()'
   ])('leaves %s alone', (code) => {
     expect(rewriteNavigation(code)).toBe(code)
@@ -233,7 +237,7 @@ describe('navigation a screen’s script starts', () => {
       'addEventListener',
       `${shim}\n__odLoc.href = 'b.html'; __odLoc.assign('c.html'); __odLoc.replace('d.html'); return __odLoc`
     )
-    run({ postMessage: (data: unknown) => sent.push(data) }, () => {})
+    run({ postMessage: (data: unknown) => sent.push(data) }, () => undefined)
     expect(sent).toEqual([
       { source: 'od-prototype', type: 'navigate', href: 'b.html' },
       { source: 'od-prototype', type: 'navigate', href: 'c.html' },

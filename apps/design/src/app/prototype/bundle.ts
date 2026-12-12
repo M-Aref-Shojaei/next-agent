@@ -153,7 +153,7 @@ function isJavaScript(tag: string): boolean {
 
 const LOCATION_OWNER = String.raw`(?:(?:window|self|top|parent|document)\s*\.\s*)?`
 const LOCATION_ASSIGN = new RegExp(
-  String.raw`(?<![\w$.])${LOCATION_OWNER}location(?:\s*\.\s*href)?(\s*)=(?!=)`,
+  String.raw`(?<![\w$.])(?<!\b(?:let|const|var)\s+)${LOCATION_OWNER}location(?:\s*\.\s*href)?(\s*)=(?!=)`,
   'g'
 )
 const LOCATION_CALL = new RegExp(
@@ -165,7 +165,8 @@ const LOCATION_CALL = new RegExp(
  * Sends the navigation a script starts (`location.href = x`, `location = x`, `location.assign(x)`,
  * `location.replace(x)`, on `window`, `self`, `top`, `parent` or `document` too) to `__odLoc`, which
  * asks the player. A browser cannot be made to report these, so the code is rewritten. Not
- * covered: a `location` held in another variable, `location['href']`, `location.href += x`,
+ * covered: a `location` held in another variable (a script's own `let`, `const` or `var location` is
+ * left alone), `location['href']`, `location.href += x`,
  * computed names, `eval`, and text in a string or comment that looks like an assignment.
  */
 export function rewriteNavigation(code: string): string {
