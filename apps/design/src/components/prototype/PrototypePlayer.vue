@@ -4,8 +4,8 @@ import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import { PREVIEW_SANDBOX } from '@/app/directions/preview'
 import { usePreviewSource } from '@/app/directions/frame-source'
+import { PREVIEW_SANDBOX } from '@/app/directions/preview'
 import { bundlePrototype, resolveFileName } from '@/app/prototype/bundle'
 import {
   back,

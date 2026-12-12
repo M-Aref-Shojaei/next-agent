@@ -37,5 +37,13 @@
   "importFailed": "画面をインポートできませんでした。",
   "save": "保存",
   "saved": "保存しました。",
-  "saveFailed": "プロトタイプを保存できませんでした。"
+  "saveFailed": "プロトタイプを保存できませんでした。",
+  "screensUse": "選択した画面を使う",
+  "screensHint": "キャンバスで選択したフレームを、見た目のままこのプロトタイプにつなげます。",
+  "screensChosen": "キャンバスの {count} 画面をつなげます。",
+  "screensBrief": "アプリと同じようにこれらの画面をつなげてください: {names}。",
+  "screensNone": "先にキャンバスでつなげるフレームを選択してください。",
+  "screensTooMany": "画面は 8 つまで選択できます。",
+  "screensEmpty": "選択範囲に書き出せる画面がありません。",
+  "screensTooLarge": "画面が大きすぎて一度に送れません。選択を減らしてください。"
 }

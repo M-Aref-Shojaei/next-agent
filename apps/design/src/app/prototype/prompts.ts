@@ -1,5 +1,6 @@
 import dedent from 'dedent'
 
+import type { PrototypeScreen } from './screens'
 import type { PrototypePlatform } from './types'
 
 /**
@@ -23,6 +24,8 @@ export const PROTOTYPE_SKILL: Partial<Record<PrototypePlatform, string>> = {
 
 /** How much of a direction's page goes into the request as the look to keep. */
 const SEED_HTML_CHARS = 40_000
+/** How much of the canvas's screens, all together, goes into the request. */
+export const SCREENS_HTML_CHARS = 150_000
 
 const VIEWPORT: Record<PrototypePlatform, string> = {
   mobile: dedent`
@@ -41,9 +44,40 @@ export interface PrototypeMessageInput {
   designMd: string | null
   /** A direction's page whose look every screen keeps. */
   seedHtml: string | null
+  /** The canvas's own screens to link, which replace the screens the agent would design. */
+  screens?: readonly PrototypeScreen[] | null
+}
+
+/** The request for linking the canvas's own screens, as they are, into a prototype. */
+function screensMessage(input: PrototypeMessageInput, screens: readonly PrototypeScreen[]): string {
+  const share = Math.floor(SCREENS_HTML_CHARS / screens.length)
+  const pages = screens.map(
+    (screen) =>
+      `--- ${screen.file} (the screen "${screen.name}") ---\n${screen.html.slice(0, share)}`
+  )
+  return [
+    dedent`
+      Turn these existing screens into a clickable prototype. How they link:
+
+      ${input.brief.trim()}
+    `,
+    VIEWPORT[input.platform],
+    dedent`
+      Write one HTML file per screen below, with the file name it is given; ${ENTRY_FILE} is the
+      first screen. Keep each screen exactly as it is: the same layout, text, colours, fonts, and
+      images. Do not redesign them, add screens, or drop any. Keep every img src and url() path
+      unchanged. Only make the elements that should go somewhere into plain relative links,
+      <a href="home.html">, by wrapping them or turning them into <a> elements that keep their
+      look, and add a small back link only to a screen that has no way back. Do not use
+      JavaScript to change the address. Build all the files now, in this turn, without asking
+      questions first.
+    `,
+    ...pages
+  ].join('\n\n')
 }
 
 export function prototypeMessage(input: PrototypeMessageInput): string {
+  if (input.screens?.length) return screensMessage(input, input.screens)
   const system = input.designMd?.trim()
     ? dedent`
         Use this design system. Follow its colours, typography, spacing, and voice:

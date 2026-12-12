@@ -37,5 +37,13 @@
   "importFailed": "Die Screens konnten nicht importiert werden.",
   "save": "Speichern",
   "saved": "Gespeichert.",
-  "saveFailed": "Der Prototyp konnte nicht gespeichert werden."
+  "saveFailed": "Der Prototyp konnte nicht gespeichert werden.",
+  "screensUse": "Ausgewählte Screens verwenden",
+  "screensHint": "Die auf der Arbeitsfläche ausgewählten Frames so, wie sie aussehen, zu diesem Prototyp verknüpfen.",
+  "screensChosen": "Verknüpft {count} Screens von der Arbeitsfläche.",
+  "screensBrief": "Verknüpfe diese Screens so, wie es die App tun würde: {names}.",
+  "screensNone": "Wähle zuerst die zu verknüpfenden Frames auf der Arbeitsfläche aus.",
+  "screensTooMany": "Wähle höchstens 8 Screens aus.",
+  "screensEmpty": "Die Auswahl enthält keine Screens zum Exportieren.",
+  "screensTooLarge": "Diese Screens sind zu groß, um sie auf einmal zu senden. Wähle weniger aus."
 }

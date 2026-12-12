@@ -37,5 +37,13 @@
   "importFailed": "Impossibile importare le schermate.",
   "save": "Salva",
   "saved": "Salvato.",
-  "saveFailed": "Impossibile salvare il prototipo."
+  "saveFailed": "Impossibile salvare il prototipo.",
+  "screensUse": "Usa le schermate selezionate",
+  "screensHint": "Collega in questo prototipo i frame selezionati sulla tela, così come sono.",
+  "screensChosen": "Collega {count} schermate dalla tela.",
+  "screensBrief": "Collega queste schermate come farebbe l’app: {names}.",
+  "screensNone": "Seleziona prima sulla tela i frame da collegare.",
+  "screensTooMany": "Seleziona al massimo 8 schermate.",
+  "screensEmpty": "La selezione non contiene schermate da esportare.",
+  "screensTooLarge": "Queste schermate sono troppo grandi da inviare insieme. Selezionane meno."
 }

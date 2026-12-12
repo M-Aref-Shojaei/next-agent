@@ -40,5 +40,13 @@ export const prototypeMessageDefaults = {
   importFailed: 'The screens could not be imported.',
   save: 'Save',
   saved: 'Saved.',
-  saveFailed: 'The prototype could not be saved.'
+  saveFailed: 'The prototype could not be saved.',
+  screensUse: 'Use selected screens',
+  screensHint: 'Link the frames selected on the canvas, as they look, into this prototype.',
+  screensChosen: params('Links {count} screens from the canvas.'),
+  screensBrief: params('Link these screens as the app would: {names}.'),
+  screensNone: 'Select the frames to link on the canvas first.',
+  screensTooMany: 'Select 8 screens or fewer.',
+  screensEmpty: 'The selection has no screens to export.',
+  screensTooLarge: 'These screens are too large to send at once. Select fewer.'
 } as const
