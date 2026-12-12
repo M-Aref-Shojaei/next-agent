@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync, cpSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync, cpSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
@@ -11,7 +11,9 @@ import {
   NODE_INSTALL,
   installDir,
   isStale,
+  devAppConfig,
   localAppConfig,
+  nextAgentIcons,
   replaceApp,
   withoutAppleSigning,
   swiftNeedsShim,
@@ -54,15 +56,33 @@ describe("isStale", () => {
 });
 
 describe("localAppConfig", () => {
-  it("builds our app beside an installed OpenPencil, without upstream's signing", () => {
-    const config = localAppConfig();
+  it("builds our app beside an installed OpenPencil, with the Next Agent icons and without upstream's signing", () => {
+    const config = localAppConfig("/repo");
     assert.equal(config.identifier, IDENTIFIER);
     assert.equal(config.productName, "Next Agent Design");
     assert.deepEqual(config.bundle, {
       targets: ["app"],
       createUpdaterArtifacts: false,
       macOS: { signingIdentity: "-" },
+      icon: nextAgentIcons("/repo"),
     });
+  });
+
+  it("make design uses the same identifier and icons", () => {
+    assert.deepEqual(devAppConfig("/repo"), { identifier: IDENTIFIER, bundle: { icon: nextAgentIcons("/repo") } });
+  });
+});
+
+describe("nextAgentIcons", () => {
+  it("names every icon file the Next Agent app ships, and each exists in this checkout", () => {
+    const icons = nextAgentIcons();
+    assert.deepEqual(
+      icons.map((path) => path.split("/").slice(-4).join("/")),
+      ["32x32.png", "128x128.png", "128x128@2x.png", "icon.icns", "icon.ico"].map(
+        (name) => `desktop/src-tauri/icons/${name}`,
+      ),
+    );
+    for (const path of icons) assert.ok(existsSync(path), path);
   });
 });
 
