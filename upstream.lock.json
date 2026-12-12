@@ -158,6 +158,24 @@
       "checked": "2026-11-14",
       "risk": "low",
       "role": "Mermaid blocks in notes (lazy chunk, securityLevel strict)"
+    },
+    "open-pencil": {
+      "pin": "v0.18.0 @ f70c35a (whole repository copied; the 13 Git LFS test fixtures under tests/fixtures, 148 MB of .fig and .ttf files, are left out)",
+      "copied": "everything except .git and the LFS fixtures -> apps/design (LICENSE, LICENSES/, REUSE.toml kept). Re-sync: diff upstream from this pin against apps/design",
+      "licence": "MIT",
+      "adapter": "apps/design",
+      "checked": "2026-12-10",
+      "risk": "medium",
+      "role": "Design app base (copied, changed locally)"
+    },
+    "open-design-server": {
+      "pin": "v0.27.4 @ 7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5 (git submodule vendor/open-design, unchanged)",
+      "licence": "Apache-2.0",
+      "adapter": "apps/design/tools/dev/open-design",
+      "role": "Design app: AI directions, critique, brand design systems, HTML prototypes (run as a local loopback daemon)",
+      "checked": "2026-12-10",
+      "risk": "medium",
+      "ported": "main @ 59e4f2a apps/web/src/components/FileViewer.tsx + apps/daemon/src/live-artifacts/http-helpers.ts (via crates/design/src/sandbox.rs) -> apps/design/src/app/directions/preview.ts (TypeScript; scripts allowed in the frame, inline script in the CSP); design-systems/{shadcn,airbnb}/DESIGN.md -> apps/design/tests/fixtures/design-system/ (excerpts, test input; see NOTICE.md there)"
     }
   }
 }

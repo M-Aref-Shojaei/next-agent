@@ -1,0 +1,11 @@
+{
+  "name": "@open-pencil/open-design-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/server.test.ts"
+  },
+  "dependencies": {
+    "@open-pencil/std": "workspace:*"
+  }
+}

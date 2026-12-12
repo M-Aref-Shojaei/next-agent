@@ -40,6 +40,7 @@ The UI pipeline runs on every PR to `main`:
 
 - `.github/workflows/ui.yml` — installs Playwright browsers, builds the app, runs the smoke suite, uploads a HTML report.
 
+| local-2026-12-10-ai-directions | 2026-12-10 | design/dsg-03 | AI directions panel (DSG-03), `apps/design` | Checked by hand in browser dev against a live Open Design server: the panel opens from its toggle, lists the server's agents with Hermes as default, and runs 3 directions. Each card fails with the agent's own reason (Hermes paused on battery). Not seen in the app: a finished card's preview, scores and Import to canvas. Bun tests cover them. | pending | Owner |
 Add your result here after each run:
 
 ```

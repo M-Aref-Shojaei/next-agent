@@ -132,7 +132,7 @@ const LOGS_OWNER = "crates/diagnostics/";
 const LOGS_PATTERN = /"logs(?:[/\\][^"]*)?"|next-agent-[^"\s]*\.jsonl/;
 for (const file of ["crates", "apps", "services"].flatMap((root) => walk(root))) {
   const rel = file.replaceAll("\\", "/");
-  if (rel.startsWith(LOGS_OWNER)) continue;
+  if (rel.startsWith(LOGS_OWNER) || rel.startsWith("apps/design/")) continue; // apps/design: OpenPencil copy, own toolchain
   const match = LOGS_PATTERN.exec(readFileSync(file, "utf8"));
   if (match) failures.push(`${rel} names the logs folder (${match[0]}); only ${LOGS_OWNER} writes there (use next_agent_diagnostics::logs_dir)`);
 }
