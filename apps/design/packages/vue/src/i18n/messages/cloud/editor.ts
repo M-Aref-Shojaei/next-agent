@@ -35,7 +35,7 @@ export const cloudMessageDefaults = {
   deviceHeading: 'Confirm in your browser',
   deviceDescription: params('Approve this sign-in on {host}.'),
   deviceDescriptionNoHost: 'Approve this sign-in on the server.',
-  officialDescription: params('Hosted by Next Agent Design · {host}'),
+  officialDescription: params('Hosted by OpenPencil · {host}'),
   selfHostedLabel: 'Your team’s server',
   selfHostedDescription: 'A self-hosted OpenPencil Cloud',
   serverAddress: 'Server address',
@@ -57,7 +57,7 @@ export const cloudMessageDefaults = {
   ),
   updateOpenPencil: 'Update Next Agent Design',
   movingBanner: params(
-    'Next Agent Design is moving to {host} on {date}. Files kept in this browser stay here: save them to Cloud or download them first.'
+    'OpenPencil is moving to {host} on {date}. Files kept in this browser stay here: save them to Cloud or download them first.'
   ),
   movingOpen: 'Open in Cloud',
   errorDeniedHeading: 'Sign-in was denied',
@@ -313,7 +313,7 @@ export const cloudMessageDefaults = {
   settingsEmptyDescription:
     'Keep files in sync across devices and edit them with others. Documents on this device stay where they are.',
   settingsConnectServer: 'Connect a server',
-  settingsOfficialDescription: 'Hosted by Next Agent Design, nothing to set up.',
+  settingsOfficialDescription: 'Hosted by OpenPencil, nothing to set up.',
   settingsSelfHostedDescription: 'A self-hosted OpenPencil Cloud, at the address your team uses.',
   settingsOnHome: 'On Home',
   settingsSignInExpired: 'Sign-in expired',
